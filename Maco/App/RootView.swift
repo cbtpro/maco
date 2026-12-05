@@ -17,6 +17,8 @@ struct RootView: View {
                     OverviewView()
                 } else if section == .network {
                     NetworkMonitoringView()
+                } else if section == .calendar {
+                    CalendarPanelView()
                 } else {
                     PlaceholderView(section: section)
                 }

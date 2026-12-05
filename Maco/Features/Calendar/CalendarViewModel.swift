@@ -1,0 +1,161 @@
+import AppKit
+import Combine
+import EventKit
+import Foundation
+
+@MainActor
+final class CalendarViewModel: ObservableObject {
+    static let shared = CalendarViewModel()
+
+    @Published private(set) var access: CalendarAccess
+    @Published private(set) var sources: [CalendarSource] = []
+    @Published private(set) var events: [CalendarEntry] = []
+    @Published var selectedDate: Date
+    @Published private(set) var displayedMonth: Date
+    @Published var errorMessage: String?
+    @Published var firstWeekday: Int {
+        didSet { defaults.set(firstWeekday, forKey: Keys.firstWeekday); refresh() }
+    }
+    @Published var agendaDays: Int {
+        didSet { defaults.set(agendaDays, forKey: Keys.agendaDays); refresh() }
+    }
+    @Published var showEventDots: Bool {
+        didSet { defaults.set(showEventDots, forKey: Keys.showEventDots) }
+    }
+    @Published var showWeekNumbers: Bool {
+        didSet { defaults.set(showWeekNumbers, forKey: Keys.showWeekNumbers) }
+    }
+    @Published var showLocations: Bool {
+        didSet { defaults.set(showLocations, forKey: Keys.showLocations) }
+    }
+    @Published var showEmptyDays: Bool {
+        didSet { defaults.set(showEmptyDays, forKey: Keys.showEmptyDays) }
+    }
+    @Published private(set) var selectedCalendarIDs: Set<String> = []
+
+    private let service: CalendarServing
+    private let defaults: UserDefaults
+    private var subscriptions = Set<AnyCancellable>()
+    private enum Keys {
+        static let calendars = "calendar_selected_ids"
+        static let firstWeekday = "calendar_first_weekday"
+        static let agendaDays = "calendar_agenda_days"
+        static let showEventDots = "calendar_show_event_dots"
+        static let showWeekNumbers = "calendar_show_week_numbers"
+        static let showLocations = "calendar_show_locations"
+        static let showEmptyDays = "calendar_show_empty_days"
+    }
+
+    init(service: CalendarServing? = nil,
+         defaults: UserDefaults = .standard, now: Date = Date(),
+         observeSystemChanges: Bool = true) {
+        self.service = service ?? EventKitCalendarService()
+        self.defaults = defaults
+        self.access = self.service.access
+        self.selectedDate = now
+        self.displayedMonth = now
+        self.firstWeekday = defaults.integer(forKey: Keys.firstWeekday)
+        let savedDays = defaults.integer(forKey: Keys.agendaDays)
+        self.agendaDays = [1, 3, 7, 14, 31].contains(savedDays) ? savedDays : 7
+        self.showEventDots = defaults.object(forKey: Keys.showEventDots) as? Bool ?? true
+        self.showWeekNumbers = defaults.bool(forKey: Keys.showWeekNumbers)
+        self.showLocations = defaults.object(forKey: Keys.showLocations) as? Bool ?? true
+        self.showEmptyDays = defaults.bool(forKey: Keys.showEmptyDays)
+        if observeSystemChanges {
+            NotificationCenter.default.publisher(for: .EKEventStoreChanged)
+                .merge(with: NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification))
+                .receive(on: RunLoop.main)
+                .sink { [weak self] _ in self?.refresh() }
+                .store(in: &subscriptions)
+        }
+    }
+
+    var calendar: Calendar {
+        var calendar = Calendar.current
+        if (1...7).contains(firstWeekday) { calendar.firstWeekday = firstWeekday }
+        return calendar
+    }
+
+    var grid: CalendarGrid { CalendarGrid(month: displayedMonth, calendar: calendar) }
+
+    func refresh() {
+        access = service.access
+        guard access == .authorized else {
+            sources = []
+            events = []
+            selectedCalendarIDs = []
+            return
+        }
+        sources = service.calendars()
+        if let stored = defaults.stringArray(forKey: Keys.calendars) {
+            selectedCalendarIDs = Set(stored)
+        } else {
+            selectedCalendarIDs = Set(sources.map(\.id))
+        }
+        guard let first = grid.days.first, let last = grid.days.last,
+              let endOfGrid = calendar.date(byAdding: .day, value: 1, to: last),
+              let endOfAgenda = calendar.date(byAdding: .day, value: agendaDays, to: calendar.startOfDay(for: selectedDate)) else {
+            events = []
+            return
+        }
+        events = service.events(from: min(first, calendar.startOfDay(for: selectedDate)),
+                                to: max(endOfGrid, endOfAgenda), calendarIDs: selectedCalendarIDs)
+    }
+
+    func requestAccess() async {
+        do {
+            _ = try await service.requestAccess()
+            refresh()
+        } catch {
+            errorMessage = error.localizedDescription
+            refresh()
+        }
+    }
+
+    func setCalendar(_ id: String, selected: Bool) {
+        if selected { selectedCalendarIDs.insert(id) } else { selectedCalendarIDs.remove(id) }
+        defaults.set(Array(selectedCalendarIDs), forKey: Keys.calendars)
+        refresh()
+    }
+
+    func select(_ date: Date) {
+        selectedDate = date
+        displayedMonth = date
+        refresh()
+    }
+
+    func moveMonth(_ offset: Int) {
+        guard let next = calendar.date(byAdding: .month, value: offset, to: displayedMonth) else { return }
+        select(next)
+    }
+
+    func events(on date: Date) -> [CalendarEntry] {
+        guard let day = calendar.dateInterval(of: .day, for: date) else { return [] }
+        return events.filter {
+            $0.start < day.end && ($0.end > day.start || ($0.end == $0.start && $0.start >= day.start))
+        }.sorted {
+            if $0.isAllDay != $1.isAllDay { return $0.isAllDay }
+            return $0.start < $1.start
+        }
+    }
+
+    func create(_ draft: NewCalendarEvent) -> Bool {
+        do {
+            try service.create(draft)
+            refresh()
+            return true
+        } catch {
+            errorMessage = error.localizedDescription
+            return false
+        }
+    }
+
+    func delete(_ event: CalendarEntry, span: CalendarDeleteSpan) {
+        do {
+            try service.delete(event, span: span)
+            refresh()
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+}

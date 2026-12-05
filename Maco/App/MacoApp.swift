@@ -5,6 +5,7 @@ struct MacoApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var coordinator = AppCoordinator()
     @StateObject private var monitor = MonitorStore.shared
+    @StateObject private var calendarClock = CalendarMenuClock()
 
     var body: some Scene {
         Window("Maco", id: "main") {
@@ -15,5 +16,13 @@ struct MacoApp: App {
         MenuBarExtra("Maco", systemImage: "m.square") {
             MenuBarView(coordinator: coordinator, store: monitor)
         }
+
+        MenuBarExtra {
+            CalendarPanelView()
+                .frame(width: 350, height: 570)
+        } label: {
+            Text(calendarClock.date, format: .dateTime.month().day())
+        }
+        .menuBarExtraStyle(.window)
     }
 }

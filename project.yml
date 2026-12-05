@@ -13,6 +13,8 @@ targets:
     platform: macOS
     sources:
       - Maco
+      - path: docs/licenses/Itsycal-LICENSE.txt
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.maco
@@ -20,9 +22,12 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        INFOPLIST_KEY_NSCalendarsUsageDescription: Maco 使用日历权限来显示、新建和删除您选择的日程。
+        INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: Maco 使用日历权限来显示、新建和删除您选择的日程。
         ENABLE_APP_SANDBOX: YES
         ENABLE_OUTGOING_NETWORK_CONNECTIONS: YES
         ENABLE_USER_SELECTED_FILES: readwrite
+        ENABLE_RESOURCE_ACCESS_CALENDARS: YES
         ENABLE_HARDENED_RUNTIME: YES
         CODE_SIGN_STYLE: Automatic
   MacoTests:

@@ -56,7 +56,7 @@ final class NetworkMonitoringTests: XCTestCase {
         let target = MonitorTarget(name: "A,\"B\"", address: "example.com", messageTemplateOverride: "{{目标名称}} {{状态}} {{延迟}}")
         XCTAssertEqual(store.renderTemplate(forTarget: target, status: "在线", latency: 42), "A,\"B\" 在线 42ms")
         store.checkResults = [CheckResult(targetId: target.id, targetName: target.name, isOnline: true, latencyMs: 42, timestamp: Date(timeIntervalSince1970: 0))]
-        XCTAssertTrue(store.exportCSV().contains("\"A,\"\"B\"\"\",在线,42.0"))
+        XCTAssertTrue(store.exportCSV().contains("\"A,\"\"B\"\"\"," + L10n.tr("在线") + ",42.0"))
     }
 
     func testInvalidPortsFailWithoutConnecting() async {

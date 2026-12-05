@@ -39,12 +39,14 @@ final class CalendarViewModel: ObservableObject {
         didSet { defaults.set(showEmptyDays, forKey: Keys.showEmptyDays) }
     }
     @Published private(set) var selectedCalendarIDs: Set<String> = []
+    @Published private(set) var dotCalendarIDs: Set<String> = []
 
     private let service: CalendarServing
     private let defaults: UserDefaults
     private var subscriptions = Set<AnyCancellable>()
     private enum Keys {
         static let calendars = "calendar_selected_ids"
+        static let dotCalendars = "calendar_dot_ids"
         static let firstWeekday = "calendar_first_weekday"
         static let agendaDays = "calendar_agenda_days"
         static let showEventDots = "calendar_show_event_dots"
@@ -78,12 +80,26 @@ final class CalendarViewModel: ObservableObject {
     }
 
     var calendar: Calendar {
-        var calendar = Calendar.current
+        let current = Calendar.current
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.locale = L10n.locale
+        calendar.timeZone = current.timeZone
+        calendar.firstWeekday = current.firstWeekday
+        calendar.minimumDaysInFirstWeek = current.minimumDaysInFirstWeek
         if (1...7).contains(firstWeekday) { calendar.firstWeekday = firstWeekday }
         return calendar
     }
 
     var grid: CalendarGrid { CalendarGrid(month: displayedMonth, calendar: calendar) }
+
+    var visibleRange: DateInterval? {
+        guard let first = grid.days.first, let last = grid.days.last,
+              let endOfGrid = calendar.date(byAdding: .day, value: 1, to: last),
+              let endOfAgenda = calendar.date(byAdding: .day, value: agendaDays, to: calendar.startOfDay(for: selectedDate)) else {
+            return nil
+        }
+        return DateInterval(start: min(first, calendar.startOfDay(for: selectedDate)), end: max(endOfGrid, endOfAgenda))
+    }
 
     func refresh() {
         access = service.access
@@ -91,6 +107,7 @@ final class CalendarViewModel: ObservableObject {
             sources = []
             events = []
             selectedCalendarIDs = []
+            dotCalendarIDs = []
             return
         }
         sources = service.calendars()
@@ -99,14 +116,12 @@ final class CalendarViewModel: ObservableObject {
         } else {
             selectedCalendarIDs = Set(sources.map(\.id))
         }
-        guard let first = grid.days.first, let last = grid.days.last,
-              let endOfGrid = calendar.date(byAdding: .day, value: 1, to: last),
-              let endOfAgenda = calendar.date(byAdding: .day, value: agendaDays, to: calendar.startOfDay(for: selectedDate)) else {
+        dotCalendarIDs = defaults.stringArray(forKey: Keys.dotCalendars).map(Set.init) ?? Set(sources.map(\.id))
+        guard let range = visibleRange else {
             events = []
             return
         }
-        events = service.events(from: min(first, calendar.startOfDay(for: selectedDate)),
-                                to: max(endOfGrid, endOfAgenda), calendarIDs: selectedCalendarIDs)
+        events = service.events(from: range.start, to: range.end, calendarIDs: selectedCalendarIDs)
     }
 
     func requestAccess() async {
@@ -123,6 +138,19 @@ final class CalendarViewModel: ObservableObject {
         if selected { selectedCalendarIDs.insert(id) } else { selectedCalendarIDs.remove(id) }
         defaults.set(Array(selectedCalendarIDs), forKey: Keys.calendars)
         refresh()
+    }
+
+    func setCalendarDot(_ id: String, visible: Bool) {
+        if visible { dotCalendarIDs.insert(id) } else { dotCalendarIDs.remove(id) }
+        defaults.set(Array(dotCalendarIDs), forKey: Keys.dotCalendars)
+    }
+
+    func dotColors(on date: Date) -> [String] {
+        var seen = Set<String>()
+        return events(on: date).compactMap { event in
+            guard dotCalendarIDs.contains(event.calendarID), seen.insert(event.calendarID).inserted else { return nil }
+            return event.colorHex
+        }
     }
 
     func select(_ date: Date) {

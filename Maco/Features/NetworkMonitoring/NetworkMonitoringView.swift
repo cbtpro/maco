@@ -32,7 +32,7 @@ struct NetworkMonitoringView: View {
 
     private var profileList: some View {
         List(selection: profileSelection) {
-            Section("配置") {
+            Section(L10n.tr("配置")) {
                 ForEach(store.profiles) { profile in
                     ProfileRow(
                         profile: profile,
@@ -54,7 +54,7 @@ struct NetworkMonitoringView: View {
                 renameProfileId = profile.id
                 renameText = profile.name
             } label: {
-                Label("重命名", systemImage: "pencil")
+                Label(L10n.tr("重命名"), systemImage: "pencil")
             }
 
             if store.profiles.count > 1 {
@@ -62,7 +62,7 @@ struct NetworkMonitoringView: View {
                 Button(role: .destructive) {
                     store.deleteProfile(id: profile.id)
                 } label: {
-                    Label("删除", systemImage: "trash")
+                    Label(L10n.tr("删除"), systemImage: "trash")
                 }
             }
         }
@@ -84,10 +84,10 @@ struct NetworkMonitoringView: View {
             Divider()
 
             Button {
-                newProfileName = "配置 \(store.profiles.count + 1)"
+                newProfileName = L10n.format("配置 %@", String(store.profiles.count + 1))
                 showingNewProfile = true
             } label: {
-                Label("新建配置", systemImage: "plus")
+                Label(L10n.tr("新建配置"), systemImage: "plus")
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             .buttonStyle(.plain)
@@ -99,7 +99,7 @@ struct NetworkMonitoringView: View {
             Button {
                 showingSettings.toggle()
             } label: {
-                Label("全局设置", systemImage: "gearshape")
+                Label(L10n.tr("全局设置"), systemImage: "gearshape")
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             .buttonStyle(.plain)
@@ -115,22 +115,22 @@ struct NetworkMonitoringView: View {
             sidebarBottom
         }
         .navigationSplitViewColumnWidth(min: 160, ideal: 200)
-        .navigationTitle("网络监控")
+        .navigationTitle(L10n.tr("网络监控"))
         .sheet(isPresented: $showingNewProfile) {
             newProfileSheet
         }
-        .alert("重命名配置", isPresented: Binding(
+        .alert(L10n.tr("重命名配置"), isPresented: Binding(
             get: { renameProfileId != nil },
             set: { if !$0 { renameProfileId = nil } }
         )) {
-            TextField("名称", text: $renameText)
-            Button("确定") {
+            TextField(L10n.tr("名称"), text: $renameText)
+            Button(L10n.tr("确定")) {
                 if let id = renameProfileId, !renameText.trimmingCharacters(in: .whitespaces).isEmpty {
                     store.renameProfile(id: id, name: renameText.trimmingCharacters(in: .whitespaces))
                 }
                 renameProfileId = nil
             }
-            Button("取消", role: .cancel) {
+            Button(L10n.tr("取消"), role: .cancel) {
                 renameProfileId = nil
             }
         }
@@ -138,14 +138,14 @@ struct NetworkMonitoringView: View {
 
     private var newProfileSheet: some View {
         ModalSheet(
-            title: "新建配置",
+            title: L10n.tr("新建配置"),
             width: 400,
             buttons: {
                 HStack {
-                    Button("取消") { showingNewProfile = false }
+                    Button(L10n.tr("取消")) { showingNewProfile = false }
                         .keyboardShortcut(.cancelAction)
                     Spacer()
-                    Button("创建") {
+                    Button(L10n.tr("创建")) {
                         let trimmed = newProfileName.trimmingCharacters(in: .whitespaces)
                         if !trimmed.isEmpty {
                             store.addProfile(name: trimmed)
@@ -161,7 +161,7 @@ struct NetworkMonitoringView: View {
             },
             content: {
                 VStack(alignment: .leading, spacing: 16) {
-                    TextField("名称", text: $newProfileName)
+                    TextField(L10n.tr("名称"), text: $newProfileName)
                         .textFieldStyle(.roundedBorder)
                 }
             }

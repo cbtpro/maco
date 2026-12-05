@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 
 struct NewCalendarEventView: View {
@@ -14,7 +15,7 @@ struct NewCalendarEventView: View {
     @State private var recurrence: EventRepeat = .none
     @State private var hasRecurrenceEnd = false
     @State private var recurrenceEnd: Date
-    @State private var alertMinutes = -1
+    @State private var alertSelection = Array(repeating: EventAlertOption.none, count: 3)
     @State private var errorMessage: String?
 
     init(model: CalendarViewModel) {
@@ -28,56 +29,57 @@ struct NewCalendarEventView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("新建日程").font(.title2.bold())
+            Text(L10n.tr("新建日程")).font(.title2.bold())
             ScrollView {
                 Form {
-                    TextField("标题", text: $title)
-                    Picker("日历", selection: $calendarID) {
+                    TextField(L10n.tr("标题"), text: $title)
+                    Picker(L10n.tr("日历"), selection: $calendarID) {
                         ForEach(model.sources.filter(\.canWrite)) { calendar in
                             Text("\(calendar.title) · \(calendar.source)").tag(calendar.id)
                         }
                     }
-                    Toggle("全天", isOn: $isAllDay)
-                    DatePicker("开始", selection: $start, displayedComponents: isAllDay ? [.date] : [.date, .hourAndMinute])
-                    DatePicker("结束", selection: $end, displayedComponents: isAllDay ? [.date] : [.date, .hourAndMinute])
-                    Picker("重复", selection: $recurrence) {
+                    Toggle(L10n.tr("全天"), isOn: $isAllDay)
+                        .onChange(of: isAllDay) { _ in
+                            alertSelection = Array(repeating: EventAlertOption.none, count: 3)
+                        }
+                    DatePicker(L10n.tr("开始"), selection: $start, displayedComponents: isAllDay ? [.date] : [.date, .hourAndMinute])
+                    DatePicker(L10n.tr("结束"), selection: $end, displayedComponents: isAllDay ? [.date] : [.date, .hourAndMinute])
+                    Picker(L10n.tr("重复"), selection: $recurrence) {
                         ForEach(EventRepeat.allCases) { value in Text(value.title).tag(value) }
                     }
                     if recurrence != .none {
-                        Toggle("指定重复结束日期", isOn: $hasRecurrenceEnd)
+                        Toggle(L10n.tr("指定重复结束日期"), isOn: $hasRecurrenceEnd)
                         if hasRecurrenceEnd {
-                            DatePicker("重复结束", selection: $recurrenceEnd, displayedComponents: .date)
+                            DatePicker(L10n.tr("重复结束"), selection: $recurrenceEnd, displayedComponents: .date)
                         }
                     }
-                    Picker("提醒", selection: $alertMinutes) {
-                        Text("无").tag(-1)
-                        Text("开始时").tag(0)
-                        Text("提前 5 分钟").tag(5)
-                        Text("提前 15 分钟").tag(15)
-                        Text("提前 30 分钟").tag(30)
-                        Text("提前 1 小时").tag(60)
-                        Text("提前 1 天").tag(1440)
+                    ForEach(0..<3, id: \.self) { index in
+                        Picker(index == 0 ? L10n.tr("提醒") : L10n.format("额外提醒 %@", String(index)), selection: $alertSelection[index]) {
+                            ForEach(EventAlertOption.options(allDay: isAllDay)) { option in
+                                Text(option.title).tag(option.id)
+                            }
+                        }
                     }
-                    TextField("地点", text: $location)
-                    TextField("网址", text: $url)
-                    TextField("备注", text: $notes)
+                    TextField(L10n.tr("地点"), text: $location)
+                    TextField(L10n.tr("网址"), text: $url)
+                    TextField(L10n.tr("备注"), text: $notes)
                 }
             }
             HStack {
-                Button("取消") { dismiss() }.keyboardShortcut(.cancelAction)
+                Button(L10n.tr("取消")) { dismiss() }.keyboardShortcut(.cancelAction)
                 Spacer()
-                Button("保存") { save() }
+                Button(L10n.tr("保存")) { save() }
                     .keyboardShortcut(.defaultAction)
                     .disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || calendarID.isEmpty)
             }
         }
         .padding(24)
         .frame(width: 440, height: 520)
-        .alert("无法保存日程", isPresented: Binding(
+        .alert(L10n.tr("无法保存日程"), isPresented: Binding(
             get: { errorMessage != nil },
             set: { if !$0 { errorMessage = nil } }
         )) {
-            Button("好") { errorMessage = nil }
+            Button(L10n.tr("好")) { errorMessage = nil }
         } message: {
             Text(errorMessage ?? "")
         }
@@ -105,7 +107,7 @@ struct NewCalendarEventView: View {
             title: title, calendarID: calendarID, start: startDate, end: endDate, isAllDay: isAllDay,
             location: location, notes: notes, url: url.trimmingCharacters(in: .whitespacesAndNewlines),
             recurrence: recurrence, recurrenceEnd: hasRecurrenceEnd && recurrence != .none ? recurrenceEnd : nil,
-            alertOffset: alertMinutes < 0 ? nil : TimeInterval(-alertMinutes * 60)
+            alertOffsets: EventAlertOption.offsets(alertSelection, allDay: isAllDay)
         )
         if model.create(draft) {
             dismiss()
@@ -124,38 +126,68 @@ struct CalendarEventDetailView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(event.title).font(.title2.bold())
-            Text(event.calendarTitle).foregroundStyle(.secondary)
-            Text(event.isAllDay ? "全天" : "\(event.start.formatted(date: .abbreviated, time: .shortened)) – \(event.end.formatted(date: .abbreviated, time: .shortened))")
-            if let location = event.location, !location.isEmpty { Label(location, systemImage: "location") }
-            if let notes = event.notes, !notes.isEmpty { Text(notes).textSelection(.enabled) }
-            if let url = event.url { Link(url.absoluteString, destination: url) }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(event.title).font(.title2.bold())
+                    Text(event.calendarTitle).foregroundStyle(.secondary)
+                    Text(event.isAllDay ? L10n.tr("全天") : "\(L10n.date(event.start)) – \(L10n.date(event.end))")
+                    if let location = event.location, !location.isEmpty { Label(location, systemImage: "location") }
+                    if let notes = event.notes, !notes.isEmpty { Text(notes).textSelection(.enabled) }
+                    if let url = event.url { Link(url.absoluteString, destination: url) }
+                    if let meeting = event.meetingURL {
+                        HStack {
+                            Label(L10n.tr("会议"), systemImage: "video")
+                            Spacer()
+                            if ["http", "https"].contains(meeting.scheme?.lowercased() ?? "") {
+                                Button(L10n.tr("复制链接")) { MeetingLink.copy(meeting) }
+                            }
+                            Button(L10n.tr("加入")) { MeetingLink.open(meeting) }
+                        }
+                    }
+                    if !event.attendees.isEmpty {
+                        Text(L10n.tr("参与者")).font(.headline)
+                        ForEach(event.attendees) { attendee in
+                            HStack {
+                                Text(attendee.name + (attendee.isCurrentUser ? L10n.tr("（我）") : ""))
+                                Spacer()
+                                Text(attendee.status).foregroundStyle(.secondary)
+                            }
+                        }
+                        if event.additionalAttendeeCount > 0 {
+                            Text(L10n.format("另有 %@ 位参与者", String(event.additionalAttendeeCount)))
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
             Spacer()
             HStack {
                 if event.canDelete {
-                    Button("删除…", role: .destructive) { confirmingDelete = true }
+                    Button(L10n.tr("删除…"), role: .destructive) { confirmingDelete = true }
                 }
                 Spacer()
-                Button("完成") { dismiss() }.keyboardShortcut(.defaultAction)
+                Button(L10n.tr("完成")) { dismiss() }.keyboardShortcut(.defaultAction)
             }
         }
         .padding(24)
         .frame(width: 380)
         .frame(minHeight: 240)
-        .confirmationDialog("删除日程？", isPresented: $confirmingDelete, titleVisibility: .visible) {
-            Button(event.isRecurring ? "删除此日程" : "删除", role: .destructive) {
+        .frame(maxHeight: 700)
+        .confirmationDialog(L10n.tr("删除日程？"), isPresented: $confirmingDelete, titleVisibility: .visible) {
+            Button(event.isRecurring ? L10n.tr("删除此日程") : L10n.tr("删除"), role: .destructive) {
                 onDelete(.occurrence)
                 dismiss()
             }
             if event.isRecurring {
-                Button("删除此日程及未来重复日程", role: .destructive) {
+                Button(L10n.tr("删除此日程及未来重复日程"), role: .destructive) {
                     onDelete(.future)
                     dismiss()
                 }
             }
-            Button("取消", role: .cancel) {}
+            Button(L10n.tr("取消"), role: .cancel) {}
         } message: {
-            Text("此操作会修改系统日历，无法在 Maco 中撤销。")
+            Text(L10n.tr("此操作会修改系统日历，无法在 Maco 中撤销。"))
         }
     }
 }

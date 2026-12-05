@@ -17,10 +17,10 @@ struct DashboardView: View {
                 statusOverview
                 if !store.isMonitoringActive {
                     HStack {
-                        Text("目标已启用不代表定时监控正在运行。")
+                        Text(L10n.tr("目标已启用不代表定时监控正在运行。"))
                             .foregroundStyle(.secondary)
                         Spacer()
-                        Button("启动监控") { store.startMonitoring() }
+                        Button(L10n.tr("启动监控")) { store.startMonitoring() }
                     }
                 }
                 latencyChart
@@ -58,26 +58,26 @@ private extension DashboardView {
     var statusOverview: some View {
         HStack(spacing: 16) {
             StatusCard(
-                title: "网络状态",
+                title: L10n.tr("网络状态"),
                 value: store.networkStatus.label,
                 icon: store.networkStatus.icon,
                 color: statusColor
             )
             StatusCard(
-                title: "网络延迟",
+                title: L10n.tr("网络延迟"),
                 value: store.currentLatencyMs.map { String(format: "%.0f ms", $0) } ?? "--",
                 icon: "gauge",
                 color: latencyColor
             )
             StatusCard(
-                title: "监控目标",
+                title: L10n.tr("监控目标"),
                 value: "\(store.targets.filter { $0.isOnline == true }.count) / \(store.targets.count)",
                 icon: "target",
                 color: .blue
             )
             StatusCard(
-                title: "监控状态",
-                value: store.isMonitoringActive ? "运行中" : "已停止",
+                title: L10n.tr("监控状态"),
+                value: store.isMonitoringActive ? L10n.tr("运行中") : L10n.tr("已停止"),
                 icon: store.isMonitoringActive ? "play.circle.fill" : "pause.circle.fill",
                 color: store.isMonitoringActive ? .green : .gray
             )
@@ -100,12 +100,12 @@ private extension DashboardView {
     var latencyChart: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("延迟趋势")
+                Text(L10n.tr("延迟趋势"))
                     .font(.headline)
                 Spacer()
                 Picker("", selection: $chartTimeRange) {
                     ForEach(ChartTimeRange.allCases, id: \.self) { range in
-                        Text(range.rawValue).tag(range)
+                        Text(range.label).tag(range)
                     }
                 }
                 .pickerStyle(.segmented)
@@ -115,25 +115,25 @@ private extension DashboardView {
             let data = filteredChartResults
             if data.isEmpty {
                 MonitoringEmptyState(
-                    "暂无延迟数据",
+                    L10n.tr("暂无延迟数据"),
                     systemImage: "chart.line.uptrend.xyaxis",
-                    description: Text("开启监控后将在此显示延迟趋势图")
+                    description: Text(L10n.tr("开启监控后将在此显示延迟趋势图"))
                 )
                 .frame(height: 200)
             } else {
                 Chart(data) { result in
                     LineMark(
-                        x: .value("时间", result.timestamp),
-                        y: .value("延迟", result.latencyMs!)
+                        x: .value(L10n.tr("时间"), result.timestamp),
+                        y: .value(L10n.tr("延迟"), result.latencyMs!)
                     )
-                    .foregroundStyle(by: .value("目标", result.targetName))
+                    .foregroundStyle(by: .value(L10n.tr("目标"), result.targetName))
                     .interpolationMethod(.monotone)
 
                     AreaMark(
-                        x: .value("时间", result.timestamp),
-                        y: .value("延迟", result.latencyMs!)
+                        x: .value(L10n.tr("时间"), result.timestamp),
+                        y: .value(L10n.tr("延迟"), result.latencyMs!)
                     )
-                    .foregroundStyle(by: .value("目标", result.targetName))
+                    .foregroundStyle(by: .value(L10n.tr("目标"), result.targetName))
                     .opacity(0.1)
                     .interpolationMethod(.monotone)
                 }
@@ -168,25 +168,25 @@ private extension DashboardView {
     var statisticsCards: some View {
         HStack(spacing: 16) {
             StatCard(
-                title: "可用率",
+                title: L10n.tr("可用率"),
                 value: availabilityText,
                 icon: "checkmark.shield.fill",
                 color: availabilityColor
             )
             StatCard(
-                title: "平均延迟",
+                title: L10n.tr("平均延迟"),
                 value: avgLatencyText,
                 icon: "clock",
                 color: .blue
             )
             StatCard(
-                title: "最长中断",
+                title: L10n.tr("最长中断"),
                 value: longestOutageText,
                 icon: "timer",
                 color: .orange
             )
             StatCard(
-                title: "检测次数",
+                title: L10n.tr("检测次数"),
                 value: "\(store.checkResults.count)",
                 icon: "number",
                 color: .purple
@@ -246,19 +246,19 @@ private extension DashboardView {
             }
         }
 
-        if maxDuration == 0 { return "无中断" }
+        if maxDuration == 0 { return L10n.tr("无中断") }
         return formatDuration(maxDuration)
     }
 
     func formatDuration(_ interval: TimeInterval) -> String {
         if interval < 60 {
-            return "\(Int(interval))秒"
+            return L10n.format("%@秒", String(Int(interval)))
         } else if interval < 3600 {
-            return "\(Int(interval / 60))分\(Int(interval.truncatingRemainder(dividingBy: 60)))秒"
+            return L10n.format("%@分%@秒", String(Int(interval / 60)), String(Int(interval.truncatingRemainder(dividingBy: 60))))
         } else {
             let hours = Int(interval / 3600)
             let mins = Int(interval.truncatingRemainder(dividingBy: 3600) / 60)
-            return "\(hours)小时\(mins)分"
+            return L10n.format("%@小时%@分", String(hours), String(mins))
         }
     }
 }
@@ -271,7 +271,7 @@ private extension DashboardView {
             if !store.targets.isEmpty {
                 VStack(alignment: .leading, spacing: 12) {
                     HStack {
-                        Text("监控目标")
+                        Text(L10n.tr("监控目标"))
                             .font(.headline)
                         Spacer()
                         Button {
@@ -283,7 +283,7 @@ private extension DashboardView {
                                 try? csv.write(to: url, atomically: true, encoding: .utf8)
                             }
                         } label: {
-                            Label("导出 CSV", systemImage: "square.and.arrow.up")
+                            Label(L10n.tr("导出 CSV"), systemImage: "square.and.arrow.up")
                         }
                         .controlSize(.small)
                     }
@@ -336,11 +336,11 @@ private extension DashboardView {
     var recentEvents: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("最近事件")
+                Text(L10n.tr("最近事件"))
                     .font(.headline)
                 Spacer()
                 if !store.events.isEmpty {
-                    Text("共 \(store.events.count) 条")
+                    Text(L10n.format("共 %@ 条", String(store.events.count)))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -348,9 +348,9 @@ private extension DashboardView {
 
             if store.events.isEmpty {
                 MonitoringEmptyState(
-                    "暂无事件",
+                    L10n.tr("暂无事件"),
                     systemImage: "tray",
-                    description: Text("开启监控后将在此显示网络事件")
+                    description: Text(L10n.tr("开启监控后将在此显示网络事件"))
                 )
                 .frame(height: 120)
             } else {
@@ -471,7 +471,7 @@ struct TargetStatusCard: View {
 
             HStack {
                 if !isOn {
-                    Text("已暂停")
+                    Text(L10n.tr("已暂停"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 } else if let latency = target.latencyMs {

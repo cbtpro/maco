@@ -39,7 +39,7 @@ struct SettingsView: View {
                 bottomSettingsBar
             }
         }
-        .navigationTitle("设置")
+        .navigationTitle(L10n.tr("设置"))
         .sheet(isPresented: Binding(
             get: { editingTarget != nil },
             set: { if !$0 { editingTarget = nil } }
@@ -83,15 +83,15 @@ struct SettingsView: View {
 private extension SettingsView {
     var addTargetSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("新建监控目标")
+            Text(L10n.tr("新建监控目标"))
                 .font(.headline)
 
             HStack(spacing: 10) {
-                TextField("名称", text: $newTargetName)
+                TextField(L10n.tr("名称"), text: $newTargetName)
                     .frame(width: 140)
                     .onSubmit { tryAddTarget() }
 
-                TextField("IP / 域名 / URL", text: $newTargetAddress)
+                TextField(L10n.tr("IP / 域名 / URL"), text: $newTargetAddress)
                     .onSubmit { tryAddTarget() }
 
                 Picker("", selection: $newTargetType) {
@@ -102,7 +102,7 @@ private extension SettingsView {
                 .frame(width: 90)
 
                 Button(action: tryAddTarget) {
-                    Label("添加", systemImage: "plus.circle.fill")
+                    Label(L10n.tr("添加"), systemImage: "plus.circle.fill")
                 }
                 .keyboardShortcut(.return, modifiers: [.command])
                 .disabled(!canAddTarget)
@@ -134,9 +134,9 @@ private extension SettingsView {
         VStack(spacing: 0) {
             if store.targets.isEmpty {
                 MonitoringEmptyState(
-                    "暂无监控目标",
+                    L10n.tr("暂无监控目标"),
                     systemImage: "target",
-                    description: Text("在上方添加 IP、域名或 HTTP 地址来开始监控")
+                    description: Text(L10n.tr("在上方添加 IP、域名或 HTTP 地址来开始监控"))
                 )
                 .frame(height: 120)
             } else {
@@ -148,7 +148,7 @@ private extension SettingsView {
 
     var targetTable: some View {
         Table(store.targets, selection: $selectedTargetIDs) {
-            TableColumn("启用") { target in
+            TableColumn(L10n.tr("启用")) { target in
                 Toggle("", isOn: Binding(
                     get: { target.isEnabled },
                     set: { _ in store.toggleTargetEnabled(id: target.id) }
@@ -159,18 +159,18 @@ private extension SettingsView {
             }
             .width(40)
 
-            TableColumn("名称") { target in
+            TableColumn(L10n.tr("名称")) { target in
                 Text(target.name)
                     .opacity(target.isEnabled ? 1.0 : 0.5)
             }
             .width(min: 100, max: 180)
 
-            TableColumn("地址") { target in
+            TableColumn(L10n.tr("地址")) { target in
                 Text(target.address)
                     .foregroundStyle(.secondary)
             }
 
-            TableColumn("类型") { target in
+            TableColumn(L10n.tr("类型")) { target in
                 Text(target.type.label)
                     .font(.caption)
                     .padding(.horizontal, 6)
@@ -179,12 +179,12 @@ private extension SettingsView {
             }
             .width(60)
 
-            TableColumn("状态") { target in
+            TableColumn(L10n.tr("状态")) { target in
                 StatusCell(target: target)
             }
             .width(min: 80, max: 130)
 
-            TableColumn("最近检测") { target in
+            TableColumn(L10n.tr("最近检测")) { target in
                 Group {
                     if let date = target.lastChecked {
                         Text(date, style: .relative)
@@ -212,10 +212,10 @@ private extension SettingsView {
     func contextMenuContent(_ selectedIDs: Set<MonitorTarget.ID>) -> some View {
         if selectedIDs.count == 1, let id = selectedIDs.first,
            let target = store.targets.first(where: { $0.id == id }) {
-            Button("编辑…") { beginEdit(target) }
-            Button("删除", role: .destructive) { store.removeTarget(id: id) }
+            Button(L10n.tr("编辑…")) { beginEdit(target) }
+            Button(L10n.tr("删除"), role: .destructive) { store.removeTarget(id: id) }
         } else if !selectedIDs.isEmpty {
-            Button("删除所选", role: .destructive) {
+            Button(L10n.tr("删除所选"), role: .destructive) {
                 store.targets.removeAll { selectedIDs.contains($0.id) }
                 store.saveSettings()
             }
@@ -236,19 +236,19 @@ private extension SettingsView {
                 HStack {
                     Image(systemName: "bell.badge")
                         .foregroundStyle(.blue)
-                    Text("告警规则")
+                    Text(L10n.tr("告警规则"))
                         .font(.headline)
                     Spacer()
                     Button {
                         showingAddRule = true
                     } label: {
-                        Label("添加规则", systemImage: "plus")
+                        Label(L10n.tr("添加规则"), systemImage: "plus")
                     }
                     .controlSize(.small)
                 }
 
                 if store.alertRules.isEmpty {
-                    Text("暂无告警规则，点击「添加规则」创建")
+                    Text(L10n.tr("暂无告警规则，点击「添加规则」创建"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -285,19 +285,19 @@ private extension SettingsView {
                 HStack {
                     Image(systemName: "link")
                         .foregroundStyle(.orange)
-                    Text("通知渠道 (Webhook)")
+                    Text(L10n.tr("通知渠道 (Webhook)"))
                         .font(.headline)
                     Spacer()
                     Button {
                         showingAddWebhook = true
                     } label: {
-                        Label("添加渠道", systemImage: "plus")
+                        Label(L10n.tr("添加渠道"), systemImage: "plus")
                     }
                     .controlSize(.small)
                 }
 
                 if store.webhooks.isEmpty {
-                    Text("暂无通知渠道，支持钉钉、飞书、企业微信 Webhook")
+                    Text(L10n.tr("暂无通知渠道，支持钉钉、飞书、企业微信 Webhook"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -316,7 +316,7 @@ private extension SettingsView {
                         }
                     }
                 }
-                Text("Webhook URL 以本地偏好设置明文保存；启用渠道或点击测试会向对应服务发送数据。")
+                Text(L10n.tr("Webhook URL 以本地偏好设置明文保存；启用渠道或点击测试会向对应服务发送数据。"))
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
@@ -336,19 +336,19 @@ private extension SettingsView {
                 HStack {
                     Image(systemName: "doc.text")
                         .foregroundStyle(.purple)
-                    Text("消息模板")
+                    Text(L10n.tr("消息模板"))
                         .font(.headline)
                     Spacer()
                     Button {
                         store.messageTemplate = MonitorStore.defaultTemplate
                         store.saveSettings()
                     } label: {
-                        Label("恢复默认", systemImage: "arrow.counterclockwise")
+                        Label(L10n.tr("恢复默认"), systemImage: "arrow.counterclockwise")
                     }
                     .controlSize(.small)
                 }
 
-                Text("支持变量：{{目标名称}} {{目标地址}} {{状态}} {{延迟}} {{时间}}")
+                Text(L10n.tr("支持变量：{{目标名称}} {{目标地址}} {{状态}} {{延迟}} {{时间}}"))
                     .font(.caption2)
                     .foregroundStyle(.tertiary)
 
@@ -369,10 +369,10 @@ private extension SettingsView {
                 HStack {
                     // Preview
                     if let firstTarget = store.targets.first {
-                        Text("预览：")
+                        Text(L10n.tr("预览："))
                             .font(.caption)
                             .foregroundStyle(.secondary)
-                        Text(store.renderTemplate(forTarget: firstTarget, status: "在线", latency: 42))
+                        Text(store.renderTemplate(forTarget: firstTarget, status: L10n.tr("在线"), latency: 42))
                             .font(.caption)
                             .foregroundStyle(.tertiary)
                             .lineLimit(3)
@@ -409,14 +409,14 @@ private extension SettingsView {
                                 templateTestState = .idle
                             }
                         } label: {
-                            Label("测试", systemImage: "paperplane")
+                            Label(L10n.tr("测试"), systemImage: "paperplane")
                         }
                         .disabled(templateTestState == .testing || store.webhooks.filter { $0.isEnabled }.isEmpty)
                     }
                 }
 
                 if store.webhooks.filter({ $0.isEnabled }).isEmpty {
-                    Text("需要先添加并启用至少一个通知渠道")
+                    Text(L10n.tr("需要先添加并启用至少一个通知渠道"))
                         .font(.caption2)
                         .foregroundStyle(.orange)
                 }
@@ -433,7 +433,7 @@ private extension SettingsView {
 private extension SettingsView {
     var bottomSettingsBar: some View {
         VStack(spacing: 12) {
-            Text("开启监控或立即检测会访问配置的目标及 223.5.5.5；主机检测使用 ICMP，可能受网络限制。")
+            Text(L10n.tr("开启监控或立即检测会访问配置的目标及 223.5.5.5；主机检测使用 ICMP，可能受网络限制。"))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -441,7 +441,7 @@ private extension SettingsView {
                 HStack(spacing: 6) {
                     Image(systemName: "clock")
                         .foregroundStyle(.secondary)
-                    Text("间隔")
+                    Text(L10n.tr("间隔"))
                         .foregroundStyle(.secondary)
                     Picker("", selection: $store.checkInterval) {
                         Text("10s").tag(TimeInterval(10))
@@ -460,7 +460,7 @@ private extension SettingsView {
                 HStack(spacing: 6) {
                     Image(systemName: "gauge")
                         .foregroundStyle(.secondary)
-                    Text("延迟阈值")
+                    Text(L10n.tr("延迟阈值"))
                         .foregroundStyle(.secondary)
                     Picker("", selection: $store.highLatencyThresholdMs) {
                         Text("100ms").tag(Double(100))
@@ -477,7 +477,7 @@ private extension SettingsView {
                 HStack(spacing: 6) {
                     Image(systemName: "bell")
                         .foregroundStyle(.secondary)
-                    Text("通知节流")
+                    Text(L10n.tr("通知节流"))
                         .foregroundStyle(.secondary)
                     Picker("", selection: $store.notificationThrottleSec) {
                         Text("30s").tag(TimeInterval(30))
@@ -495,13 +495,13 @@ private extension SettingsView {
             }
 
             HStack(spacing: 24) {
-                Toggle("开机启动", isOn: Binding(
+                Toggle(L10n.tr("开机启动"), isOn: Binding(
                     get: { store.launchAtLoginEnabled },
                     set: { store.setLaunchAtLogin($0) }
                 ))
                 .toggleStyle(.switch)
 
-                Toggle("定时监控", isOn: Binding(
+                Toggle(L10n.tr("定时监控"), isOn: Binding(
                     get: { store.isMonitoringEnabled },
                     set: { enabled in
                         if enabled {
@@ -518,7 +518,7 @@ private extension SettingsView {
                 Button {
                     Task { await store.runChecks(force: true) }
                 } label: {
-                    Label("立即检测", systemImage: "arrow.clockwise")
+                    Label(L10n.tr("立即检测"), systemImage: "arrow.clockwise")
                 }
                 .disabled(store.isChecking)
 
@@ -545,14 +545,14 @@ private struct StatusCell: View {
                 HStack(spacing: 4) {
                     Image(systemName: "pause.circle")
                         .foregroundStyle(.secondary)
-                    Text("已禁用")
+                    Text(L10n.tr("已禁用"))
                         .foregroundStyle(.secondary)
                 }
             } else if target.isOnline == nil {
                 HStack(spacing: 4) {
                     Image(systemName: "questionmark.circle")
                         .foregroundStyle(.gray)
-                    Text("未检测")
+                    Text(L10n.tr("未检测"))
                         .foregroundStyle(.secondary)
                 }
             } else if target.isOnline! {
@@ -568,7 +568,7 @@ private struct StatusCell: View {
                 HStack(spacing: 4) {
                     Image(systemName: "xmark.circle.fill")
                         .foregroundStyle(.red)
-                    Text("离线")
+                    Text(L10n.tr("离线"))
                         .foregroundStyle(.red)
                 }
             }
@@ -628,7 +628,7 @@ struct EditTargetSheet: View {
 
     var body: some View {
         ModalSheet(
-            title: "编辑监控目标",
+            title: L10n.tr("编辑监控目标"),
             saveDisabled: !canSave,
             onSave: {
                 var updated = target
@@ -644,26 +644,26 @@ struct EditTargetSheet: View {
         ) {
             VStack(alignment: .leading, spacing: 12) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("名称")
+                    Text(L10n.tr("名称"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    TextField("名称", text: $name)
+                    TextField(L10n.tr("名称"), text: $name)
                         .textFieldStyle(.roundedBorder)
                 }
 
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("地址")
+                    Text(L10n.tr("地址"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    TextField("IP / 域名 / URL", text: $address)
+                    TextField(L10n.tr("IP / 域名 / URL"), text: $address)
                         .textFieldStyle(.roundedBorder)
                 }
 
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("类型")
+                    Text(L10n.tr("类型"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    Picker("类型", selection: $type) {
+                    Picker(L10n.tr("类型"), selection: $type) {
                         ForEach(TargetType.allCases, id: \.self) { t in
                             Text(t.label).tag(t)
                         }
@@ -676,14 +676,14 @@ struct EditTargetSheet: View {
 
             // Per-target configuration overrides
             VStack(alignment: .leading, spacing: 12) {
-                Text("独立配置")
+                Text(L10n.tr("独立配置"))
                     .font(.headline)
-                Text("开启后可为此目标设置独立于全局的参数")
+                Text(L10n.tr("开启后可为此目标设置独立于全局的参数"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
 
                 VStack(alignment: .leading, spacing: 10) {
-                    Toggle("检测间隔", isOn: $hasIntervalOverride)
+                    Toggle(L10n.tr("检测间隔"), isOn: $hasIntervalOverride)
                         .toggleStyle(.switch)
                         .controlSize(.small)
                     if hasIntervalOverride {
@@ -696,14 +696,14 @@ struct EditTargetSheet: View {
                         }
                         .pickerStyle(.segmented)
                     } else {
-                        Text("跟随全局：\(formatInterval(store.checkInterval))")
+                        Text(L10n.format("跟随全局：%@", formatInterval(store.checkInterval)))
                             .font(.caption2)
                             .foregroundStyle(.tertiary)
                     }
                 }
 
                 VStack(alignment: .leading, spacing: 10) {
-                    Toggle("延迟阈值", isOn: $hasLatencyOverride)
+                    Toggle(L10n.tr("延迟阈值"), isOn: $hasLatencyOverride)
                         .toggleStyle(.switch)
                         .controlSize(.small)
                     if hasLatencyOverride {
@@ -714,14 +714,14 @@ struct EditTargetSheet: View {
                                 .frame(width: 60)
                         }
                     } else {
-                        Text("跟随全局：\(Int(store.highLatencyThresholdMs))ms")
+                        Text(L10n.format("跟随全局：%@ms", String(Int(store.highLatencyThresholdMs))))
                             .font(.caption2)
                             .foregroundStyle(.tertiary)
                     }
                 }
 
                 VStack(alignment: .leading, spacing: 10) {
-                    Toggle("通知节流", isOn: $hasThrottleOverride)
+                    Toggle(L10n.tr("通知节流"), isOn: $hasThrottleOverride)
                         .toggleStyle(.switch)
                         .controlSize(.small)
                     if hasThrottleOverride {
@@ -733,18 +733,18 @@ struct EditTargetSheet: View {
                         }
                         .pickerStyle(.segmented)
                     } else {
-                        Text("跟随全局：\(formatInterval(store.notificationThrottleSec))")
+                        Text(L10n.format("跟随全局：%@", formatInterval(store.notificationThrottleSec)))
                             .font(.caption2)
                             .foregroundStyle(.tertiary)
                     }
                 }
 
                 VStack(alignment: .leading, spacing: 10) {
-                    Toggle("消息模板", isOn: $hasTemplateOverride)
+                    Toggle(L10n.tr("消息模板"), isOn: $hasTemplateOverride)
                         .toggleStyle(.switch)
                         .controlSize(.small)
                     if hasTemplateOverride {
-                        Text("支持变量：{{目标名称}} {{目标地址}} {{状态}} {{延迟}} {{时间}}")
+                        Text(L10n.tr("支持变量：{{目标名称}} {{目标地址}} {{状态}} {{延迟}} {{时间}}"))
                             .font(.caption2)
                             .foregroundStyle(.tertiary)
 
@@ -785,13 +785,13 @@ struct EditTargetSheet: View {
                                     templateTestState = .idle
                                 }
                             } label: {
-                                Label("测试模板", systemImage: "paperplane")
+                                Label(L10n.tr("测试模板"), systemImage: "paperplane")
                             }
                             .controlSize(.small)
                             .disabled(templateTestState == .testing || store.webhooks.filter { $0.isEnabled }.isEmpty)
                         }
                     } else {
-                        Text("跟随全局模板")
+                        Text(L10n.tr("跟随全局模板"))
                             .font(.caption2)
                             .foregroundStyle(.tertiary)
                     }
@@ -838,21 +838,21 @@ private struct AlertRuleRow: View {
 
                 HStack(spacing: 8) {
                     if rule.consecutiveFailures > 0 {
-                        Text("连续失败 \(rule.consecutiveFailures) 次")
+                        Text(L10n.format("连续失败 %@ 次", String(rule.consecutiveFailures)))
                             .font(.caption2)
                             .padding(.horizontal, 6)
                             .padding(.vertical, 2)
                             .background(.red.opacity(0.1), in: Capsule())
                     }
                     if let warn = rule.latencyWarningMs {
-                        Text("延迟 ≥\(Int(warn))ms")
+                        Text(L10n.format("延迟 ≥%@ms", String(Int(warn))))
                             .font(.caption2)
                             .padding(.horizontal, 6)
                             .padding(.vertical, 2)
                             .background(.yellow.opacity(0.1), in: Capsule())
                     }
                     if let crit = rule.latencyCriticalMs {
-                        Text("严重 ≥\(Int(crit))ms")
+                        Text(L10n.format("严重 ≥%@ms", String(Int(crit))))
                             .font(.caption2)
                             .padding(.horizontal, 6)
                             .padding(.vertical, 2)
@@ -869,12 +869,12 @@ private struct AlertRuleRow: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 } else {
-                    Text("已删除目标")
+                    Text(L10n.tr("已删除目标"))
                         .font(.caption)
                         .foregroundStyle(.tertiary)
                 }
             } else {
-                Text("所有目标")
+                Text(L10n.tr("所有目标"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -929,7 +929,7 @@ private struct WebhookRow: View {
 
             Spacer()
 
-            Text(URLComponents(string: webhook.url)?.host ?? "无效地址")
+            Text(URLComponents(string: webhook.url)?.host ?? L10n.tr("无效地址"))
                 .font(.caption)
                 .foregroundStyle(.tertiary)
                 .lineLimit(1)
@@ -987,7 +987,7 @@ struct AlertRuleSheet: View {
 
     var body: some View {
         ModalSheet(
-            title: rule == nil ? "新建告警规则" : "编辑告警规则",
+            title: rule == nil ? L10n.tr("新建告警规则") : L10n.tr("编辑告警规则"),
             saveDisabled: !canSave,
             onSave: {
                 var newRule = rule ?? AlertRule(name: "")
@@ -1001,19 +1001,19 @@ struct AlertRuleSheet: View {
         ) {
             VStack(alignment: .leading, spacing: 12) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("规则名称")
+                    Text(L10n.tr("规则名称"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    TextField("如：延迟告警", text: $name)
+                    TextField(L10n.tr("如：延迟告警"), text: $name)
                         .textFieldStyle(.roundedBorder)
                 }
 
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("应用目标")
+                    Text(L10n.tr("应用目标"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     Picker("", selection: $targetId) {
-                        Text("所有目标").tag(UUID?.none)
+                        Text(L10n.tr("所有目标")).tag(UUID?.none)
                         ForEach(store.targets) { target in
                             Text(target.name).tag(UUID?.some(target.id))
                         }
@@ -1022,24 +1022,24 @@ struct AlertRuleSheet: View {
                 }
 
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("连续失败次数")
+                    Text(L10n.tr("连续失败次数"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     HStack {
                         Stepper("", value: $consecutiveFailures, in: 0...20)
                             .labelsHidden()
-                        Text("\(consecutiveFailures) 次")
+                        Text(L10n.format("%@ 次", String(consecutiveFailures)))
                             .monospacedDigit()
                     }
                     if consecutiveFailures == 0 {
-                        Text("设为 0 表示不启用连续失败检测")
+                        Text(L10n.tr("设为 0 表示不启用连续失败检测"))
                             .font(.caption2)
                             .foregroundStyle(.tertiary)
                     }
                 }
 
                 VStack(alignment: .leading, spacing: 8) {
-                    Toggle("延迟警告阈值", isOn: $hasLatencyWarning)
+                    Toggle(L10n.tr("延迟警告阈值"), isOn: $hasLatencyWarning)
                         .toggleStyle(.switch)
                     if hasLatencyWarning {
                         HStack {
@@ -1052,7 +1052,7 @@ struct AlertRuleSheet: View {
                 }
 
                 VStack(alignment: .leading, spacing: 8) {
-                    Toggle("延迟严重阈值", isOn: $hasLatencyCritical)
+                    Toggle(L10n.tr("延迟严重阈值"), isOn: $hasLatencyCritical)
                         .toggleStyle(.switch)
                     if hasLatencyCritical {
                         HStack {
@@ -1105,10 +1105,10 @@ struct WebhookSheet: View {
 
     var body: some View {
         ModalSheet(
-            title: webhook == nil ? "新建通知渠道" : "编辑通知渠道",
+            title: webhook == nil ? L10n.tr("新建通知渠道") : L10n.tr("编辑通知渠道"),
             buttons: {
                 HStack {
-                    Button("取消") { dismiss() }
+                    Button(L10n.tr("取消")) { dismiss() }
                         .keyboardShortcut(.cancelAction)
 
                     Spacer()
@@ -1137,12 +1137,12 @@ struct WebhookSheet: View {
                                 testState = .idle
                             }
                         } label: {
-                            Label("测试", systemImage: "paperplane")
+                            Label(L10n.tr("测试"), systemImage: "paperplane")
                         }
                         .disabled(testState == .testing || !canTestURL)
                     }
 
-                    Button("保存") {
+                    Button(L10n.tr("保存")) {
                         var newWebhook = webhook ?? WebhookConfig(name: "", type: type, url: "")
                         newWebhook.name = name.trimmingCharacters(in: .whitespaces)
                         newWebhook.type = type
@@ -1157,18 +1157,18 @@ struct WebhookSheet: View {
             content: {
                 VStack(alignment: .leading, spacing: 12) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("渠道名称")
+                        Text(L10n.tr("渠道名称"))
                             .font(.caption)
                             .foregroundStyle(.secondary)
-                        TextField("如：运维群钉钉", text: $name)
+                        TextField(L10n.tr("如：运维群钉钉"), text: $name)
                             .textFieldStyle(.roundedBorder)
                     }
 
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("平台类型")
+                        Text(L10n.tr("平台类型"))
                             .font(.caption)
                             .foregroundStyle(.secondary)
-                        Picker("类型", selection: $type) {
+                        Picker(L10n.tr("类型"), selection: $type) {
                             ForEach(WebhookType.allCases, id: \.self) { t in
                                 Text(t.label).tag(t)
                             }
@@ -1195,11 +1195,11 @@ struct WebhookSheet: View {
     private var webhookHint: String {
         switch type {
         case .dingtalk:
-            return "钉钉群 → 设置 → 智能群助手 → 添加机器人 → 自定义 → 获取 Webhook URL"
+            return L10n.tr("钉钉群 → 设置 → 智能群助手 → 添加机器人 → 自定义 → 获取 Webhook URL")
         case .feishu:
-            return "飞书群 → 设置 → 群机器人 → 添加机器人 → 自定义机器人 → 获取 Webhook URL"
+            return L10n.tr("飞书群 → 设置 → 群机器人 → 添加机器人 → 自定义机器人 → 获取 Webhook URL")
         case .wechatWork:
-            return "企业微信群 → 右上角 → 群机器人 → 添加 → 获取 Webhook URL"
+            return L10n.tr("企业微信群 → 右上角 → 群机器人 → 添加 → 获取 Webhook URL")
         }
     }
 }

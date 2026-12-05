@@ -2,9 +2,11 @@ import SwiftUI
 
 struct RootView: View {
     @ObservedObject var coordinator: AppCoordinator
+    @Environment(\.openWindow) private var openWindow
     var overviewProvider: SystemOverviewProviding = LocalSystemOverviewProvider()
     var networkStore: MonitorStore?
     var calendarModel: CalendarViewModel?
+    var reminderModel: ReminderViewModel?
 
     var body: some View {
         NavigationSplitView {
@@ -21,14 +23,21 @@ struct RootView: View {
                 } else if section == .network {
                     NetworkMonitoringView(store: networkStore)
                 } else if section == .calendar {
-                    CalendarPanelView(model: calendarModel)
+                    CalendarPanelView(model: calendarModel, reminders: reminderModel)
                 } else {
                     PlaceholderView(section: section)
                 }
             } else {
-                Text("请选择一个模块")
+                Text(L10n.tr("请选择一个模块"))
                     .foregroundStyle(.secondary)
             }
+        }
+        .onOpenURL { url in
+            guard let date = CalendarWidgetLink.date(from: url) else { return }
+            coordinator.selection = .calendar
+            (calendarModel ?? CalendarViewModel.shared).select(date)
+            openWindow(id: "main")
+            NSApplication.shared.activate(ignoringOtherApps: true)
         }
     }
 }
@@ -37,7 +46,8 @@ struct RootView: View {
 @available(macOS 14.0, *)
 #Preview("Maco 主窗口") {
     RootView(coordinator: AppCoordinator(), overviewProvider: PreviewFixtures.overview(),
-             networkStore: PreviewFixtures.network(), calendarModel: PreviewFixtures.calendar())
+             networkStore: PreviewFixtures.network(), calendarModel: PreviewFixtures.calendar(),
+             reminderModel: PreviewFixtures.reminders())
         .frame(width: 1000, height: 680)
 }
 #endif

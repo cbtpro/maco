@@ -26,6 +26,19 @@ struct CalendarEntry: Identifiable, Equatable {
     let url: URL?
     let isRecurring: Bool
     let canDelete: Bool
+    var attendees: [CalendarAttendee] = []
+    var additionalAttendeeCount: Int = 0
+
+    var meetingURL: URL? {
+        MeetingLink.first(in: [location, url?.absoluteString, notes].compactMap { $0 })
+    }
+}
+
+struct CalendarAttendee: Identifiable, Equatable {
+    let id: String
+    let name: String
+    let status: String
+    let isCurrentUser: Bool
 }
 
 enum EventRepeat: String, CaseIterable, Identifiable {
@@ -33,12 +46,12 @@ enum EventRepeat: String, CaseIterable, Identifiable {
     var id: Self { self }
     var title: String {
         switch self {
-        case .none: return "不重复"
-        case .daily: return "每天"
-        case .weekly: return "每周"
-        case .biweekly: return "每两周"
-        case .monthly: return "每月"
-        case .yearly: return "每年"
+        case .none: return L10n.tr("不重复")
+        case .daily: return L10n.tr("每天")
+        case .weekly: return L10n.tr("每周")
+        case .biweekly: return L10n.tr("每两周")
+        case .monthly: return L10n.tr("每月")
+        case .yearly: return L10n.tr("每年")
         }
     }
 }
@@ -54,7 +67,42 @@ struct NewCalendarEvent {
     var url: String
     var recurrence: EventRepeat
     var recurrenceEnd: Date?
-    var alertOffset: TimeInterval?
+    var alertOffsets: [TimeInterval]
+}
+
+struct EventAlertOption: Identifiable {
+    let id: Int
+    let title: String
+    static let none = Int.max
+
+    static func options(allDay: Bool) -> [EventAlertOption] {
+        if allDay {
+            return [EventAlertOption(id: none, title: L10n.tr("无")),
+                    EventAlertOption(id: 32_400, title: L10n.tr("当天 9:00")),
+                    EventAlertOption(id: -54_000, title: L10n.tr("提前 1 天 9:00")),
+                    EventAlertOption(id: -140_400, title: L10n.tr("提前 2 天 9:00")),
+                    EventAlertOption(id: -572_400, title: L10n.tr("提前 1 周 9:00"))]
+        }
+        return [EventAlertOption(id: none, title: L10n.tr("无")),
+                EventAlertOption(id: 0, title: L10n.tr("开始时")),
+                EventAlertOption(id: -300, title: L10n.tr("提前 5 分钟")),
+                EventAlertOption(id: -600, title: L10n.tr("提前 10 分钟")),
+                EventAlertOption(id: -900, title: L10n.tr("提前 15 分钟")),
+                EventAlertOption(id: -1800, title: L10n.tr("提前 30 分钟")),
+                EventAlertOption(id: -3600, title: L10n.tr("提前 1 小时")),
+                EventAlertOption(id: -7200, title: L10n.tr("提前 2 小时")),
+                EventAlertOption(id: -86400, title: L10n.tr("提前 1 天")),
+                EventAlertOption(id: -172800, title: L10n.tr("提前 2 天"))]
+    }
+
+    static func offsets(_ selection: [Int], allDay: Bool) -> [TimeInterval] {
+        let allowed = Set(options(allDay: allDay).map(\.id))
+        var seen = Set<Int>()
+        return selection.prefix(3).compactMap { value in
+            guard value != none, allowed.contains(value), seen.insert(value).inserted else { return nil }
+            return TimeInterval(value)
+        }
+    }
 }
 
 enum CalendarDeleteSpan {
@@ -68,27 +116,9 @@ enum CalendarError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .unavailable: return "日程已不存在，或日历权限不可用。"
-        case .invalidEvent: return "请填写标题，确认结束时间晚于开始时间，并检查网址。"
-        case .readOnly: return "所选日历不可修改。"
+        case .unavailable: return L10n.tr("日程已不存在，或日历权限不可用。")
+        case .invalidEvent: return L10n.tr("请填写标题，确认结束时间晚于开始时间，并检查网址。")
+        case .readOnly: return L10n.tr("所选日历不可修改。")
         }
-    }
-}
-
-struct CalendarGrid {
-    let days: [Date]
-    let weekdaySymbols: [String]
-
-    init(month: Date, calendar: Calendar) {
-        guard let interval = calendar.dateInterval(of: .month, for: month),
-              let startWeek = calendar.dateInterval(of: .weekOfYear, for: interval.start) else {
-            days = []
-            weekdaySymbols = []
-            return
-        }
-        days = (0..<42).compactMap { calendar.date(byAdding: .day, value: $0, to: startWeek.start) }
-        let symbols = calendar.veryShortStandaloneWeekdaySymbols
-        let offset = calendar.firstWeekday - 1
-        weekdaySymbols = (0..<7).map { symbols[($0 + offset) % 7] }
     }
 }

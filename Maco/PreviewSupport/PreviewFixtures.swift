@@ -20,6 +20,7 @@ private final class PreviewDefaults: UserDefaults {
     override func set(_ value: Bool, forKey key: String) { values[key] = value }
     override func set(_ value: Int, forKey key: String) { values[key] = value }
     override func set(_ value: Double, forKey key: String) { values[key] = value }
+    override func removeObject(forKey key: String) { values.removeValue(forKey: key) }
 }
 
 private struct PreviewOverviewProvider: SystemOverviewProviding {
@@ -71,12 +72,48 @@ private final class PreviewCalendarService: CalendarServing {
 }
 
 @MainActor
+private final class PreviewReminderService: RemindersServing {
+    var access: CalendarAccess = .authorized
+    private var entries: [ReminderEntry] = [
+        ReminderEntry(id: "preview-reminder", reminderID: "preview-reminder", title: "准备会议材料",
+                      dueDate: Date(), hasTime: false, listID: "preview-list", listTitle: "示例",
+                      isCompleted: false, isRecurring: false, isFutureOccurrence: false, canWrite: true)
+    ]
+
+    func requestAccess() async throws -> Bool { access = .authorized; return true }
+    func lists() -> [CalendarSource] {
+        [CalendarSource(id: "preview-list", title: "示例", source: "示例", colorHex: "007AFF", canWrite: true)]
+    }
+    func reminders(listIDs: Set<String>, from: Date, to: Date, showCompleted: Bool) async -> [ReminderEntry] {
+        entries.filter { listIDs.contains($0.listID) && (showCompleted || !$0.isCompleted) }
+    }
+    func setCompleted(_ entry: ReminderEntry, completed: Bool) throws {
+        entries = entries.map {
+            guard $0.id == entry.id else { return $0 }
+            return ReminderEntry(id: $0.id, reminderID: $0.reminderID, title: $0.title, dueDate: $0.dueDate,
+                                 hasTime: $0.hasTime, listID: $0.listID, listTitle: $0.listTitle,
+                                 isCompleted: completed, isRecurring: $0.isRecurring,
+                                 isFutureOccurrence: $0.isFutureOccurrence, canWrite: $0.canWrite)
+        }
+    }
+}
+
+@MainActor
 enum PreviewFixtures {
+    static func defaults() -> UserDefaults { PreviewDefaults() }
     static func overview() -> SystemOverviewProviding { PreviewOverviewProvider() }
 
     static func calendar(access: CalendarAccess = .authorized) -> CalendarViewModel {
         let model = CalendarViewModel(service: PreviewCalendarService(access: access),
                                       defaults: PreviewDefaults(), observeSystemChanges: false)
+        model.refresh()
+        return model
+    }
+
+    static func reminders() -> ReminderViewModel {
+        let defaults = PreviewDefaults()
+        defaults.set(true, forKey: "calendar_reminders_enabled")
+        let model = ReminderViewModel(service: PreviewReminderService(), defaults: defaults, observeSystemChanges: false)
         model.refresh()
         return model
     }

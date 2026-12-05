@@ -15,7 +15,7 @@ final class OverviewViewModel: ObservableObject {
     }
 
     static func storageString(_ bytes: Int64?) -> String {
-        guard let bytes, bytes >= 0 else { return "不可用" }
+        guard let bytes, bytes >= 0 else { return L10n.tr("不可用") }
         return ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
     }
 }

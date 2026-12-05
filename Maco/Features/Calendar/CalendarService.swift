@@ -59,7 +59,7 @@ final class EventKitCalendarService: CalendarServing {
     func calendars() -> [CalendarSource] {
         guard access == .authorized else { return [] }
         return store.calendars(for: .event).map {
-            CalendarSource(id: $0.calendarIdentifier, title: $0.title, source: $0.source?.title ?? "其他",
+            CalendarSource(id: $0.calendarIdentifier, title: $0.title, source: $0.source?.title ?? L10n.tr("其他"),
                            colorHex: colorHex($0.cgColor), canWrite: $0.allowsContentModifications)
         }.sorted { ($0.source, $0.title) < ($1.source, $1.title) }
     }
@@ -79,12 +79,19 @@ final class EventKitCalendarService: CalendarServing {
         return store.events(matching: predicate).map { event in
             let id = "\(event.eventIdentifier ?? event.calendarItemIdentifier):\(event.startDate.timeIntervalSinceReferenceDate)"
             eventCache[id] = event
+            let attendees = event.attendees ?? []
             return CalendarEntry(
-                id: id, title: event.title ?? "无标题", start: event.startDate, end: event.endDate,
+                id: id, title: event.title ?? L10n.tr("无标题"), start: event.startDate, end: event.endDate,
                 isAllDay: event.isAllDay, calendarID: event.calendar.calendarIdentifier,
                 calendarTitle: event.calendar.title, colorHex: colorHex(event.calendar.cgColor),
                 location: event.location, notes: event.notes, url: event.url,
-                isRecurring: event.hasRecurrenceRules, canDelete: event.calendar.allowsContentModifications
+                isRecurring: event.hasRecurrenceRules, canDelete: event.calendar.allowsContentModifications,
+                attendees: attendees.prefix(50).enumerated().map { index, attendee in
+                    CalendarAttendee(id: "\(index)", name: attendee.name ?? L10n.tr("参与者"),
+                                     status: attendeeStatus(attendee.participantStatus),
+                                     isCurrentUser: attendee.isCurrentUser)
+                },
+                additionalAttendeeCount: max(0, attendees.count - 50)
             )
         }.sorted { ($0.start, $0.title) < ($1.start, $1.title) }
     }
@@ -107,7 +114,9 @@ final class EventKitCalendarService: CalendarServing {
         event.location = draft.location.isEmpty ? nil : draft.location
         event.notes = draft.notes.isEmpty ? nil : draft.notes
         event.url = draft.url.isEmpty ? nil : URL(string: draft.url)
-        if let alert = draft.alertOffset { event.addAlarm(EKAlarm(relativeOffset: alert)) }
+        for alert in Set(draft.alertOffsets).sorted().prefix(3) {
+            event.addAlarm(EKAlarm(relativeOffset: alert))
+        }
         if draft.recurrence != .none {
             let frequency: EKRecurrenceFrequency
             let interval: Int
@@ -136,5 +145,18 @@ final class EventKitCalendarService: CalendarServing {
             ?? NSColor(srgbRed: 0, green: 0.478, blue: 1, alpha: 1)
         return String(format: "%02X%02X%02X",
                       Int(color.redComponent * 255), Int(color.greenComponent * 255), Int(color.blueComponent * 255))
+    }
+
+    private func attendeeStatus(_ status: EKParticipantStatus) -> String {
+        switch status {
+        case .accepted: return L10n.tr("已接受")
+        case .declined: return L10n.tr("已拒绝")
+        case .tentative: return L10n.tr("待定")
+        case .delegated: return L10n.tr("已委派")
+        case .pending: return L10n.tr("待回复")
+        case .completed: return L10n.tr("已完成")
+        case .inProcess: return L10n.tr("进行中")
+        default: return L10n.tr("未知")
+        }
     }
 }

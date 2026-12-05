@@ -1,0 +1,4 @@
+"NSCalendarsUsageDescription" = "Maco 使用日历权限来显示、新建和删除您选择的日程。";
+"NSCalendarsFullAccessUsageDescription" = "Maco 使用日历权限来显示、新建和删除您选择的日程。";
+"NSRemindersUsageDescription" = "Maco 在您授权后显示并完成所选提醒事项。";
+"NSRemindersFullAccessUsageDescription" = "Maco 在您授权后显示并完成所选提醒事项。";

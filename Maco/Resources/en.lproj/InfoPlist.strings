@@ -1,0 +1,4 @@
+"NSCalendarsUsageDescription" = "Maco uses calendar access to display, create, and delete events in your selected calendars.";
+"NSCalendarsFullAccessUsageDescription" = "Maco uses calendar access to display, create, and delete events in your selected calendars.";
+"NSRemindersUsageDescription" = "Maco uses reminders access to display and complete your selected reminders.";
+"NSRemindersFullAccessUsageDescription" = "Maco uses reminders access to display and complete your selected reminders.";

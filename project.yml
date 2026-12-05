@@ -3,9 +3,13 @@ options:
   deploymentTarget:
     macOS: "13.0"
   generateEmptyDirectories: true
+  developmentLanguage: en
+  knownRegions: [en, zh-Hans]
 settings:
   base:
     SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
     MACOSX_DEPLOYMENT_TARGET: "13.0"
 targets:
   Maco:
@@ -15,6 +19,20 @@ targets:
       - Maco
       - path: docs/licenses/Itsycal-LICENSE.txt
         buildPhase: resources
+    dependencies:
+      - target: MacoCalendarWidget
+        embed: true
+    entitlements:
+      path: Maco/Maco.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.application-groups: [group.com.example.maco]
+    info:
+      path: Maco/Info.plist
+      properties:
+        CFBundleURLTypes:
+          - CFBundleURLName: com.example.maco.calendar
+            CFBundleURLSchemes: [maco]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.maco
@@ -24,11 +42,42 @@ targets:
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
         INFOPLIST_KEY_NSCalendarsUsageDescription: Maco 使用日历权限来显示、新建和删除您选择的日程。
         INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: Maco 使用日历权限来显示、新建和删除您选择的日程。
+        INFOPLIST_KEY_NSRemindersUsageDescription: Maco 在您授权后显示并完成所选提醒事项。
+        INFOPLIST_KEY_NSRemindersFullAccessUsageDescription: Maco 在您授权后显示并完成所选提醒事项。
+        SWIFT_OBJC_BRIDGING_HEADER: Maco/Maco-Bridging-Header.h
         ENABLE_APP_SANDBOX: YES
         ENABLE_OUTGOING_NETWORK_CONNECTIONS: YES
         ENABLE_USER_SELECTED_FILES: readwrite
         ENABLE_RESOURCE_ACCESS_CALENDARS: YES
         ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_STYLE: Automatic
+  MacoCalendarWidget:
+    type: app-extension
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - MacoCalendarWidget
+      - Maco/Shared
+      - path: Maco/Resources
+        excludes: ["**/InfoPlist.strings"]
+    entitlements:
+      path: MacoCalendarWidget/MacoCalendarWidget.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.application-groups: [group.com.example.maco]
+    info:
+      path: MacoCalendarWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Maco 日历
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.maco.calendar-widget
+        GENERATE_INFOPLIST_FILE: YES
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        ENABLE_APP_SANDBOX: YES
         CODE_SIGN_STYLE: Automatic
   MacoTests:
     type: bundle.unit-test

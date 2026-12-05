@@ -30,7 +30,7 @@ final class PreviewFixturesTests: XCTestCase {
         let draft = NewCalendarEvent(title: "预览测试", calendarID: "work",
                                      start: start, end: start.addingTimeInterval(3600),
                                      isAllDay: false, location: "", notes: "", url: "",
-                                     recurrence: .none, recurrenceEnd: nil, alertOffset: nil)
+                                     recurrence: .none, recurrenceEnd: nil, alertOffsets: [])
         XCTAssertTrue(first.create(draft))
         XCTAssertTrue(first.events.contains { $0.title == "预览测试" })
         XCTAssertEqual(second.events.count, initialCount)

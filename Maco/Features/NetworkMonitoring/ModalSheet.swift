@@ -92,12 +92,12 @@ struct ModalSheet<Content: View, Buttons: View>: View {
             Group {
                 if let defaults = _defaultButtons {
                     HStack {
-                        Button("取消") { dismiss() }
+                        Button(L10n.tr("取消")) { dismiss() }
                             .keyboardShortcut(.cancelAction)
 
                         Spacer()
 
-                        Button("保存") {
+                        Button(L10n.tr("保存")) {
                             defaults.onSave()
                             dismiss()
                         }

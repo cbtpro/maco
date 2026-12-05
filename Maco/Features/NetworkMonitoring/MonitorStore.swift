@@ -15,7 +15,7 @@ enum TargetType: String, Codable, CaseIterable {
 
     var label: String {
         switch self {
-        case .host: return "主机"
+        case .host: return L10n.tr("主机")
         case .http: return "HTTP"
         case .dns:  return "DNS"
         case .tcp:  return "TCP"
@@ -71,12 +71,12 @@ enum NetworkStatus {
 
     var label: String {
         switch self {
-        case .online:      return "网络路径可用"
-        case .offline:     return "已断开"
-        case .noWiFi:      return "WiFi 未连接"
-        case .noEthernet:  return "有线网络未连接"
-        case .noNetwork:   return "未检测到网络"
-        case .checking:    return "检测中"
+        case .online:      return L10n.tr("网络路径可用")
+        case .offline:     return L10n.tr("已断开")
+        case .noWiFi:      return L10n.tr("WiFi 未连接")
+        case .noEthernet:  return L10n.tr("有线网络未连接")
+        case .noNetwork:   return L10n.tr("未检测到网络")
+        case .checking:    return L10n.tr("检测中")
         }
     }
 
@@ -124,9 +124,9 @@ enum WebhookType: String, Codable, CaseIterable {
 
     var label: String {
         switch self {
-        case .dingtalk:     return "钉钉"
-        case .feishu:       return "飞书"
-        case .wechatWork:   return "企业微信"
+        case .dingtalk:     return L10n.tr("钉钉")
+        case .feishu:       return L10n.tr("飞书")
+        case .wechatWork:   return L10n.tr("企业微信")
         }
     }
 }
@@ -186,6 +186,8 @@ enum ChartTimeRange: String, CaseIterable {
     case oneDay = "24小时"
     case all = "全部"
 
+    var label: String { L10n.tr(rawValue) }
+
     var seconds: TimeInterval? {
         switch self {
         case .fifteenMin: return 15 * 60
@@ -228,7 +230,7 @@ final class MonitorStore: ObservableObject {
     // Message template
     @Published var messageTemplate: String = MonitorStore.defaultTemplate
 
-    static let defaultTemplate = "【{{状态}}】{{目标名称}}\n地址: {{目标地址}}\n延迟: {{延迟}} | 时间: {{时间}}"
+    static let defaultTemplate = L10n.tr("【{{状态}}】{{目标名称}}\n地址: {{目标地址}}\n延迟: {{延迟}} | 时间: {{时间}}")
 
     // Profiles
     @Published var profiles: [MonitoringProfile] = []
@@ -356,21 +358,21 @@ final class MonitorStore: ObservableObject {
         guard isMonitoringEnabled else { return }
 
         if newStatus == .online {
-            addEvent(title: "网络已恢复", detail: "网络连接已恢复正常", icon: "wifi", color: .green)
-            notify(title: "网络已恢复", body: "网络连接已恢复正常")
+            addEvent(title: L10n.tr("网络已恢复"), detail: L10n.tr("网络连接已恢复正常"), icon: "wifi", color: .green)
+            notify(title: L10n.tr("网络已恢复"), body: L10n.tr("网络连接已恢复正常"))
             Task { await runChecks() }
         } else if previous == .online {
             let detail: String
             switch newStatus {
-            case .noWiFi:      detail = "WiFi 连接已断开"
-            case .noEthernet:  detail = "有线网络已断开"
-            case .noNetwork:   detail = "未检测到任何网络接口"
-            default:           detail = "网络连接已中断"
+            case .noWiFi:      detail = L10n.tr("WiFi 连接已断开")
+            case .noEthernet:  detail = L10n.tr("有线网络已断开")
+            case .noNetwork:   detail = L10n.tr("未检测到任何网络接口")
+            default:           detail = L10n.tr("网络连接已中断")
             }
-            addEvent(title: "网络已断开", detail: detail, icon: newStatus.icon, color: .red)
-            notify(title: "网络已断开", body: detail)
+            addEvent(title: L10n.tr("网络已断开"), detail: detail, icon: newStatus.icon, color: .red)
+            notify(title: L10n.tr("网络已断开"), body: detail)
         } else {
-            addEvent(title: "网络状态变更", detail: "当前状态：\(newStatus.label)", icon: newStatus.icon, color: .yellow)
+            addEvent(title: L10n.tr("网络状态变更"), detail: L10n.format("当前状态：%@", newStatus.label), icon: newStatus.icon, color: .yellow)
         }
     }
 
@@ -489,24 +491,24 @@ final class MonitorStore: ObservableObject {
             if !result.online {
                 consecutiveFailureCounts[target.id, default: 0] += 1
                 addEvent(
-                    title: "\(target.name) 不可达",
-                    detail: "\(target.address) 无法连接",
+                    title: L10n.format("%@ 不可达", target.name),
+                    detail: L10n.format("%@ 无法连接", target.address),
                     icon: "xmark.circle",
                     color: .red
                 )
                 notify(
-                    title: "\(target.name) 不可达",
-                    body: "\(target.address) 无法连接",
+                    title: L10n.format("%@ 不可达", target.name),
+                    body: L10n.format("%@ 无法连接", target.address),
                     target: target
                 )
-                let msg = renderTemplate(forTarget: target, status: "离线", latency: nil)
-                Task { await sendWebhooks(title: "\(target.name) 不可达", message: msg) }
+                let msg = renderTemplate(forTarget: target, status: L10n.tr("离线"), latency: nil)
+                Task { await sendWebhooks(title: L10n.format("%@ 不可达", target.name), message: msg) }
             } else {
                 consecutiveFailureCounts[target.id] = 0
                 // Recovery notification when target comes back online
                 if let wasOffline = target.isOnline, !wasOffline {
-                    let msg = renderTemplate(forTarget: target, status: "在线", latency: result.latency)
-                    Task { await sendWebhooks(title: "\(target.name) 已恢复", message: msg) }
+                    let msg = renderTemplate(forTarget: target, status: L10n.tr("在线"), latency: result.latency)
+                    Task { await sendWebhooks(title: L10n.format("%@ 已恢复", target.name), message: msg) }
                 }
             }
 
@@ -518,18 +520,18 @@ final class MonitorStore: ObservableObject {
                 let threshold = effectiveLatencyThreshold(for: target)
                 if latency > threshold {
                     addEvent(
-                        title: "\(target.name) 延迟过高",
-                        detail: String(format: "当前延迟 %.0fms，超过阈值 %.0fms", latency, threshold),
+                        title: L10n.format("%@ 延迟过高", target.name),
+                        detail: String(format: L10n.tr("当前延迟 %.0fms，超过阈值 %.0fms"), latency, threshold),
                         icon: "exclamationmark.triangle",
                         color: .yellow
                     )
                     notify(
-                        title: "\(target.name) 延迟过高",
-                        body: String(format: "当前延迟 %.0fms，超过阈值 %.0fms", latency, threshold),
+                        title: L10n.format("%@ 延迟过高", target.name),
+                        body: String(format: L10n.tr("当前延迟 %.0fms，超过阈值 %.0fms"), latency, threshold),
                         target: target
                     )
-                    let msg = renderTemplate(forTarget: target, status: "延迟过高", latency: latency)
-                    Task { await sendWebhooks(title: "\(target.name) 延迟过高", message: msg) }
+                    let msg = renderTemplate(forTarget: target, status: L10n.tr("延迟过高"), latency: latency)
+                    Task { await sendWebhooks(title: L10n.format("%@ 延迟过高", target.name), message: msg) }
                 }
             }
         }
@@ -539,9 +541,9 @@ final class MonitorStore: ObservableObject {
         guard generation == checkGeneration, profileID == activeProfileId else { return }
         currentLatencyMs = generalLatency
         if let latency = generalLatency, latency > highLatencyThresholdMs {
-            let detail = String(format: "当前延迟 %.0fms，超过阈值 %.0fms", latency, highLatencyThresholdMs)
-            addEvent(title: "网络延迟过高", detail: detail, icon: "exclamationmark.triangle", color: .yellow)
-            notify(title: "网络延迟过高", body: detail)
+            let detail = String(format: L10n.tr("当前延迟 %.0fms，超过阈值 %.0fms"), latency, highLatencyThresholdMs)
+            addEvent(title: L10n.tr("网络延迟过高"), detail: detail, icon: "exclamationmark.triangle", color: .yellow)
+            notify(title: L10n.tr("网络延迟过高"), body: detail)
         }
 
         // Trim old data
@@ -565,10 +567,10 @@ final class MonitorStore: ObservableObject {
             if rule.consecutiveFailures > 0 && !result.online {
                 let count = consecutiveFailureCounts[target.id, default: 0]
                 if count == rule.consecutiveFailures {
-                    let msg = "\(target.name) 连续 \(count) 次检测失败"
-                    addEvent(title: "告警: \(rule.name)", detail: msg, icon: "exclamationmark.triangle.fill", color: .red)
-                    notify(title: "告警: \(rule.name)", body: msg, target: target)
-                    Task { await sendWebhooks(title: "告警: \(rule.name)", message: msg) }
+                    let msg = L10n.format("%@ 连续 %@ 次检测失败", target.name, String(count))
+                    addEvent(title: L10n.format("告警: %@", rule.name), detail: msg, icon: "exclamationmark.triangle.fill", color: .red)
+                    notify(title: L10n.format("告警: %@", rule.name), body: msg, target: target)
+                    Task { await sendWebhooks(title: L10n.format("告警: %@", rule.name), message: msg) }
                 }
             }
 
@@ -576,19 +578,19 @@ final class MonitorStore: ObservableObject {
             if let threshold = rule.latencyWarningMs, let latency = result.latency, latency >= threshold {
                 let isCritical = rule.latencyCriticalMs.map { latency >= $0 } ?? false
                 if !isCritical {
-                    let msg = String(format: "%@ 延迟 %.0fms，超过警告阈值 %.0fms", target.name, latency, threshold)
-                    addEvent(title: "告警: \(rule.name)", detail: msg, icon: "exclamationmark.triangle", color: .yellow)
-                    notify(title: "告警: \(rule.name)", body: msg, target: target)
-                    Task { await sendWebhooks(title: "告警: \(rule.name)", message: msg) }
+                    let msg = String(format: L10n.tr("%@ 延迟 %.0fms，超过警告阈值 %.0fms"), target.name, latency, threshold)
+                    addEvent(title: L10n.format("告警: %@", rule.name), detail: msg, icon: "exclamationmark.triangle", color: .yellow)
+                    notify(title: L10n.format("告警: %@", rule.name), body: msg, target: target)
+                    Task { await sendWebhooks(title: L10n.format("告警: %@", rule.name), message: msg) }
                 }
             }
 
             // Latency critical
             if let threshold = rule.latencyCriticalMs, let latency = result.latency, latency >= threshold {
-                let msg = String(format: "%@ 延迟 %.0fms，超过严重阈值 %.0fms", target.name, latency, threshold)
-                addEvent(title: "严重告警: \(rule.name)", detail: msg, icon: "exclamationmark.octagon.fill", color: .red)
-                notify(title: "严重告警: \(rule.name)", body: msg, target: target)
-                Task { await sendWebhooks(title: "严重告警: \(rule.name)", message: msg) }
+                let msg = String(format: L10n.tr("%@ 延迟 %.0fms，超过严重阈值 %.0fms"), target.name, latency, threshold)
+                addEvent(title: L10n.format("严重告警: %@", rule.name), detail: msg, icon: "exclamationmark.octagon.fill", color: .red)
+                notify(title: L10n.format("严重告警: %@", rule.name), body: msg, target: target)
+                Task { await sendWebhooks(title: L10n.format("严重告警: %@", rule.name), message: msg) }
             }
         }
     }
@@ -938,8 +940,8 @@ final class MonitorStore: ObservableObject {
         guard systemIntegrationEnabled else { return false }
         guard let webhookURL = URL(string: urlString) else { return false }
 
-        let title = "测试通知"
-        let message = "这是一条来自 Maco 的测试消息，如果你收到了说明通知渠道配置正确。"
+        let title = L10n.tr("测试通知")
+        let message = L10n.tr("这是一条来自 Maco 的测试消息，如果你收到了说明通知渠道配置正确。")
 
         let body: [String: Any]
         switch type {
@@ -980,19 +982,30 @@ final class MonitorStore: ObservableObject {
         formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
         let timeStr = formatter.string(from: Date())
 
-        return template
-            .replacingOccurrences(of: "{{目标名称}}", with: target.name)
-            .replacingOccurrences(of: "{{目标地址}}", with: target.address)
-            .replacingOccurrences(of: "{{状态}}", with: status)
-            .replacingOccurrences(of: "{{延迟}}", with: latencyStr)
-            .replacingOccurrences(of: "{{时间}}", with: timeStr)
+        let variables = [
+            "目标名称": target.name, "targetName": target.name,
+            "目标地址": target.address, "targetAddress": target.address,
+            "状态": status, "status": status,
+            "延迟": latencyStr, "latency": latencyStr,
+            "时间": timeStr, "time": timeStr
+        ]
+        guard let pattern = try? NSRegularExpression(pattern: "\\{\\{([^{}]+)\\}\\}") else { return template }
+        var rendered = template
+        let matches = pattern.matches(in: template, range: NSRange(template.startIndex..., in: template))
+        for match in matches.reversed() {
+            guard let keyRange = Range(match.range(at: 1), in: template),
+                  let value = variables[String(template[keyRange])],
+                  let range = Range(match.range, in: rendered) else { continue }
+            rendered.replaceSubrange(range, with: value)
+        }
+        return rendered
     }
 
     /// Send a template-rendered test message through all enabled webhooks for a target.
     func testTemplate(target: MonitorTarget) async -> Bool {
-        let status = target.isOnline ?? false ? "在线" : "离线"
+        let status = target.isOnline ?? false ? L10n.tr("在线") : L10n.tr("离线")
         let message = renderTemplate(forTarget: target, status: status, latency: target.latencyMs)
-        let title = "【模板测试】\(target.name)"
+        let title = L10n.format("【模板测试】%@", target.name)
         var anySuccess = false
         for webhook in webhooks where webhook.isEnabled {
             let ok: Bool
@@ -1193,10 +1206,10 @@ final class MonitorStore: ObservableObject {
     // MARK: - CSV Export
 
     func exportCSV() -> String {
-        var csv = "时间,目标,状态,延迟(ms)\n"
+        var csv = L10n.tr("时间,目标,状态,延迟(ms)\n")
         for result in checkResults {
             let dateStr = ISO8601DateFormatter().string(from: result.timestamp)
-            let status = result.isOnline ? "在线" : "离线"
+            let status = result.isOnline ? L10n.tr("在线") : L10n.tr("离线")
             let latency = result.latencyMs.map { String(format: "%.1f", $0) } ?? ""
             let escapedName = csvEscape(result.targetName)
             csv += "\(dateStr),\(escapedName),\(status),\(latency)\n"
@@ -1247,8 +1260,8 @@ final class MonitorStore: ObservableObject {
         // An intentionally empty target list must remain empty.
         if defaults.data(forKey: Keys.targets) == nil {
             targets = [
-                MonitorTarget(name: "百度", address: "baidu.com", type: .host),
-                MonitorTarget(name: "Apple 系统状态", address: "https://www.apple.com.cn/cn/support/systemstatus/", type: .http),
+                MonitorTarget(name: L10n.tr("百度"), address: "baidu.com", type: .host),
+                MonitorTarget(name: L10n.tr("Apple 系统状态"), address: "https://www.apple.com.cn/cn/support/systemstatus/", type: .http),
             ]
         }
 
@@ -1282,7 +1295,7 @@ final class MonitorStore: ObservableObject {
             profiles = decoded
         } else {
             let defaultProfile = MonitoringProfile(
-                name: "默认",
+                name: L10n.tr("默认"),
                 targets: targets,
                 checkInterval: checkInterval,
                 highLatencyThresholdMs: highLatencyThresholdMs,

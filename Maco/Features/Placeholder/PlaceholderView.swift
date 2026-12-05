@@ -10,10 +10,10 @@ struct PlaceholderView: View {
                 .foregroundStyle(.secondary)
             Text(section.title)
                 .font(.title.bold())
-            Text("此模块尚未实现。")
+            Text(L10n.tr("此模块尚未实现。"))
                 .foregroundStyle(.secondary)
             if section == .cleanup {
-                Text("未来的清理功能需支持预览、风险分级、排除规则、确认和可恢复机制。")
+                Text(L10n.tr("未来的清理功能需支持预览、风险分级、排除规则、确认和可恢复机制。"))
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
             }

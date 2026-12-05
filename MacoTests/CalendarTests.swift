@@ -116,7 +116,7 @@ final class CalendarTests: XCTestCase {
         let draft = NewCalendarEvent(title: "测试", calendarID: "a", start: now,
                                      end: now.addingTimeInterval(3600), isAllDay: false,
                                      location: "", notes: "", url: "", recurrence: .weekly,
-                                     recurrenceEnd: nil, alertOffset: -900)
+                                     recurrenceEnd: nil, alertOffsets: [-900])
         XCTAssertTrue(model.create(draft))
         XCTAssertEqual(service.created?.title, "测试")
         service.createError = CalendarError.readOnly

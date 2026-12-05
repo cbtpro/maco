@@ -31,9 +31,9 @@ final class OverviewViewModelTests: XCTestCase {
     }
 
     func testUnavailableStorageIsNotReportedAsZero() {
-        XCTAssertEqual(OverviewViewModel.storageString(nil), "不可用")
-        XCTAssertEqual(OverviewViewModel.storageString(-1), "不可用")
-        XCTAssertNotEqual(OverviewViewModel.storageString(0), "不可用")
+        XCTAssertEqual(OverviewViewModel.storageString(nil), L10n.tr("不可用"))
+        XCTAssertEqual(OverviewViewModel.storageString(-1), L10n.tr("不可用"))
+        XCTAssertNotEqual(OverviewViewModel.storageString(0), L10n.tr("不可用"))
     }
 
     func testCoordinatorStartsAtOverview() {

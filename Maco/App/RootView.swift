@@ -15,6 +15,8 @@ struct RootView: View {
             if let section = coordinator.selection {
                 if section == .overview {
                     OverviewView()
+                } else if section == .network {
+                    NetworkMonitoringView()
                 } else {
                     PlaceholderView(section: section)
                 }

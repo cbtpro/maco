@@ -1,0 +1,184 @@
+import SwiftUI
+
+struct NetworkMonitoringView: View {
+    @ObservedObject private var store = MonitorStore.shared
+    @State private var showingSettings = false
+    @State private var showingNewProfile = false
+    @State private var newProfileName = ""
+    @State private var renameProfileId: MonitoringProfile.ID?
+    @State private var renameText = ""
+    @Environment(\.openWindow) private var openWindow
+
+    var body: some View {
+        NavigationSplitView {
+            sidebarContent
+        } detail: {
+            if showingSettings {
+                SettingsView()
+            } else {
+                DashboardView()
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .init("ShowSettings"))) { _ in
+            showingSettings = true
+        }
+    }
+
+    // MARK: - Sidebar
+
+    private var profileList: some View {
+        List(selection: profileSelection) {
+            Section("配置") {
+                ForEach(store.profiles) { profile in
+                    ProfileRow(
+                        profile: profile,
+                        isActive: profile.id == store.activeProfileId
+                    )
+                    .tag(profile.id)
+                    .contextMenu {
+                        profileContextMenu(for: profile)
+                    }
+                }
+            }
+        }
+        .listStyle(.sidebar)
+    }
+
+    private func profileContextMenu(for profile: MonitoringProfile) -> some View {
+        Group {
+            Button {
+                renameProfileId = profile.id
+                renameText = profile.name
+            } label: {
+                Label("重命名", systemImage: "pencil")
+            }
+
+            if store.profiles.count > 1 {
+                Divider()
+                Button(role: .destructive) {
+                    store.deleteProfile(id: profile.id)
+                } label: {
+                    Label("删除", systemImage: "trash")
+                }
+            }
+        }
+    }
+
+    private var profileSelection: Binding<UUID?> {
+        Binding(
+            get: { store.activeProfileId },
+            set: { newId in
+                guard let id = newId, id != store.activeProfileId else { return }
+                store.switchToProfile(id)
+                showingSettings = false
+            }
+        )
+    }
+
+    private var sidebarBottom: some View {
+        VStack(spacing: 0) {
+            Divider()
+
+            Button {
+                newProfileName = "配置 \(store.profiles.count + 1)"
+                showingNewProfile = true
+            } label: {
+                Label("新建配置", systemImage: "plus")
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .buttonStyle(.plain)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 6)
+
+            Divider()
+
+            Button {
+                showingSettings.toggle()
+            } label: {
+                Label("全局设置", systemImage: "gearshape")
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .buttonStyle(.plain)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+            .background(showingSettings ? Color.accentColor.opacity(0.15) : .clear)
+        }
+    }
+
+    private var sidebarContent: some View {
+        VStack(spacing: 0) {
+            profileList
+            sidebarBottom
+        }
+        .navigationSplitViewColumnWidth(min: 160, ideal: 200)
+        .navigationTitle("网络监控")
+        .sheet(isPresented: $showingNewProfile) {
+            newProfileSheet
+        }
+        .alert("重命名配置", isPresented: Binding(
+            get: { renameProfileId != nil },
+            set: { if !$0 { renameProfileId = nil } }
+        )) {
+            TextField("名称", text: $renameText)
+            Button("确定") {
+                if let id = renameProfileId, !renameText.trimmingCharacters(in: .whitespaces).isEmpty {
+                    store.renameProfile(id: id, name: renameText.trimmingCharacters(in: .whitespaces))
+                }
+                renameProfileId = nil
+            }
+            Button("取消", role: .cancel) {
+                renameProfileId = nil
+            }
+        }
+    }
+
+    private var newProfileSheet: some View {
+        ModalSheet(
+            title: "新建配置",
+            width: 400,
+            buttons: {
+                HStack {
+                    Button("取消") { showingNewProfile = false }
+                        .keyboardShortcut(.cancelAction)
+                    Spacer()
+                    Button("创建") {
+                        let trimmed = newProfileName.trimmingCharacters(in: .whitespaces)
+                        if !trimmed.isEmpty {
+                            store.addProfile(name: trimmed)
+                            if let newId = store.profiles.last?.id {
+                                store.switchToProfile(newId)
+                            }
+                        }
+                        showingNewProfile = false
+                    }
+                    .keyboardShortcut(.defaultAction)
+                    .disabled(newProfileName.trimmingCharacters(in: .whitespaces).isEmpty)
+                }
+            },
+            content: {
+                VStack(alignment: .leading, spacing: 16) {
+                    TextField("名称", text: $newProfileName)
+                        .textFieldStyle(.roundedBorder)
+                }
+            }
+        )
+    }
+}
+
+// MARK: - Profile Row
+
+private struct ProfileRow: View {
+    let profile: MonitoringProfile
+    let isActive: Bool
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "circle.fill")
+                .font(.system(size: 6))
+                .foregroundStyle(isActive ? Color.accentColor : .secondary)
+            Text(profile.name)
+                .lineLimit(1)
+            Spacer()
+        }
+    }
+}

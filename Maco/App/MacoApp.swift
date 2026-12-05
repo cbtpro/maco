@@ -4,6 +4,7 @@ import SwiftUI
 struct MacoApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var coordinator = AppCoordinator()
+    @StateObject private var monitor = MonitorStore.shared
 
     var body: some Scene {
         Window("Maco", id: "main") {
@@ -12,7 +13,7 @@ struct MacoApp: App {
         }
 
         MenuBarExtra("Maco", systemImage: "m.square") {
-            MenuBarView()
+            MenuBarView(coordinator: coordinator, store: monitor)
         }
     }
 }

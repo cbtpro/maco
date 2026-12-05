@@ -13,8 +13,12 @@ struct MacoApp: App {
                 .frame(minWidth: 760, minHeight: 520)
         }
 
-        MenuBarExtra("Maco", systemImage: "m.square") {
+        MenuBarExtra {
             MenuBarView(coordinator: coordinator, store: monitor)
+        } label: {
+            Image(systemName: "m.square")
+                .font(.system(size: 16, weight: .regular))
+                .accessibilityLabel("Maco")
         }
 
         MenuBarExtra {

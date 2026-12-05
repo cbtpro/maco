@@ -14,6 +14,7 @@
 		21393BAC223677BA65AE1B5E /* AppCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7771D2755FF1B2A175B3305E /* AppCoordinator.swift */; };
 		216EA88E76B65DBD447E0BC9 /* CalendarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C29493AAA7056DBD5474D84D /* CalendarTests.swift */; };
 		288E1BA141995A3EABE76628 /* NewCalendarEventView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3F7F26B28567EFFC0ABED64 /* NewCalendarEventView.swift */; };
+		3B3353F281B8699357B4B4E0 /* IconResourceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC76E12ED72AAD48D910BF73 /* IconResourceTests.swift */; };
 		470AC34440B75EE95154488D /* SystemOverview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 013D16C1965E0478341DD85A /* SystemOverview.swift */; };
 		51EE0F9583438973C2B8DEAF /* PlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AA77CA2187BBD1A52F04615 /* PlaceholderView.swift */; };
 		52B642A0E0181B4AD5ACD49B /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDBABDEE984AE560B0D8677A /* RootView.swift */; };
@@ -72,6 +73,7 @@
 		A68ECF2996D2422B25112222 /* MacoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MacoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		AF863988A0D692A9E4F14F8E /* NetworkMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkMonitor.swift; sourceTree = "<group>"; };
 		B3F7F26B28567EFFC0ABED64 /* NewCalendarEventView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewCalendarEventView.swift; sourceTree = "<group>"; };
+		BC76E12ED72AAD48D910BF73 /* IconResourceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconResourceTests.swift; sourceTree = "<group>"; };
 		BD3D8C54066F6D9AF1480499 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
 		C1189F104B1CDA9289B0F2B2 /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
 		C29493AAA7056DBD5474D84D /* CalendarTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarTests.swift; sourceTree = "<group>"; };
@@ -146,6 +148,7 @@
 			children = (
 				65139B173D7C20ABDB7CAE85 /* AppDelegateTests.swift */,
 				C29493AAA7056DBD5474D84D /* CalendarTests.swift */,
+				BC76E12ED72AAD48D910BF73 /* IconResourceTests.swift */,
 				67F563E1511509CFCE0C03E8 /* NetworkMonitoringTests.swift */,
 				88849354FB622124EB4A7247 /* OverviewViewModelTests.swift */,
 			);
@@ -330,6 +333,7 @@
 			files = (
 				EA4F781A68DB70F66BFE05ED /* AppDelegateTests.swift in Sources */,
 				216EA88E76B65DBD447E0BC9 /* CalendarTests.swift in Sources */,
+				3B3353F281B8699357B4B4E0 /* IconResourceTests.swift in Sources */,
 				7AC10D39BB2A6D9E10DDC939 /* NetworkMonitoringTests.swift in Sources */,
 				AD093A2F6283CF6CE74568FF /* OverviewViewModelTests.swift in Sources */,
 			);

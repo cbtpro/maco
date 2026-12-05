@@ -1,0 +1,46 @@
+name: Maco
+options:
+  deploymentTarget:
+    macOS: "13.0"
+  generateEmptyDirectories: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+targets:
+  Maco:
+    type: application
+    platform: macOS
+    sources:
+      - Maco
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.maco
+        PRODUCT_NAME: Maco
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        ENABLE_APP_SANDBOX: YES
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_STYLE: Automatic
+  MacoTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - MacoTests
+    dependencies:
+      - target: Maco
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.maco.tests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+schemes:
+  Maco:
+    build:
+      targets:
+        Maco: all
+        MacoTests: [test]
+    test:
+      targets:
+        - MacoTests

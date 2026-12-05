@@ -3,9 +3,13 @@ import Charts
 import UniformTypeIdentifiers
 
 struct DashboardView: View {
-    @ObservedObject private var store = MonitorStore.shared
+    @ObservedObject private var store: MonitorStore
     @State private var draggingTargetID: MonitorTarget.ID?
     @State private var chartTimeRange: ChartTimeRange = .oneHour
+
+    init(store: MonitorStore? = nil) {
+        self.store = store ?? MonitorStore.shared
+    }
 
     var body: some View {
         ScrollView {
@@ -543,3 +547,11 @@ struct EventRow: View {
         }
     }
 }
+
+#if DEBUG
+@available(macOS 14.0, *)
+#Preview("网络概览") {
+    DashboardView(store: PreviewFixtures.network())
+        .frame(width: 820, height: 640)
+}
+#endif

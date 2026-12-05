@@ -2,10 +2,14 @@ import AppKit
 import SwiftUI
 
 struct CalendarPanelView: View {
-    @ObservedObject private var model = CalendarViewModel.shared
+    @ObservedObject private var model: CalendarViewModel
     @State private var showingSettings = false
     @State private var showingNewEvent = false
     @State private var selectedEvent: CalendarEntry?
+
+    init(model: CalendarViewModel? = nil) {
+        self.model = model ?? CalendarViewModel.shared
+    }
 
     var body: some View {
         VStack(spacing: 12) {
@@ -196,3 +200,17 @@ private extension Color {
                   blue: Double(value & 0xff) / 255)
     }
 }
+
+#if DEBUG
+@available(macOS 14.0, *)
+#Preview("日历 · 示例日程") {
+    CalendarPanelView(model: PreviewFixtures.calendar())
+        .frame(width: 350, height: 570)
+}
+
+@available(macOS 14.0, *)
+#Preview("日历 · 未授权") {
+    CalendarPanelView(model: PreviewFixtures.calendar(access: .notDetermined))
+        .frame(width: 350, height: 570)
+}
+#endif

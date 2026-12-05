@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct NetworkMonitoringView: View {
-    @ObservedObject private var store = MonitorStore.shared
+    @ObservedObject private var store: MonitorStore
     @State private var showingSettings = false
     @State private var showingNewProfile = false
     @State private var newProfileName = ""
@@ -9,14 +9,18 @@ struct NetworkMonitoringView: View {
     @State private var renameText = ""
     @Environment(\.openWindow) private var openWindow
 
+    init(store: MonitorStore? = nil) {
+        self.store = store ?? MonitorStore.shared
+    }
+
     var body: some View {
         NavigationSplitView {
             sidebarContent
         } detail: {
             if showingSettings {
-                SettingsView()
+                SettingsView(store: store)
             } else {
-                DashboardView()
+                DashboardView(store: store)
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: .init("ShowSettings"))) { _ in
@@ -182,3 +186,11 @@ private struct ProfileRow: View {
         }
     }
 }
+
+#if DEBUG
+@available(macOS 14.0, *)
+#Preview("网络监控") {
+    NetworkMonitoringView(store: PreviewFixtures.network())
+        .frame(width: 900, height: 620)
+}
+#endif

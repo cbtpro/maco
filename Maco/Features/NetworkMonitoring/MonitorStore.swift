@@ -201,7 +201,14 @@ enum ChartTimeRange: String, CaseIterable {
 
 @MainActor
 final class MonitorStore: ObservableObject {
-    static let shared = MonitorStore()
+    static let shared: MonitorStore = {
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1" {
+            return PreviewFixtures.network()
+        }
+        #endif
+        return MonitorStore()
+    }()
 
     // Persisted settings
     @Published var targets: [MonitorTarget] = []
@@ -249,6 +256,8 @@ final class MonitorStore: ObservableObject {
     private var consecutiveFailureCounts: [UUID: Int] = [:]
 
     private let defaults: UserDefaults
+    private let notificationsEnabled: Bool
+    private let systemIntegrationEnabled: Bool
     private let pingOverride: ((String, Int, Int) async -> Double?)?
     private let targetProbeOverride: ((MonitorTarget) async -> (online: Bool, latency: Double?))?
     private var checkGeneration = 0
@@ -269,14 +278,18 @@ final class MonitorStore: ObservableObject {
     init(
         defaults: UserDefaults = .standard,
         startServices: Bool = true,
+        notificationsEnabled: Bool = true,
+        systemIntegrationEnabled: Bool = true,
         pingOverride: ((String, Int, Int) async -> Double?)? = nil,
         targetProbeOverride: ((MonitorTarget) async -> (online: Bool, latency: Double?))? = nil
     ) {
         self.defaults = defaults
+        self.notificationsEnabled = notificationsEnabled
+        self.systemIntegrationEnabled = systemIntegrationEnabled
         self.pingOverride = pingOverride
         self.targetProbeOverride = targetProbeOverride
         loadSettings()
-        if startServices {
+        if startServices && systemIntegrationEnabled {
             startPathMonitor()
             if isMonitoringEnabled {
                 startCheckTimer()
@@ -590,6 +603,7 @@ final class MonitorStore: ObservableObject {
     }
 
     func ping(address: String, count: Int, timeout: Int) async -> Double? {
+        guard systemIntegrationEnabled else { return nil }
         let host = address.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !host.isEmpty, !host.hasPrefix("-"),
               host.rangeOfCharacter(from: .whitespacesAndNewlines) == nil else { return nil }
@@ -608,6 +622,7 @@ final class MonitorStore: ObservableObject {
     // MARK: - HTTP Health Check (NWConnection bypasses ATS)
 
     func checkHTTP(address: String) async -> (online: Bool, latency: Double?) {
+        guard systemIntegrationEnabled else { return (false, nil) }
         let urlStr: String
         if address.hasPrefix("http://") || address.hasPrefix("https://") {
             urlStr = address
@@ -690,6 +705,7 @@ final class MonitorStore: ObservableObject {
     // MARK: - DNS Check
 
     private func checkDNS(address: String) async -> (online: Bool, latency: Double?) {
+        guard systemIntegrationEnabled else { return (false, nil) }
         let host = address.trimmingCharacters(in: .whitespaces)
         guard !host.isEmpty else { return (false, nil) }
 
@@ -719,6 +735,7 @@ final class MonitorStore: ObservableObject {
     // MARK: - TCP Port Check
 
     func checkTCP(address: String) async -> (online: Bool, latency: Double?) {
+        guard systemIntegrationEnabled else { return (false, nil) }
         // Parse "host:port" format
         let parts = address.split(separator: ":")
         guard parts.count == 2, let port = UInt16(parts[1]), port > 0,
@@ -769,6 +786,7 @@ final class MonitorStore: ObservableObject {
     // MARK: - Internet Check
 
     func checkInternet() async -> Bool {
+        guard systemIntegrationEnabled else { return false }
         let url = URL(string: "http://captive.apple.com/hotspot-detect.html")!
         var request = URLRequest(url: url)
         request.timeoutInterval = 5
@@ -805,12 +823,14 @@ final class MonitorStore: ObservableObject {
     // MARK: - Notifications
 
     private func requestNotificationPermission() {
+        guard notificationsEnabled && systemIntegrationEnabled else { return }
         UNUserNotificationCenter.current().requestAuthorization(
             options: [.alert, .sound]
         ) { _, _ in }
     }
 
     private func notify(title: String, body: String, target: MonitorTarget? = nil) {
+        guard notificationsEnabled && systemIntegrationEnabled else { return }
         let now = Date()
         let previous = target.map { targetNotificationTimes[$0.id] ?? .distantPast } ?? lastNotificationTime
         let throttle = target?.notificationThrottleOverrideSec ?? notificationThrottleSec
@@ -837,6 +857,7 @@ final class MonitorStore: ObservableObject {
     // MARK: - Webhooks
 
     func sendWebhooks(title: String, message: String) async {
+        guard systemIntegrationEnabled else { return }
         for webhook in webhooks where webhook.isEnabled {
             switch webhook.type {
             case .dingtalk:
@@ -886,6 +907,7 @@ final class MonitorStore: ObservableObject {
     }
 
     private func postWebhook(url: URL, body: [String: Any]) async {
+        guard systemIntegrationEnabled else { return }
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
@@ -913,6 +935,7 @@ final class MonitorStore: ObservableObject {
 
     /// Send a test message to an arbitrary URL + type (used in edit sheet before saving).
     func testWebhookURL(url urlString: String, type: WebhookType) async -> Bool {
+        guard systemIntegrationEnabled else { return false }
         guard let webhookURL = URL(string: urlString) else { return false }
 
         let title = "测试通知"
@@ -997,6 +1020,7 @@ final class MonitorStore: ObservableObject {
 
     /// Post a test webhook and return whether it succeeded.
     private func postTestWebhook(url: String, body: [String: Any]) async -> Bool {
+        guard systemIntegrationEnabled else { return false }
         guard let webhookURL = URL(string: url) else { return false }
         var request = URLRequest(url: webhookURL)
         request.httpMethod = "POST"
@@ -1235,7 +1259,7 @@ final class MonitorStore: ObservableObject {
         highLatencyThresholdMs = threshold > 0 ? threshold : 200
         let throttle = defaults.double(forKey: Keys.throttle)
         notificationThrottleSec = throttle > 0 ? throttle : 60
-        launchAtLoginEnabled = SMAppService.mainApp.status == .enabled
+        launchAtLoginEnabled = systemIntegrationEnabled && SMAppService.mainApp.status == .enabled
 
         if let data = defaults.data(forKey: Keys.alertRules),
            let decoded = try? JSONDecoder().decode([AlertRule].self, from: data) {
@@ -1279,6 +1303,7 @@ final class MonitorStore: ObservableObject {
     // MARK: - Launch at Login
 
     func setLaunchAtLogin(_ enabled: Bool) {
+        guard systemIntegrationEnabled else { return }
         do {
             if enabled {
                 try SMAppService.mainApp.register()

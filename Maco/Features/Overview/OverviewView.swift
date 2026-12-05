@@ -1,7 +1,11 @@
 import SwiftUI
 
 struct OverviewView: View {
-    @StateObject private var viewModel = OverviewViewModel()
+    @StateObject private var viewModel: OverviewViewModel
+
+    init(provider: SystemOverviewProviding = LocalSystemOverviewProvider()) {
+        _viewModel = StateObject(wrappedValue: OverviewViewModel(provider: provider))
+    }
 
     var body: some View {
         ScrollView {
@@ -52,3 +56,11 @@ struct OverviewView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
+
+#if DEBUG
+@available(macOS 14.0, *)
+#Preview("系统概览") {
+    OverviewView(provider: PreviewFixtures.overview())
+        .frame(width: 760, height: 520)
+}
+#endif

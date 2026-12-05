@@ -159,3 +159,15 @@ struct CalendarEventDetailView: View {
         }
     }
 }
+
+#if DEBUG
+@available(macOS 14.0, *)
+#Preview("新建日程") {
+    NewCalendarEventView(model: PreviewFixtures.calendar())
+}
+
+@available(macOS 14.0, *)
+#Preview("日程详情") {
+    CalendarEventDetailView(event: PreviewFixtures.event()) { _ in }
+}
+#endif

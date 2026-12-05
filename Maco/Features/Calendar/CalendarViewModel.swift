@@ -5,7 +5,14 @@ import Foundation
 
 @MainActor
 final class CalendarViewModel: ObservableObject {
-    static let shared = CalendarViewModel()
+    static let shared: CalendarViewModel = {
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1" {
+            return PreviewFixtures.calendar()
+        }
+        #endif
+        return CalendarViewModel()
+    }()
 
     @Published private(set) var access: CalendarAccess
     @Published private(set) var sources: [CalendarSource] = []

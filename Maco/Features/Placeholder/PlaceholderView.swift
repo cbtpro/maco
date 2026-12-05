@@ -22,3 +22,11 @@ struct PlaceholderView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
+
+#if DEBUG
+@available(macOS 14.0, *)
+#Preview("系统清理") {
+    PlaceholderView(section: .cleanup)
+        .frame(width: 680, height: 480)
+}
+#endif

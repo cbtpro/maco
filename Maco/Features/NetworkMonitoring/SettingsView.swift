@@ -1,7 +1,11 @@
 import SwiftUI
 
 struct SettingsView: View {
-    @ObservedObject private var store = MonitorStore.shared
+    @ObservedObject private var store: MonitorStore
+
+    init(store: MonitorStore? = nil) {
+        self.store = store ?? MonitorStore.shared
+    }
 
     // New target form
     @State private var newTargetName = ""
@@ -43,6 +47,7 @@ struct SettingsView: View {
             if let target = editingTarget {
                 EditTargetSheet(
                     target: target,
+                    store: store,
                     onSave: { updated in
                         store.updateTarget(updated)
                         editingTarget = nil
@@ -51,22 +56,22 @@ struct SettingsView: View {
             }
         }
         .sheet(isPresented: $showingAddRule) {
-            AlertRuleSheet(rule: nil) { rule in
+            AlertRuleSheet(rule: nil, store: store) { rule in
                 store.addAlertRule(rule)
             }
         }
         .sheet(item: $editingRule) { rule in
-            AlertRuleSheet(rule: rule) { updated in
+            AlertRuleSheet(rule: rule, store: store) { updated in
                 store.updateAlertRule(updated)
             }
         }
         .sheet(isPresented: $showingAddWebhook) {
-            WebhookSheet(webhook: nil) { webhook in
+            WebhookSheet(webhook: nil, store: store) { webhook in
                 store.addWebhook(webhook)
             }
         }
         .sheet(item: $editingWebhook) { webhook in
-            WebhookSheet(webhook: webhook) { updated in
+            WebhookSheet(webhook: webhook, store: store) { updated in
                 store.updateWebhook(updated)
             }
         }
@@ -253,6 +258,7 @@ private extension SettingsView {
                         ForEach(store.alertRules) { rule in
                             AlertRuleRow(
                                 rule: rule,
+                                store: store,
                                 onEdit: { editingRule = rule },
                                 onDelete: { store.removeAlertRule(id: rule.id) },
                                 onToggle: { updated in
@@ -592,12 +598,14 @@ struct EditTargetSheet: View {
     @State private var templateOverride: String
     @State private var templateTestState: TestState = .idle
 
-    private let store = MonitorStore.shared
+    private let store: MonitorStore
 
     enum TestState { case idle, testing, success, failure }
 
-    init(target: MonitorTarget, onSave: @escaping (MonitorTarget) -> Void) {
+    init(target: MonitorTarget, store: MonitorStore? = nil, onSave: @escaping (MonitorTarget) -> Void) {
+        let resolvedStore = store ?? MonitorStore.shared
         self.target = target
+        self.store = resolvedStore
         self.onSave = onSave
         _name = State(initialValue: target.name)
         _address = State(initialValue: target.address)
@@ -610,7 +618,7 @@ struct EditTargetSheet: View {
         _hasThrottleOverride = State(initialValue: target.notificationThrottleOverrideSec != nil)
         _throttleOverrideSec = State(initialValue: target.notificationThrottleOverrideSec ?? 60)
         _hasTemplateOverride = State(initialValue: target.messageTemplateOverride != nil)
-        _templateOverride = State(initialValue: target.messageTemplateOverride ?? store.messageTemplate)
+        _templateOverride = State(initialValue: target.messageTemplateOverride ?? resolvedStore.messageTemplate)
     }
 
     private var canSave: Bool {
@@ -805,6 +813,7 @@ struct EditTargetSheet: View {
 
 private struct AlertRuleRow: View {
     let rule: AlertRule
+    @ObservedObject var store: MonitorStore
     let onEdit: () -> Void
     let onDelete: () -> Void
     let onToggle: (AlertRule) -> Void
@@ -855,7 +864,6 @@ private struct AlertRuleRow: View {
             Spacer()
 
             if let targetId = rule.targetId {
-                let store = MonitorStore.shared
                 if let target = store.targets.first(where: { $0.id == targetId }) {
                     Text(target.name)
                         .font(.caption)
@@ -950,6 +958,7 @@ private struct WebhookRow: View {
 struct AlertRuleSheet: View {
     let rule: AlertRule?
     let onSave: (AlertRule) -> Void
+    @ObservedObject private var store: MonitorStore
 
     @State private var name: String
     @State private var targetId: UUID?
@@ -959,8 +968,9 @@ struct AlertRuleSheet: View {
     @State private var hasLatencyCritical: Bool
     @State private var latencyCriticalMs: Double
 
-    init(rule: AlertRule?, onSave: @escaping (AlertRule) -> Void) {
+    init(rule: AlertRule?, store: MonitorStore? = nil, onSave: @escaping (AlertRule) -> Void) {
         self.rule = rule
+        self.store = store ?? MonitorStore.shared
         self.onSave = onSave
         _name = State(initialValue: rule?.name ?? "")
         _targetId = State(initialValue: rule?.targetId)
@@ -1004,7 +1014,7 @@ struct AlertRuleSheet: View {
                         .foregroundStyle(.secondary)
                     Picker("", selection: $targetId) {
                         Text("所有目标").tag(UUID?.none)
-                        ForEach(MonitorStore.shared.targets) { target in
+                        ForEach(store.targets) { target in
                             Text(target.name).tag(UUID?.some(target.id))
                         }
                     }
@@ -1069,12 +1079,13 @@ struct WebhookSheet: View {
     @State private var type: WebhookType
     @State private var url: String
     @State private var testState: TestState = .idle
-    @ObservedObject private var store = MonitorStore.shared
+    @ObservedObject private var store: MonitorStore
 
     enum TestState { case idle, testing, success, failure }
 
-    init(webhook: WebhookConfig?, onSave: @escaping (WebhookConfig) -> Void) {
+    init(webhook: WebhookConfig?, store: MonitorStore? = nil, onSave: @escaping (WebhookConfig) -> Void) {
         self.webhook = webhook
+        self.store = store ?? MonitorStore.shared
         self.onSave = onSave
         _name = State(initialValue: webhook?.name ?? "")
         _type = State(initialValue: webhook?.type ?? .dingtalk)
@@ -1192,3 +1203,11 @@ struct WebhookSheet: View {
         }
     }
 }
+
+#if DEBUG
+@available(macOS 14.0, *)
+#Preview("网络设置") {
+    SettingsView(store: PreviewFixtures.network())
+        .frame(width: 820, height: 640)
+}
+#endif

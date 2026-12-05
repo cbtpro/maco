@@ -52,3 +52,10 @@ struct CalendarSettingsView: View {
         .frame(width: 430, height: 480)
     }
 }
+
+#if DEBUG
+@available(macOS 14.0, *)
+#Preview("日历设置") {
+    CalendarSettingsView(model: PreviewFixtures.calendar())
+}
+#endif

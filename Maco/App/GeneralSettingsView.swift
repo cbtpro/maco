@@ -4,7 +4,9 @@ struct GeneralSettingsView: View {
     @State private var language = AppLanguage.selected()
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 16) {
+            LaunchAtLoginSettings()
+            Divider()
             Form {
                 Picker(L10n.tr("应用语言"), selection: $language) {
                     ForEach(AppLanguage.allCases) { language in

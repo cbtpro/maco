@@ -10,34 +10,58 @@
 		002443E17074C78116B15624 /* ModalSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41EB1E9FDAF7CC005A5C7450 /* ModalSheet.swift */; };
 		0046D4820144BF0E2E14B59E /* CalendarWidgetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08FEAC6E080387F2C18F00C1 /* CalendarWidgetData.swift */; };
 		049A5DB10D73164CE7A9C18A /* CalendarModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04B2E42C2939B3C34C98BC87 /* CalendarModels.swift */; };
+		051BEAF89FEC4B97AB07BF3F /* CalendarGanttDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E193D6AC7847F72C7E90A0A7 /* CalendarGanttDataTests.swift */; };
 		073697FA1507CBCF696C22B0 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 75E02BD1309B82AF6EB1026C /* Localizable.strings */; };
 		083CF2C13A0A890EFE8BCB05 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 0F1B455CC41EB032B17D1A78 /* InfoPlist.strings */; };
 		0C57253C269CC37F4AAA3184 /* ReminderRecurrence.m in Sources */ = {isa = PBXBuildFile; fileRef = 405EDC4D40E09597E2E77F44 /* ReminderRecurrence.m */; };
 		0DEA909D6145979DC5D9F114 /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5853E313B608551E4F6DC927 /* Localization.swift */; };
+		0F52CF374EA2C523C34D77FF /* solar-terms.json in Resources */ = {isa = PBXBuildFile; fileRef = 179FD0BA7F5F4F2003ABC41E /* solar-terms.json */; };
 		13980D63CC6F4C6E347D4239 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A6B5F68C072FA6EEE9C8952 /* AppDelegate.swift */; };
 		1BF704F79E0BF59FABD0F029 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 41224E59311125C1E1ECDE6D /* Assets.xcassets */; };
+		1F394B3BCAF0584FFA728BF4 /* hong-kong-public-holidays.json in Resources */ = {isa = PBXBuildFile; fileRef = CD0DBB3206833C831DED7F05 /* hong-kong-public-holidays.json */; };
 		21393BAC223677BA65AE1B5E /* AppCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7771D2755FF1B2A175B3305E /* AppCoordinator.swift */; };
 		216EA88E76B65DBD447E0BC9 /* CalendarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C29493AAA7056DBD5474D84D /* CalendarTests.swift */; };
+		217072B82F9BB6F07C2FA563 /* CalendarTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03E5CBB73105D058F8316245 /* CalendarTimeline.swift */; };
 		22C5782577C68FBC1957EFA0 /* CountdownTimer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A8FA88D89F3FED7641C308A /* CountdownTimer.swift */; };
+		24903AA5CA064032C6830F40 /* CalendarGanttChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 910AF426FC09DA639D4D4CD4 /* CalendarGanttChart.swift */; };
 		288E1BA141995A3EABE76628 /* NewCalendarEventView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3F7F26B28567EFFC0ABED64 /* NewCalendarEventView.swift */; };
+		3113387D9C200514F31FDF90 /* CalendarAuthorizationButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 850C771CD3422CD8A1ADC9B3 /* CalendarAuthorizationButton.swift */; };
 		342410CA194056385D6904DF /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 75E02BD1309B82AF6EB1026C /* Localizable.strings */; };
 		3B3353F281B8699357B4B4E0 /* IconResourceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC76E12ED72AAD48D910BF73 /* IconResourceTests.swift */; };
 		44EB0E83C570498E922890B2 /* CalendarGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = A39BC4C2C1A9FD8B577F7792 /* CalendarGrid.swift */; };
 		470AC34440B75EE95154488D /* SystemOverview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 013D16C1965E0478341DD85A /* SystemOverview.swift */; };
+		4B22B41CC276D630D99D3C25 /* LaunchAtLoginSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EB81FC0046F6ED2B1269397 /* LaunchAtLoginSettings.swift */; };
+		4D14C89B9FCFAF7EADB45661 /* CalendarLaneStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7341010F137ACB954D4E7F2 /* CalendarLaneStrip.swift */; };
 		512EE5793AE7F9D03EF08C8C /* LocalizationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A98E59303341CC910012DFE0 /* LocalizationTests.swift */; };
 		51EE0F9583438973C2B8DEAF /* PlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AA77CA2187BBD1A52F04615 /* PlaceholderView.swift */; };
 		522D0A161FD260028215B68B /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5853E313B608551E4F6DC927 /* Localization.swift */; };
 		52B642A0E0181B4AD5ACD49B /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDBABDEE984AE560B0D8677A /* RootView.swift */; };
+		538533765B603662FDF1E21D /* TestHostIsolationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73F27F9E5A5C29D9ABF8A8C0 /* TestHostIsolationTests.swift */; };
 		58CAA10122DCD64F68B7ECAE /* CalendarWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 121A694CC51C91AA2938316B /* CalendarWidgetView.swift */; };
+		59A604EFB2B079CAA0485413 /* HongKongHolidayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEC8DCE584F987552C40A42A /* HongKongHolidayTests.swift */; };
+		5B90C17EB0899DD043FCFC66 /* CalendarLaneStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7341010F137ACB954D4E7F2 /* CalendarLaneStrip.swift */; };
 		5C249D4D87343433B5884322 /* CalendarSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E363E45E0AE4A6D1A17FF356 /* CalendarSettingsView.swift */; };
 		5CC4BB01498E6D07B1E2AC40 /* CalendarGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = A39BC4C2C1A9FD8B577F7792 /* CalendarGrid.swift */; };
+		6023C91630D666DCBF949698 /* CalendarWidgetControlIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA4BE30951E57A9713A0D868 /* CalendarWidgetControlIntent.swift */; };
+		6039C9D641CC8DA5B12458A0 /* CalendarTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03E5CBB73105D058F8316245 /* CalendarTimeline.swift */; };
+		6096D02CFE022AB6C2B1AF09 /* CalendarGanttWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 801B6C2F717CFD484246F428 /* CalendarGanttWidget.swift */; };
+		617578BEF267BCDD378D2B2A /* CalendarGanttViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73C906E7EBF7009724E0A6A2 /* CalendarGanttViewModel.swift */; };
+		62C297AB7A1C83A644612F67 /* LaunchAtLoginController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55560E580AEE4CF2766E543F /* LaunchAtLoginController.swift */; };
 		645A98EBFD715C14F639C44A /* OverviewViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 463B7C3274726E19226DEF90 /* OverviewViewModel.swift */; };
+		699C932F402D1426D610A314 /* CalendarAlmanac.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD6F8689EB9C75A5C7906C15 /* CalendarAlmanac.swift */; };
 		6A8A51B42F8746EAC113EDE1 /* ICMPProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = C40E04F208583F8DE9B2B97B /* ICMPProbe.swift */; };
 		6C7A59528C51B80440E56CFE /* CalendarMenuClock.swift in Sources */ = {isa = PBXBuildFile; fileRef = D98F7ED3A3AC25FF02665513 /* CalendarMenuClock.swift */; };
 		6CB8D315473211CEB37F0154 /* Itsycal-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 3E37BDCD96A0E6EFF062E13D /* Itsycal-LICENSE.txt */; };
+		6EC1C4E578D0AAE24E401F66 /* CalendarAlmanacCacheTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A21293A7796B5BE23848649 /* CalendarAlmanacCacheTests.swift */; };
+		7376525B44F94DFBBC7F50B4 /* CalendarWidgetControlIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA4BE30951E57A9713A0D868 /* CalendarWidgetControlIntent.swift */; };
 		752F9F5E0F3879BCC554AF3D /* CalendarWidgetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08FEAC6E080387F2C18F00C1 /* CalendarWidgetData.swift */; };
+		756057005F40EE0F8C79D1BD /* CalendarTimelineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 235B2AD430050E2A5B9EEE04 /* CalendarTimelineTests.swift */; };
+		78720E0F42A4ABF48B426F23 /* solar-terms.json in Resources */ = {isa = PBXBuildFile; fileRef = 179FD0BA7F5F4F2003ABC41E /* solar-terms.json */; };
+		7913624FEA74FA563D3A8246 /* CalendarGanttView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4589F9E47E73A7A7F896D943 /* CalendarGanttView.swift */; };
+		7A292126F1FD6DDE6120C2E0 /* hong-kong-holidays.json in Resources */ = {isa = PBXBuildFile; fileRef = C99D2F73ED24BD5D8A92E06F /* hong-kong-holidays.json */; };
 		7A89DDA7559E34D3AF3EB55E /* CalendarWidgetPublisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5160D0C8D2070D7E4A40C81 /* CalendarWidgetPublisher.swift */; };
 		7AC10D39BB2A6D9E10DDC939 /* NetworkMonitoringTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67F563E1511509CFCE0C03E8 /* NetworkMonitoringTests.swift */; };
+		83671BCCBFF050C5F124F3D1 /* CalendarDateCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCC4200C5A1AD503E2FD5880 /* CalendarDateCell.swift */; };
 		84E451B157384CCF57BFF629 /* MacoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4016816E45EAB85F9D64002 /* MacoApp.swift */; };
 		894C6BA327EBFCE1CB0F4CAD /* MonitoringEmptyState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90E906BD965896CCAD1A76E0 /* MonitoringEmptyState.swift */; };
 		8AB921599AD9A8F97FC71347 /* Localizable.stringsdict in Resources */ = {isa = PBXBuildFile; fileRef = E141291C2A6AC121D57388D9 /* Localizable.stringsdict */; };
@@ -45,25 +69,42 @@
 		8D55F96125AC89FC97251EEB /* ReminderViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 749AF8F5BC1E77AD3F734D1A /* ReminderViewModel.swift */; };
 		902CE3D2C7133748A521F00C /* CalendarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05461F55D474C193AB7446C2 /* CalendarService.swift */; };
 		925B730FBC8D2BC93910BABF /* GeneralSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA757A14CEB06BA5C6A52657 /* GeneralSettingsView.swift */; };
+		9637459A39099E1DAE9E0BAD /* LaunchAtLoginTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E620BC0219113C84AA3D1BC5 /* LaunchAtLoginTests.swift */; };
+		99ED3853F8810416F78474EE /* china-holidays.json in Resources */ = {isa = PBXBuildFile; fileRef = 92BA3CED14D31C652EC41AEB /* china-holidays.json */; };
 		9AF512AF392B04468F73BF9F /* CalendarWidgetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A277FDD4E56039C564C6A3C /* CalendarWidgetTests.swift */; };
 		A08CE299589EBEEFF645958C /* Localizable.stringsdict in Resources */ = {isa = PBXBuildFile; fileRef = E141291C2A6AC121D57388D9 /* Localizable.stringsdict */; };
 		A116F5AAC29F5D54647D8928 /* MacoCalendarWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A345DB6560EBA3A6AFD53544 /* MacoCalendarWidget.swift */; };
+		A6BEC4AE4E8615ADA52C126D /* CalendarAlmanacTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53E919D765E9E0BDFCA6D7AA /* CalendarAlmanacTests.swift */; };
+		A7C273C85B1E2091C5D99C86 /* CalendarWidgetNavigationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25CACC321C2AC28C0AB18454 /* CalendarWidgetNavigationTests.swift */; };
+		A82F2303595CFA1709C4D29F /* holiday-cn-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8D631AD24047B28ECCFFA7B0 /* holiday-cn-LICENSE.txt */; };
 		AD093A2F6283CF6CE74568FF /* OverviewViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88849354FB622124EB4A7247 /* OverviewViewModelTests.swift */; };
 		AE96348DC24B2E6BDC423D6F /* ReminderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CAC968DF0E80EF0056B2BEC /* ReminderService.swift */; };
 		B54ACCB66EEDA8044A0E4E77 /* MacoCalendarWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 36FF5BBBF8CB7344BBDDC368 /* MacoCalendarWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		BB0A8011E4B3C1EE09D059FF /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D7190D58B070CF45EC9E5AA /* SettingsView.swift */; };
+		BBA5D01E765818043B5A2FA4 /* CalendarAlmanacCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 979AF2339E3E4B189F26BBF3 /* CalendarAlmanacCache.swift */; };
 		BC61D97F6EB7D4AEEFB6A389 /* OverviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3227353E8850ED42A9211E15 /* OverviewView.swift */; };
 		C0E11FEFC6CB3DF26DB7F525 /* MeetingLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF533577CF28B3903431D389 /* MeetingLink.swift */; };
 		C5ABAC682C6AEEC2C56FCC2E /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD3D8C54066F6D9AF1480499 /* DashboardView.swift */; };
 		C7528F4AAF6128B47F4AD5E9 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1189F104B1CDA9289B0F2B2 /* MenuBarView.swift */; };
 		C7F435FCAFBFA68892E8629E /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 241AB0C04F78B330EA9FF183 /* InfoPlist.strings */; };
+		CAA0D8719A34DB11F51FAAC6 /* CalendarWidgetNavigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8FAFD210916B50C69F6831F /* CalendarWidgetNavigation.swift */; };
+		CD75C2E98CDA177CC7A5CA8D /* hong-kong-holidays.json in Resources */ = {isa = PBXBuildFile; fileRef = C99D2F73ED24BD5D8A92E06F /* hong-kong-holidays.json */; };
+		D4A7E0ACD7C9B371F25EEFA8 /* CalendarWidgetNavigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8FAFD210916B50C69F6831F /* CalendarWidgetNavigation.swift */; };
 		D67840634E047688AB0456C9 /* CalendarViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C39630A76DD38C0CCEE290D /* CalendarViewModel.swift */; };
+		DC0B96D4900375B5E8D8FCDB /* CalendarAlmanac.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD6F8689EB9C75A5C7906C15 /* CalendarAlmanac.swift */; };
 		DF5C57DDD7D16696F31CD8B6 /* NetworkMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF863988A0D692A9E4F14F8E /* NetworkMonitor.swift */; };
+		E2A2038BCD7C6588D98247DC /* CalendarGanttChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 910AF426FC09DA639D4D4CD4 /* CalendarGanttChart.swift */; };
+		E434E9B747B7D8CCB599A5A3 /* HongKongHolidayFeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A53085D8007428FB9325E20 /* HongKongHolidayFeed.swift */; };
 		E80D20AD43DCFD744DE6FB8D /* CalendarUpdateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71F2B1B9A1734701A4241A0C /* CalendarUpdateTests.swift */; };
 		EA4F781A68DB70F66BFE05ED /* AppDelegateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65139B173D7C20ABDB7CAE85 /* AppDelegateTests.swift */; };
 		EAF8A816C04F9832139B1CC7 /* MonitorStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F35ED041CA8BDB7646F79C73 /* MonitorStore.swift */; };
+		EF76FB19F3DA2B942D11C978 /* holiday-cn-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8D631AD24047B28ECCFFA7B0 /* holiday-cn-LICENSE.txt */; };
 		F097BD3A9D2258EB412FD055 /* PreviewFixturesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BD14B15C3D0D0A786BFA339 /* PreviewFixturesTests.swift */; };
+		F3A318C40CB7589642C8AA0C /* china-holidays.json in Resources */ = {isa = PBXBuildFile; fileRef = 92BA3CED14D31C652EC41AEB /* china-holidays.json */; };
 		F4B34CDAA73F9852041F869C /* CalendarPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0476B6E198F4EA8EDD5520 /* CalendarPanelView.swift */; };
+		F4EE40ED7840B119EEF893F5 /* HongKongHolidayFeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A53085D8007428FB9325E20 /* HongKongHolidayFeed.swift */; };
+		F55223069B15EC32A5935735 /* CalendarDateCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCC4200C5A1AD503E2FD5880 /* CalendarDateCell.swift */; };
+		F5C4A976F8A4D6291A137426 /* CalendarAlmanacCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 979AF2339E3E4B189F26BBF3 /* CalendarAlmanacCache.swift */; };
 		FD0BD532238FB0042FC6927E /* NetworkMonitoringView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C94B101949D4687F4A93796 /* NetworkMonitoringView.swift */; };
 /* End PBXBuildFile section */
 
@@ -101,6 +142,7 @@
 /* Begin PBXFileReference section */
 		013D16C1965E0478341DD85A /* SystemOverview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemOverview.swift; sourceTree = "<group>"; };
 		01A673B6DC7DC00B24A083FB /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		03E5CBB73105D058F8316245 /* CalendarTimeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarTimeline.swift; sourceTree = "<group>"; };
 		04B2E42C2939B3C34C98BC87 /* CalendarModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarModels.swift; sourceTree = "<group>"; };
 		05461F55D474C193AB7446C2 /* CalendarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarService.swift; sourceTree = "<group>"; };
 		06007BE7D55843F6B144A3EE /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -108,17 +150,25 @@
 		08FEAC6E080387F2C18F00C1 /* CalendarWidgetData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarWidgetData.swift; sourceTree = "<group>"; };
 		0A0476B6E198F4EA8EDD5520 /* CalendarPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarPanelView.swift; sourceTree = "<group>"; };
 		121A694CC51C91AA2938316B /* CalendarWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarWidgetView.swift; sourceTree = "<group>"; };
+		179FD0BA7F5F4F2003ABC41E /* solar-terms.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "solar-terms.json"; sourceTree = "<group>"; };
+		1EB81FC0046F6ED2B1269397 /* LaunchAtLoginSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginSettings.swift; sourceTree = "<group>"; };
+		235B2AD430050E2A5B9EEE04 /* CalendarTimelineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarTimelineTests.swift; sourceTree = "<group>"; };
+		25CACC321C2AC28C0AB18454 /* CalendarWidgetNavigationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarWidgetNavigationTests.swift; sourceTree = "<group>"; };
 		2C39630A76DD38C0CCEE290D /* CalendarViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarViewModel.swift; sourceTree = "<group>"; };
 		3227353E8850ED42A9211E15 /* OverviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewView.swift; sourceTree = "<group>"; };
 		36FF5BBBF8CB7344BBDDC368 /* MacoCalendarWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MacoCalendarWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		3A21293A7796B5BE23848649 /* CalendarAlmanacCacheTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarAlmanacCacheTests.swift; sourceTree = "<group>"; };
 		3A8FA88D89F3FED7641C308A /* CountdownTimer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownTimer.swift; sourceTree = "<group>"; };
 		3E37BDCD96A0E6EFF062E13D /* Itsycal-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Itsycal-LICENSE.txt"; sourceTree = "<group>"; };
 		405EDC4D40E09597E2E77F44 /* ReminderRecurrence.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ReminderRecurrence.m; sourceTree = "<group>"; };
 		41224E59311125C1E1ECDE6D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		41EB1E9FDAF7CC005A5C7450 /* ModalSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModalSheet.swift; sourceTree = "<group>"; };
 		43E9A2935D8D49CFCA439D03 /* Maco-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Maco-Bridging-Header.h"; sourceTree = "<group>"; };
+		4589F9E47E73A7A7F896D943 /* CalendarGanttView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarGanttView.swift; sourceTree = "<group>"; };
 		463B7C3274726E19226DEF90 /* OverviewViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewViewModel.swift; sourceTree = "<group>"; };
 		4CAC968DF0E80EF0056B2BEC /* ReminderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderService.swift; sourceTree = "<group>"; };
+		53E919D765E9E0BDFCA6D7AA /* CalendarAlmanacTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarAlmanacTests.swift; sourceTree = "<group>"; };
+		55560E580AEE4CF2766E543F /* LaunchAtLoginController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginController.swift; sourceTree = "<group>"; };
 		5853E313B608551E4F6DC927 /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
 		5BD14B15C3D0D0A786BFA339 /* PreviewFixturesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewFixturesTests.swift; sourceTree = "<group>"; };
 		63109418470DDE41B8A1DEC2 /* PreviewFixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewFixtures.swift; sourceTree = "<group>"; };
@@ -127,41 +177,60 @@
 		6A6B5F68C072FA6EEE9C8952 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		6C94B101949D4687F4A93796 /* NetworkMonitoringView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkMonitoringView.swift; sourceTree = "<group>"; };
 		71F2B1B9A1734701A4241A0C /* CalendarUpdateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarUpdateTests.swift; sourceTree = "<group>"; };
+		73C906E7EBF7009724E0A6A2 /* CalendarGanttViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarGanttViewModel.swift; sourceTree = "<group>"; };
+		73F27F9E5A5C29D9ABF8A8C0 /* TestHostIsolationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestHostIsolationTests.swift; sourceTree = "<group>"; };
 		749AF8F5BC1E77AD3F734D1A /* ReminderViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderViewModel.swift; sourceTree = "<group>"; };
 		753EADA0DA35907C0AC9ED18 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = en; path = en.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
 		7771D2755FF1B2A175B3305E /* AppCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCoordinator.swift; sourceTree = "<group>"; };
+		801B6C2F717CFD484246F428 /* CalendarGanttWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarGanttWidget.swift; sourceTree = "<group>"; };
 		839DEC531E181ACF52034834 /* MacoCalendarWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MacoCalendarWidget.entitlements; sourceTree = "<group>"; };
+		850C771CD3422CD8A1ADC9B3 /* CalendarAuthorizationButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarAuthorizationButton.swift; sourceTree = "<group>"; };
 		88849354FB622124EB4A7247 /* OverviewViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewViewModelTests.swift; sourceTree = "<group>"; };
 		8A277FDD4E56039C564C6A3C /* CalendarWidgetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarWidgetTests.swift; sourceTree = "<group>"; };
+		8A53085D8007428FB9325E20 /* HongKongHolidayFeed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HongKongHolidayFeed.swift; sourceTree = "<group>"; };
 		8AA77CA2187BBD1A52F04615 /* PlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderView.swift; sourceTree = "<group>"; };
+		8D631AD24047B28ECCFFA7B0 /* holiday-cn-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "holiday-cn-LICENSE.txt"; sourceTree = "<group>"; };
 		8D7190D58B070CF45EC9E5AA /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		90E906BD965896CCAD1A76E0 /* MonitoringEmptyState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonitoringEmptyState.swift; sourceTree = "<group>"; };
+		910AF426FC09DA639D4D4CD4 /* CalendarGanttChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarGanttChart.swift; sourceTree = "<group>"; };
+		92BA3CED14D31C652EC41AEB /* china-holidays.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "china-holidays.json"; sourceTree = "<group>"; };
+		979AF2339E3E4B189F26BBF3 /* CalendarAlmanacCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarAlmanacCache.swift; sourceTree = "<group>"; };
 		A345DB6560EBA3A6AFD53544 /* MacoCalendarWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacoCalendarWidget.swift; sourceTree = "<group>"; };
 		A39BC4C2C1A9FD8B577F7792 /* CalendarGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarGrid.swift; sourceTree = "<group>"; };
 		A51971DB9BFC3D4B9585F9F5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		A68ECF2996D2422B25112222 /* MacoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MacoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A8FAFD210916B50C69F6831F /* CalendarWidgetNavigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarWidgetNavigation.swift; sourceTree = "<group>"; };
 		A986205125B15DEAE437C1C7 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		A98E59303341CC910012DFE0 /* LocalizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationTests.swift; sourceTree = "<group>"; };
+		AA4BE30951E57A9713A0D868 /* CalendarWidgetControlIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarWidgetControlIntent.swift; sourceTree = "<group>"; };
 		AC83A39DD51547245546F4BB /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.stringsdict"; sourceTree = "<group>"; };
 		AF863988A0D692A9E4F14F8E /* NetworkMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkMonitor.swift; sourceTree = "<group>"; };
 		B3F7F26B28567EFFC0ABED64 /* NewCalendarEventView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewCalendarEventView.swift; sourceTree = "<group>"; };
 		BC76E12ED72AAD48D910BF73 /* IconResourceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconResourceTests.swift; sourceTree = "<group>"; };
+		BCC4200C5A1AD503E2FD5880 /* CalendarDateCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarDateCell.swift; sourceTree = "<group>"; };
 		BD2EBD2135D0B775F40CE3E1 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		BD3D8C54066F6D9AF1480499 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
 		C1189F104B1CDA9289B0F2B2 /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
 		C29493AAA7056DBD5474D84D /* CalendarTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarTests.swift; sourceTree = "<group>"; };
 		C40E04F208583F8DE9B2B97B /* ICMPProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ICMPProbe.swift; sourceTree = "<group>"; };
 		C5160D0C8D2070D7E4A40C81 /* CalendarWidgetPublisher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarWidgetPublisher.swift; sourceTree = "<group>"; };
+		C99D2F73ED24BD5D8A92E06F /* hong-kong-holidays.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "hong-kong-holidays.json"; sourceTree = "<group>"; };
+		CD0DBB3206833C831DED7F05 /* hong-kong-public-holidays.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "hong-kong-public-holidays.json"; sourceTree = "<group>"; };
 		D1706C9168ABDAFA649F9132 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		D98F7ED3A3AC25FF02665513 /* CalendarMenuClock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarMenuClock.swift; sourceTree = "<group>"; };
 		DA757A14CEB06BA5C6A52657 /* GeneralSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralSettingsView.swift; sourceTree = "<group>"; };
 		DC1DC0F65A3E2C14CBEB52E4 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		DDBABDEE984AE560B0D8677A /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		E193D6AC7847F72C7E90A0A7 /* CalendarGanttDataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarGanttDataTests.swift; sourceTree = "<group>"; };
 		E363E45E0AE4A6D1A17FF356 /* CalendarSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarSettingsView.swift; sourceTree = "<group>"; };
+		E620BC0219113C84AA3D1BC5 /* LaunchAtLoginTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginTests.swift; sourceTree = "<group>"; };
 		E94CC568CA355760ACA44BD0 /* Maco.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Maco.entitlements; sourceTree = "<group>"; };
+		EEC8DCE584F987552C40A42A /* HongKongHolidayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HongKongHolidayTests.swift; sourceTree = "<group>"; };
 		EF07EC816624068ABB2933E5 /* ReminderRecurrence.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ReminderRecurrence.h; sourceTree = "<group>"; };
 		F35ED041CA8BDB7646F79C73 /* MonitorStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonitorStore.swift; sourceTree = "<group>"; };
 		F4016816E45EAB85F9D64002 /* MacoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacoApp.swift; sourceTree = "<group>"; };
+		F7341010F137ACB954D4E7F2 /* CalendarLaneStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarLaneStrip.swift; sourceTree = "<group>"; };
+		FD6F8689EB9C75A5C7906C15 /* CalendarAlmanac.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarAlmanac.swift; sourceTree = "<group>"; };
 		FE101671E7E1032A245B2622 /* Maco.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Maco.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FF533577CF28B3903431D389 /* MeetingLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingLink.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -181,6 +250,7 @@
 		0F48B3EEA3B3D1BCCDA6C6DC /* MacoCalendarWidget */ = {
 			isa = PBXGroup;
 			children = (
+				801B6C2F717CFD484246F428 /* CalendarGanttWidget.swift */,
 				121A694CC51C91AA2938316B /* CalendarWidgetView.swift */,
 				A51971DB9BFC3D4B9585F9F5 /* Info.plist */,
 				839DEC531E181ACF52034834 /* MacoCalendarWidget.entitlements */,
@@ -215,6 +285,8 @@
 				7771D2755FF1B2A175B3305E /* AppCoordinator.swift */,
 				6A6B5F68C072FA6EEE9C8952 /* AppDelegate.swift */,
 				DA757A14CEB06BA5C6A52657 /* GeneralSettingsView.swift */,
+				55560E580AEE4CF2766E543F /* LaunchAtLoginController.swift */,
+				1EB81FC0046F6ED2B1269397 /* LaunchAtLoginSettings.swift */,
 				F4016816E45EAB85F9D64002 /* MacoApp.swift */,
 				C1189F104B1CDA9289B0F2B2 /* MenuBarView.swift */,
 				DDBABDEE984AE560B0D8677A /* RootView.swift */,
@@ -235,6 +307,9 @@
 		7EB96374C45169AA6C7EF475 /* Calendar */ = {
 			isa = PBXGroup;
 			children = (
+				850C771CD3422CD8A1ADC9B3 /* CalendarAuthorizationButton.swift */,
+				4589F9E47E73A7A7F896D943 /* CalendarGanttView.swift */,
+				73C906E7EBF7009724E0A6A2 /* CalendarGanttViewModel.swift */,
 				D98F7ED3A3AC25FF02665513 /* CalendarMenuClock.swift */,
 				04B2E42C2939B3C34C98BC87 /* CalendarModels.swift */,
 				0A0476B6E198F4EA8EDD5520 /* CalendarPanelView.swift */,
@@ -256,6 +331,9 @@
 		85FE5979A2F234DEBE3F68E5 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				92BA3CED14D31C652EC41AEB /* china-holidays.json */,
+				C99D2F73ED24BD5D8A92E06F /* hong-kong-holidays.json */,
+				179FD0BA7F5F4F2003ABC41E /* solar-terms.json */,
 				241AB0C04F78B330EA9FF183 /* InfoPlist.strings */,
 				75E02BD1309B82AF6EB1026C /* Localizable.strings */,
 				E141291C2A6AC121D57388D9 /* Localizable.stringsdict */,
@@ -267,14 +345,23 @@
 			isa = PBXGroup;
 			children = (
 				65139B173D7C20ABDB7CAE85 /* AppDelegateTests.swift */,
+				3A21293A7796B5BE23848649 /* CalendarAlmanacCacheTests.swift */,
+				53E919D765E9E0BDFCA6D7AA /* CalendarAlmanacTests.swift */,
+				E193D6AC7847F72C7E90A0A7 /* CalendarGanttDataTests.swift */,
 				C29493AAA7056DBD5474D84D /* CalendarTests.swift */,
+				235B2AD430050E2A5B9EEE04 /* CalendarTimelineTests.swift */,
 				71F2B1B9A1734701A4241A0C /* CalendarUpdateTests.swift */,
+				25CACC321C2AC28C0AB18454 /* CalendarWidgetNavigationTests.swift */,
 				8A277FDD4E56039C564C6A3C /* CalendarWidgetTests.swift */,
+				EEC8DCE584F987552C40A42A /* HongKongHolidayTests.swift */,
 				BC76E12ED72AAD48D910BF73 /* IconResourceTests.swift */,
+				E620BC0219113C84AA3D1BC5 /* LaunchAtLoginTests.swift */,
 				A98E59303341CC910012DFE0 /* LocalizationTests.swift */,
 				67F563E1511509CFCE0C03E8 /* NetworkMonitoringTests.swift */,
 				88849354FB622124EB4A7247 /* OverviewViewModelTests.swift */,
 				5BD14B15C3D0D0A786BFA339 /* PreviewFixturesTests.swift */,
+				73F27F9E5A5C29D9ABF8A8C0 /* TestHostIsolationTests.swift */,
+				E7AA9F3EA02D8C5C9F54CA3F /* Fixtures */,
 			);
 			path = MacoTests;
 			sourceTree = "<group>";
@@ -320,9 +407,18 @@
 			path = Overview;
 			sourceTree = "<group>";
 		};
+		E7AA9F3EA02D8C5C9F54CA3F /* Fixtures */ = {
+			isa = PBXGroup;
+			children = (
+				CD0DBB3206833C831DED7F05 /* hong-kong-public-holidays.json */,
+			);
+			path = Fixtures;
+			sourceTree = "<group>";
+		};
 		E8FE54419925B5695A8CE0E5 /* licenses */ = {
 			isa = PBXGroup;
 			children = (
+				8D631AD24047B28ECCFFA7B0 /* holiday-cn-LICENSE.txt */,
 				3E37BDCD96A0E6EFF062E13D /* Itsycal-LICENSE.txt */,
 			);
 			name = licenses;
@@ -332,8 +428,17 @@
 		E98013A9DAA18140680F9FBF /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				FD6F8689EB9C75A5C7906C15 /* CalendarAlmanac.swift */,
+				979AF2339E3E4B189F26BBF3 /* CalendarAlmanacCache.swift */,
+				BCC4200C5A1AD503E2FD5880 /* CalendarDateCell.swift */,
+				910AF426FC09DA639D4D4CD4 /* CalendarGanttChart.swift */,
 				A39BC4C2C1A9FD8B577F7792 /* CalendarGrid.swift */,
+				F7341010F137ACB954D4E7F2 /* CalendarLaneStrip.swift */,
+				03E5CBB73105D058F8316245 /* CalendarTimeline.swift */,
+				AA4BE30951E57A9713A0D868 /* CalendarWidgetControlIntent.swift */,
 				08FEAC6E080387F2C18F00C1 /* CalendarWidgetData.swift */,
+				A8FAFD210916B50C69F6831F /* CalendarWidgetNavigation.swift */,
+				8A53085D8007428FB9325E20 /* HongKongHolidayFeed.swift */,
 				5853E313B608551E4F6DC927 /* Localization.swift */,
 			);
 			path = Shared;
@@ -362,7 +467,9 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 5AE97873A8F6B3B1982A9F87 /* Build configuration list for PBXNativeTarget "MacoTests" */;
 			buildPhases = (
+				5143CC2C3DE4B8A9A36F03E0 /* Require isolated test host */,
 				C426F8B5CE9CC8A2D9985C54 /* Sources */,
+				1C7D914FF127C4417C44F177 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -427,9 +534,11 @@
 						ProvisioningStyle = Automatic;
 					};
 					43B4DF6D4FBAB2EB0EA51F7C = {
+						DevelopmentTeam = ATSBQW35E2;
 						ProvisioningStyle = Automatic;
 					};
 					62341B9F242F0F7E9143B5D0 = {
+						DevelopmentTeam = ATSBQW35E2;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -457,6 +566,14 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		1C7D914FF127C4417C44F177 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1F394B3BCAF0584FFA728BF4 /* hong-kong-public-holidays.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		9CEA1F2B09A4759922917A07 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -466,6 +583,10 @@
 				6CB8D315473211CEB37F0154 /* Itsycal-LICENSE.txt in Resources */,
 				073697FA1507CBCF696C22B0 /* Localizable.strings in Resources */,
 				8AB921599AD9A8F97FC71347 /* Localizable.stringsdict in Resources */,
+				99ED3853F8810416F78474EE /* china-holidays.json in Resources */,
+				A82F2303595CFA1709C4D29F /* holiday-cn-LICENSE.txt in Resources */,
+				CD75C2E98CDA177CC7A5CA8D /* hong-kong-holidays.json in Resources */,
+				0F52CF374EA2C523C34D77FF /* solar-terms.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -476,10 +597,36 @@
 				083CF2C13A0A890EFE8BCB05 /* InfoPlist.strings in Resources */,
 				342410CA194056385D6904DF /* Localizable.strings in Resources */,
 				A08CE299589EBEEFF645958C /* Localizable.stringsdict in Resources */,
+				F3A318C40CB7589642C8AA0C /* china-holidays.json in Resources */,
+				EF76FB19F3DA2B942D11C978 /* holiday-cn-LICENSE.txt in Resources */,
+				7A292126F1FD6DDE6120C2E0 /* hong-kong-holidays.json in Resources */,
+				78720E0F42A4ABF48B426F23 /* solar-terms.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		5143CC2C3DE4B8A9A36F03E0 /* Require isolated test host */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Require isolated test host";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "if [ \"$CONFIGURATION\" != \"Testing\" ]; then\n  echo \"error: Run tests with the Testing configuration to keep production privacy permissions intact. The Maco scheme selects Testing automatically.\"\n  exit 1\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		7B2FCAACA08E94B89310BF41 /* Sources */ = {
@@ -488,19 +635,33 @@
 			files = (
 				21393BAC223677BA65AE1B5E /* AppCoordinator.swift in Sources */,
 				13980D63CC6F4C6E347D4239 /* AppDelegate.swift in Sources */,
+				DC0B96D4900375B5E8D8FCDB /* CalendarAlmanac.swift in Sources */,
+				F5C4A976F8A4D6291A137426 /* CalendarAlmanacCache.swift in Sources */,
+				3113387D9C200514F31FDF90 /* CalendarAuthorizationButton.swift in Sources */,
+				F55223069B15EC32A5935735 /* CalendarDateCell.swift in Sources */,
+				24903AA5CA064032C6830F40 /* CalendarGanttChart.swift in Sources */,
+				7913624FEA74FA563D3A8246 /* CalendarGanttView.swift in Sources */,
+				617578BEF267BCDD378D2B2A /* CalendarGanttViewModel.swift in Sources */,
 				44EB0E83C570498E922890B2 /* CalendarGrid.swift in Sources */,
+				4D14C89B9FCFAF7EADB45661 /* CalendarLaneStrip.swift in Sources */,
 				6C7A59528C51B80440E56CFE /* CalendarMenuClock.swift in Sources */,
 				049A5DB10D73164CE7A9C18A /* CalendarModels.swift in Sources */,
 				F4B34CDAA73F9852041F869C /* CalendarPanelView.swift in Sources */,
 				902CE3D2C7133748A521F00C /* CalendarService.swift in Sources */,
 				5C249D4D87343433B5884322 /* CalendarSettingsView.swift in Sources */,
+				217072B82F9BB6F07C2FA563 /* CalendarTimeline.swift in Sources */,
 				D67840634E047688AB0456C9 /* CalendarViewModel.swift in Sources */,
+				7376525B44F94DFBBC7F50B4 /* CalendarWidgetControlIntent.swift in Sources */,
 				752F9F5E0F3879BCC554AF3D /* CalendarWidgetData.swift in Sources */,
+				CAA0D8719A34DB11F51FAAC6 /* CalendarWidgetNavigation.swift in Sources */,
 				7A89DDA7559E34D3AF3EB55E /* CalendarWidgetPublisher.swift in Sources */,
 				22C5782577C68FBC1957EFA0 /* CountdownTimer.swift in Sources */,
 				C5ABAC682C6AEEC2C56FCC2E /* DashboardView.swift in Sources */,
 				925B730FBC8D2BC93910BABF /* GeneralSettingsView.swift in Sources */,
+				F4EE40ED7840B119EEF893F5 /* HongKongHolidayFeed.swift in Sources */,
 				6A8A51B42F8746EAC113EDE1 /* ICMPProbe.swift in Sources */,
+				62C297AB7A1C83A644612F67 /* LaunchAtLoginController.swift in Sources */,
+				4B22B41CC276D630D99D3C25 /* LaunchAtLoginSettings.swift in Sources */,
 				522D0A161FD260028215B68B /* Localization.swift in Sources */,
 				84E451B157384CCF57BFF629 /* MacoApp.swift in Sources */,
 				C0E11FEFC6CB3DF26DB7F525 /* MeetingLink.swift in Sources */,
@@ -528,9 +689,19 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				699C932F402D1426D610A314 /* CalendarAlmanac.swift in Sources */,
+				BBA5D01E765818043B5A2FA4 /* CalendarAlmanacCache.swift in Sources */,
+				83671BCCBFF050C5F124F3D1 /* CalendarDateCell.swift in Sources */,
+				E2A2038BCD7C6588D98247DC /* CalendarGanttChart.swift in Sources */,
+				6096D02CFE022AB6C2B1AF09 /* CalendarGanttWidget.swift in Sources */,
 				5CC4BB01498E6D07B1E2AC40 /* CalendarGrid.swift in Sources */,
+				5B90C17EB0899DD043FCFC66 /* CalendarLaneStrip.swift in Sources */,
+				6039C9D641CC8DA5B12458A0 /* CalendarTimeline.swift in Sources */,
+				6023C91630D666DCBF949698 /* CalendarWidgetControlIntent.swift in Sources */,
 				0046D4820144BF0E2E14B59E /* CalendarWidgetData.swift in Sources */,
+				D4A7E0ACD7C9B371F25EEFA8 /* CalendarWidgetNavigation.swift in Sources */,
 				58CAA10122DCD64F68B7ECAE /* CalendarWidgetView.swift in Sources */,
+				E434E9B747B7D8CCB599A5A3 /* HongKongHolidayFeed.swift in Sources */,
 				0DEA909D6145979DC5D9F114 /* Localization.swift in Sources */,
 				A116F5AAC29F5D54647D8928 /* MacoCalendarWidget.swift in Sources */,
 			);
@@ -541,14 +712,22 @@
 			buildActionMask = 2147483647;
 			files = (
 				EA4F781A68DB70F66BFE05ED /* AppDelegateTests.swift in Sources */,
+				6EC1C4E578D0AAE24E401F66 /* CalendarAlmanacCacheTests.swift in Sources */,
+				A6BEC4AE4E8615ADA52C126D /* CalendarAlmanacTests.swift in Sources */,
+				051BEAF89FEC4B97AB07BF3F /* CalendarGanttDataTests.swift in Sources */,
 				216EA88E76B65DBD447E0BC9 /* CalendarTests.swift in Sources */,
+				756057005F40EE0F8C79D1BD /* CalendarTimelineTests.swift in Sources */,
 				E80D20AD43DCFD744DE6FB8D /* CalendarUpdateTests.swift in Sources */,
+				A7C273C85B1E2091C5D99C86 /* CalendarWidgetNavigationTests.swift in Sources */,
 				9AF512AF392B04468F73BF9F /* CalendarWidgetTests.swift in Sources */,
+				59A604EFB2B079CAA0485413 /* HongKongHolidayTests.swift in Sources */,
 				3B3353F281B8699357B4B4E0 /* IconResourceTests.swift in Sources */,
+				9637459A39099E1DAE9E0BAD /* LaunchAtLoginTests.swift in Sources */,
 				512EE5793AE7F9D03EF08C8C /* LocalizationTests.swift in Sources */,
 				7AC10D39BB2A6D9E10DDC939 /* NetworkMonitoringTests.swift in Sources */,
 				AD093A2F6283CF6CE74568FF /* OverviewViewModelTests.swift in Sources */,
 				F097BD3A9D2258EB412FD055 /* PreviewFixturesTests.swift in Sources */,
+				538533765B603662FDF1E21D /* TestHostIsolationTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -607,13 +786,107 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		2049CEE170A03BF33731E3CD /* Testing */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = MacoCalendarWidget/MacoCalendarWidget.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = ATSBQW35E2;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MacoCalendarWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MACO_PRODUCT_BUNDLE_IDENTIFIER).calendar-widget";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Testing;
+		};
+		23B9BF5E1B5DD7D71912B7C9 /* Testing */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 2;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MACO_APP_GROUP_IDENTIFIER = "$(DEVELOPMENT_TEAM).$(MACO_PRODUCT_BUNDLE_IDENTIFIER)";
+				MACO_BUNDLE_IDENTIFIER = com.chenbitao.maco;
+				MACO_PRODUCT_BUNDLE_IDENTIFIER = "$(MACO_BUNDLE_IDENTIFIER).test-host";
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Testing;
+		};
 		3B27A608920F8794A880238E /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Maco/Maco.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = ATSBQW35E2;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
@@ -630,7 +903,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.maco;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MACO_PRODUCT_BUNDLE_IDENTIFIER)";
 				PRODUCT_NAME = Maco;
 				SDKROOT = macosx;
 				SWIFT_OBJC_BRIDGING_HEADER = "Maco/Maco-Bridging-Header.h";
@@ -642,8 +915,10 @@
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = MacoCalendarWidget/MacoCalendarWidget.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = ATSBQW35E2;
 				ENABLE_APP_SANDBOX = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MacoCalendarWidget/Info.plist;
@@ -653,7 +928,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.example.maco.calendar-widget";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MACO_PRODUCT_BUNDLE_IDENTIFIER).calendar-widget";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
 			};
@@ -693,7 +968,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -712,6 +987,9 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MACO_APP_GROUP_IDENTIFIER = "$(DEVELOPMENT_TEAM).$(MACO_PRODUCT_BUNDLE_IDENTIFIER)";
+				MACO_BUNDLE_IDENTIFIER = com.chenbitao.maco;
+				MACO_PRODUCT_BUNDLE_IDENTIFIER = "$(MACO_BUNDLE_IDENTIFIER)";
 				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -758,7 +1036,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -771,6 +1049,9 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MACO_APP_GROUP_IDENTIFIER = "$(DEVELOPMENT_TEAM).$(MACO_PRODUCT_BUNDLE_IDENTIFIER)";
+				MACO_BUNDLE_IDENTIFIER = com.chenbitao.maco;
+				MACO_PRODUCT_BUNDLE_IDENTIFIER = "$(MACO_BUNDLE_IDENTIFIER)";
 				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -787,8 +1068,10 @@
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = MacoCalendarWidget/MacoCalendarWidget.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = ATSBQW35E2;
 				ENABLE_APP_SANDBOX = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MacoCalendarWidget/Info.plist;
@@ -798,11 +1081,44 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.example.maco.calendar-widget";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MACO_PRODUCT_BUNDLE_IDENTIFIER).calendar-widget";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
 			};
 			name = Release;
+		};
+		6FD1F60FA8EC2BE031284380 /* Testing */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Maco/Maco.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = ATSBQW35E2;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Maco/TestHost-Info.plist";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Maco 使用日历权限来显示、新建和删除您选择的日程。";
+				INFOPLIST_KEY_NSCalendarsUsageDescription = "Maco 使用日历权限来显示、新建和删除您选择的日程。";
+				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "Maco 在您授权后显示并完成所选提醒事项。";
+				INFOPLIST_KEY_NSRemindersUsageDescription = "Maco 在您授权后显示并完成所选提醒事项。";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MACO_PRODUCT_BUNDLE_IDENTIFIER)";
+				PRODUCT_NAME = Maco;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) MACO_TEST_HOST";
+				SWIFT_OBJC_BRIDGING_HEADER = "Maco/Maco-Bridging-Header.h";
+			};
+			name = Testing;
 		};
 		79AB90831CB3CDB61EA9C615 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -816,7 +1132,7 @@
 					"@executable_path/../Frameworks",
 					"@loader_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.maco.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MACO_PRODUCT_BUNDLE_IDENTIFIER).tests";
 				SDKROOT = macosx;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Maco.app/Contents/MacOS/Maco";
 			};
@@ -827,8 +1143,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Maco/Maco.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = ATSBQW35E2;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
@@ -845,12 +1163,30 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.maco;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MACO_PRODUCT_BUNDLE_IDENTIFIER)";
 				PRODUCT_NAME = Maco;
 				SDKROOT = macosx;
 				SWIFT_OBJC_BRIDGING_HEADER = "Maco/Maco-Bridging-Header.h";
 			};
 			name = Debug;
+		};
+		D98ACB87BF2B9F5D09F4FEEC /* Testing */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MACO_PRODUCT_BUNDLE_IDENTIFIER).tests";
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Maco.app/Contents/MacOS/Maco";
+			};
+			name = Testing;
 		};
 		EAC50B990628C9CBC0BF2E89 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -864,7 +1200,7 @@
 					"@executable_path/../Frameworks",
 					"@loader_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.maco.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MACO_PRODUCT_BUNDLE_IDENTIFIER).tests";
 				SDKROOT = macosx;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Maco.app/Contents/MacOS/Maco";
 			};
@@ -878,6 +1214,7 @@
 			buildConfigurations = (
 				49311416C69F41F8A815A013 /* Debug */,
 				4D416A030B614F8FAA97E639 /* Release */,
+				23B9BF5E1B5DD7D71912B7C9 /* Testing */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
@@ -887,6 +1224,7 @@
 			buildConfigurations = (
 				EAC50B990628C9CBC0BF2E89 /* Debug */,
 				79AB90831CB3CDB61EA9C615 /* Release */,
+				D98ACB87BF2B9F5D09F4FEEC /* Testing */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
@@ -896,6 +1234,7 @@
 			buildConfigurations = (
 				3FA6CED3CC9099F0C3B06AB8 /* Debug */,
 				5ADE83A10F498D213992AE9C /* Release */,
+				2049CEE170A03BF33731E3CD /* Testing */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
@@ -905,6 +1244,7 @@
 			buildConfigurations = (
 				8E61EE9E1B1DF90CB0967F56 /* Debug */,
 				3B27A608920F8794A880238E /* Release */,
+				6FD1F60FA8EC2BE031284380 /* Testing */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

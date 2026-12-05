@@ -5,19 +5,32 @@ options:
   generateEmptyDirectories: true
   developmentLanguage: en
   knownRegions: [en, zh-Hans]
+configs:
+  Debug: debug
+  Release: release
+  Testing: debug
 settings:
   base:
+    MACO_BUNDLE_IDENTIFIER: com.chenbitao.maco
+    MACO_PRODUCT_BUNDLE_IDENTIFIER: $(MACO_BUNDLE_IDENTIFIER)
+    MACO_APP_GROUP_IDENTIFIER: $(DEVELOPMENT_TEAM).$(MACO_PRODUCT_BUNDLE_IDENTIFIER)
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "1"
+    CURRENT_PROJECT_VERSION: "2"
     MACOSX_DEPLOYMENT_TARGET: "13.0"
+  configs:
+    Testing:
+      MACO_PRODUCT_BUNDLE_IDENTIFIER: $(MACO_BUNDLE_IDENTIFIER).test-host
 targets:
   Maco:
     type: application
     platform: macOS
     sources:
-      - Maco
+      - path: Maco
+        excludes: [TestHost-Info.plist]
       - path: docs/licenses/Itsycal-LICENSE.txt
+        buildPhase: resources
+      - path: docs/licenses/holiday-cn-LICENSE.txt
         buildPhase: resources
     dependencies:
       - target: MacoCalendarWidget
@@ -26,16 +39,21 @@ targets:
       path: Maco/Maco.entitlements
       properties:
         com.apple.security.app-sandbox: true
-        com.apple.security.application-groups: [group.com.example.maco]
+        com.apple.security.network.client: true
+        com.apple.security.personal-information.calendars: true
+        com.apple.security.application-groups: [$(MACO_APP_GROUP_IDENTIFIER)]
     info:
       path: Maco/Info.plist
       properties:
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        MacoAppGroupIdentifier: $(MACO_APP_GROUP_IDENTIFIER)
         CFBundleURLTypes:
           - CFBundleURLName: com.example.maco.calendar
             CFBundleURLSchemes: [maco]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.maco
+        PRODUCT_BUNDLE_IDENTIFIER: $(MACO_PRODUCT_BUNDLE_IDENTIFIER)
         PRODUCT_NAME: Maco
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: YES
@@ -51,6 +69,12 @@ targets:
         ENABLE_RESOURCE_ACCESS_CALENDARS: YES
         ENABLE_HARDENED_RUNTIME: YES
         CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ATSBQW35E2
+        "CODE_SIGN_IDENTITY[sdk=macosx*]": Apple Development
+      configs:
+        Testing:
+          INFOPLIST_FILE: Maco/TestHost-Info.plist
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) MACO_TEST_HOST
   MacoCalendarWidget:
     type: app-extension
     platform: macOS
@@ -58,28 +82,44 @@ targets:
     sources:
       - MacoCalendarWidget
       - Maco/Shared
+      - path: docs/licenses/holiday-cn-LICENSE.txt
+        buildPhase: resources
       - path: Maco/Resources
         excludes: ["**/InfoPlist.strings"]
     entitlements:
       path: MacoCalendarWidget/MacoCalendarWidget.entitlements
       properties:
         com.apple.security.app-sandbox: true
-        com.apple.security.application-groups: [group.com.example.maco]
+        com.apple.security.network.client: true
+        com.apple.security.application-groups: [$(MACO_APP_GROUP_IDENTIFIER)]
     info:
       path: MacoCalendarWidget/Info.plist
       properties:
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        MacoAppGroupIdentifier: $(MACO_APP_GROUP_IDENTIFIER)
         CFBundleDisplayName: Maco 日历
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.maco.calendar-widget
+        PRODUCT_BUNDLE_IDENTIFIER: $(MACO_PRODUCT_BUNDLE_IDENTIFIER).calendar-widget
         GENERATE_INFOPLIST_FILE: YES
         SKIP_INSTALL: YES
         APPLICATION_EXTENSION_API_ONLY: YES
         ENABLE_APP_SANDBOX: YES
         CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ATSBQW35E2
+        "CODE_SIGN_IDENTITY[sdk=macosx*]": Apple Development
   MacoTests:
+    preBuildScripts:
+      - name: Require isolated test host
+        basedOnDependencyAnalysis: false
+        script: |
+          if [ "$CONFIGURATION" != "Testing" ]; then
+            echo "error: Run tests with the Testing configuration to keep production privacy permissions intact. The Maco scheme selects Testing automatically."
+            exit 1
+          fi
     type: bundle.unit-test
     platform: macOS
     sources:
@@ -88,7 +128,7 @@ targets:
       - target: Maco
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.maco.tests
+        PRODUCT_BUNDLE_IDENTIFIER: $(MACO_PRODUCT_BUNDLE_IDENTIFIER).tests
         GENERATE_INFOPLIST_FILE: YES
         CODE_SIGN_STYLE: Automatic
 schemes:
@@ -98,5 +138,6 @@ schemes:
         Maco: all
         MacoTests: [test]
     test:
+      config: Testing
       targets:
         - MacoTests

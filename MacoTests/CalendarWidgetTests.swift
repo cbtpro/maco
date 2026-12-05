@@ -59,6 +59,19 @@ final class CalendarWidgetTests: XCTestCase {
         XCTAssertThrowsError(try CalendarWidgetStore(containerURL: nil).save(original))
     }
 
+    func testOldSnapshotWithoutDecorationSettingsRemainsReadable() throws {
+        let original = snapshot(events: [])
+        let encoded = try JSONEncoder().encode(original)
+        var object = try XCTUnwrap(JSONSerialization.jsonObject(with: encoded) as? [String: Any])
+        object.removeValue(forKey: "decorations")
+        object.removeValue(forKey: "languageIdentifier")
+        let decoded = try JSONDecoder().decode(CalendarWidgetSnapshot.self, from: JSONSerialization.data(withJSONObject: object))
+        XCTAssertNil(decoded.decorations)
+        XCTAssertNil(decoded.languageIdentifier)
+        XCTAssertEqual(decoded.events, original.events)
+        XCTAssertEqual(decoded.authorized, original.authorized)
+    }
+
     func testWidgetLinkRoundTripAndRejectsInvalidDates() throws {
         XCTAssertEqual(CalendarWidgetLink.date(from: CalendarWidgetLink.url(for: day)), day)
         for value in ["https://calendar?date=123", "maco://other?date=123", "maco://calendar", "maco://calendar?date=nan", "maco://calendar?date=inf", "maco://calendar?date=1e20"] {
@@ -106,6 +119,11 @@ final class CalendarWidgetPublisherTests: XCTestCase {
         model.refresh()
         model.moveMonth(-12)
         model.showLocations = false
+        model.decorations.holidayRegion = .hongKong
+        let reopenedModel = CalendarViewModel(service: service, defaults: defaults, observeSystemChanges: false)
+        XCTAssertEqual(reopenedModel.decorations.holidayRegion, .hongKong)
+        model.decorations.showSolarTerms = false
+        model.decorations.highlightWeekends = false
         model.setCalendarDot("work", visible: false)
         let store = CalendarWidgetStore(containerURL: directory)
         let publisher = CalendarWidgetPublisher(model: model, service: service, store: store, reload: {})
@@ -115,6 +133,8 @@ final class CalendarWidgetPublisherTests: XCTestCase {
         XCTAssertEqual(service.fetchedIDs, ["work"])
         XCTAssertEqual(data.events.count, 1)
         XCTAssertEqual(data.languageIdentifier, L10n.languageIdentifier)
+        XCTAssertEqual(data.decorations, model.decorations)
+        XCTAssertEqual(data.decorations?.holidayRegion, .hongKong)
         XCTAssertNil(data.events.first?.location)
         XCTAssertEqual(data.events.first?.showsDot, false)
         XCTAssertFalse(try String(contentsOf: XCTUnwrap(store.fileURL), encoding: .utf8).contains("不共享的备注"))

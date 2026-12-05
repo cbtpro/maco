@@ -20,6 +20,7 @@ final class CalendarViewModel: ObservableObject {
     @Published var selectedDate: Date
     @Published private(set) var displayedMonth: Date
     @Published var errorMessage: String?
+    @Published private(set) var isRequestingAccess = false
     @Published var firstWeekday: Int {
         didSet { defaults.set(firstWeekday, forKey: Keys.firstWeekday); refresh() }
     }
@@ -38,13 +39,21 @@ final class CalendarViewModel: ObservableObject {
     @Published var showEmptyDays: Bool {
         didSet { defaults.set(showEmptyDays, forKey: Keys.showEmptyDays) }
     }
+    @Published var decorations: CalendarDecorationSettings {
+        didSet {
+            defaults.set(try? JSONEncoder().encode(decorations), forKey: Keys.decorations)
+            if decorations.holidayRegion != oldValue.holidayRegion { refresh() }
+        }
+    }
     @Published private(set) var selectedCalendarIDs: Set<String> = []
     @Published private(set) var dotCalendarIDs: Set<String> = []
 
     private let service: CalendarServing
+    private let updatesAlmanac: Bool
     private let defaults: UserDefaults
     private var subscriptions = Set<AnyCancellable>()
     private enum Keys {
+        static let decorations = "calendar_decorations"
         static let calendars = "calendar_selected_ids"
         static let dotCalendars = "calendar_dot_ids"
         static let firstWeekday = "calendar_first_weekday"
@@ -58,11 +67,18 @@ final class CalendarViewModel: ObservableObject {
     init(service: CalendarServing? = nil,
          defaults: UserDefaults = .standard, now: Date = Date(),
          observeSystemChanges: Bool = true) {
+        #if MACO_TEST_HOST
+        self.updatesAlmanac = false
+        #else
+        self.updatesAlmanac = observeSystemChanges && ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] != "1"
+        #endif
         self.service = service ?? EventKitCalendarService()
         self.defaults = defaults
         self.access = self.service.access
         self.selectedDate = now
         self.displayedMonth = now
+        self.decorations = defaults.data(forKey: Keys.decorations)
+            .flatMap { try? JSONDecoder().decode(CalendarDecorationSettings.self, from: $0) } ?? CalendarDecorationSettings()
         self.firstWeekday = defaults.integer(forKey: Keys.firstWeekday)
         let savedDays = defaults.integer(forKey: Keys.agendaDays)
         self.agendaDays = [1, 3, 7, 14, 31].contains(savedDays) ? savedDays : 7
@@ -71,6 +87,10 @@ final class CalendarViewModel: ObservableObject {
         self.showLocations = defaults.object(forKey: Keys.showLocations) as? Bool ?? true
         self.showEmptyDays = defaults.bool(forKey: Keys.showEmptyDays)
         if observeSystemChanges {
+            NotificationCenter.default.publisher(for: CalendarAlmanacUpdater.changed)
+                .receive(on: RunLoop.main)
+                .sink { [weak self] _ in self?.objectWillChange.send() }
+                .store(in: &subscriptions)
             NotificationCenter.default.publisher(for: .EKEventStoreChanged)
                 .merge(with: NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification))
                 .receive(on: RunLoop.main)
@@ -102,6 +122,16 @@ final class CalendarViewModel: ObservableObject {
     }
 
     func refresh() {
+        if updatesAlmanac {
+            let currentYear = calendar.component(.year, from: Date())
+            let years = Set(grid.days.map { calendar.component(.year, from: $0) } + [currentYear, currentYear + 1])
+            let region = decorations.holidayRegion
+            Task {
+                if await CalendarAlmanacUpdater.shared.refresh(years: years, region: region) {
+                    NotificationCenter.default.post(name: CalendarAlmanacUpdater.changed, object: nil)
+                }
+            }
+        }
         access = service.access
         guard access == .authorized else {
             sources = []
@@ -125,9 +155,28 @@ final class CalendarViewModel: ObservableObject {
     }
 
     func requestAccess() async {
+        guard !isRequestingAccess else { return }
+        errorMessage = nil
+        let currentAccess = service.access
+        if currentAccess == .authorized {
+            refresh()
+            return
+        }
+        guard currentAccess == .notDetermined || currentAccess == .writeOnly else {
+            refresh()
+            errorMessage = L10n.tr("日历访问未获允许，请在系统设置中开启 Maco 的日历权限。")
+            return
+        }
+        isRequestingAccess = true
+        defer { isRequestingAccess = false }
         do {
             _ = try await service.requestAccess()
             refresh()
+            if access != .authorized {
+                errorMessage = access == .notDetermined
+                    ? L10n.tr("系统未完成日历授权，请重新打开应用后重试，或在系统设置中检查日历权限。")
+                    : L10n.tr("日历访问未获允许，请在系统设置中开启 Maco 的日历权限。")
+            }
         } catch {
             errorMessage = error.localizedDescription
             refresh()

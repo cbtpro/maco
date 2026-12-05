@@ -4,6 +4,7 @@ import WidgetKit
 struct CalendarWidgetEntry: TimelineEntry {
     let date: Date
     let snapshot: CalendarWidgetSnapshot?
+    var navigation = CalendarWidgetNavigation()
 }
 
 struct CalendarWidgetProvider: TimelineProvider {
@@ -14,6 +15,19 @@ struct CalendarWidgetProvider: TimelineProvider {
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<CalendarWidgetEntry>) -> Void) {
+        Task {
+            let now = Date()
+            let navigation = CalendarWidgetNavigation()
+            let snapshot = CalendarWidgetStore().load()
+            let calendar = CalendarWidgetNavigation.calendar(for: snapshot)
+            let years = Set(navigation.visibleDates(at: now, calendar: calendar).map { calendar.component(.year, from: $0) }
+                            + [calendar.component(.year, from: now)])
+            _ = await CalendarAlmanacUpdater.shared.refresh(years: years, region: snapshot?.decorations?.holidayRegion ?? .mainlandChina)
+            completeTimeline(completion: completion)
+        }
+    }
+
+    private func completeTimeline(completion: @escaping (Timeline<CalendarWidgetEntry>) -> Void) {
         let now = Date()
         let snapshot = CalendarWidgetStore().load()
         let calendar = Calendar.current
@@ -38,13 +52,19 @@ struct CalendarWidgetProvider: TimelineProvider {
         return CalendarWidgetEntry(date: now, snapshot: CalendarWidgetSnapshot(
             updatedAt: now, range: DateInterval(start: day.addingTimeInterval(-86400 * 40), end: day.addingTimeInterval(86400 * 70)),
             authorized: true, firstWeekday: Calendar.current.firstWeekday, showsEventDots: true,
-            events: [CalendarWidgetEvent(id: "sample", title: L10n.tr("项目例会"), start: now.addingTimeInterval(3600),
+            events: [CalendarWidgetEvent(id: "multi-day", title: L10n.tr("跨天任务"),
+                                         start: Calendar.current.date(byAdding: .day, value: -2, to: day) ?? day,
+                                         end: Calendar.current.date(byAdding: .day, value: 4, to: day) ?? now,
+                                         isAllDay: true, colorHex: "34A853", showsDot: true, location: nil),
+                     CalendarWidgetEvent(id: "sample", title: L10n.tr("项目例会"), start: now.addingTimeInterval(3600),
                                          end: now.addingTimeInterval(7200), isAllDay: false,
-                                         colorHex: "007AFF", showsDot: true, location: L10n.tr("会议室"))]))
+                                         colorHex: "007AFF", showsDot: true, location: L10n.tr("会议室"))],
+            reminderTasks: [CalendarTimelineTask(id: "deadline", title: L10n.tr("交付提醒"),
+                                                start: day.addingTimeInterval(86400 * 5), end: day.addingTimeInterval(86400 * 5),
+                                                colorHex: "FF9500", source: .reminder)], remindersAuthorized: true))
     }
 }
 
-@main
 struct MacoCalendarWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: CalendarWidgetStore.kind, provider: CalendarWidgetProvider()) { entry in

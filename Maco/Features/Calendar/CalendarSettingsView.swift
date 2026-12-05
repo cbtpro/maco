@@ -66,6 +66,15 @@ struct CalendarSettingsView: View {
                         Text(L10n.days(days)).tag(days)
                     }
                 }
+                Picker(L10n.tr("节假日地区"), selection: $model.decorations.holidayRegion) {
+                    ForEach(CalendarHolidayRegion.allCases) { region in
+                        Text(region.title).tag(region)
+                    }
+                }
+                Toggle(L10n.tr("高亮周末"), isOn: $model.decorations.highlightWeekends)
+                Toggle(L10n.tr(model.decorations.holidayRegion == .hongKong ? "显示公众假期与补假" : "显示节假日与补班"), isOn: $model.decorations.showHolidays)
+                Toggle(L10n.tr("显示农历"), isOn: $model.decorations.showLunarDates)
+                Toggle(L10n.tr("显示节气"), isOn: $model.decorations.showSolarTerms)
                 Toggle(L10n.tr("在日期下显示日程标记"), isOn: $model.showEventDots)
                 Toggle(L10n.tr("显示周数"), isOn: $model.showWeekNumbers)
                 Toggle(L10n.tr("显示日程地点"), isOn: $model.showLocations)
@@ -77,6 +86,13 @@ struct CalendarSettingsView: View {
                 if reminders.enabled {
                     Toggle(L10n.tr("显示已完成的提醒事项"), isOn: $reminders.showCompleted)
                 }
+            }
+            Text(L10n.format("%@假期数据：%@；未收录年份不推算。", model.decorations.holidayRegion.title,
+                             CalendarAlmanac.holidayYears(for: model.decorations.holidayRegion).map(String.init).joined(separator: "、")))
+                .font(.caption).foregroundStyle(.secondary)
+            if model.decorations.holidayRegion == .hongKong {
+                Text(L10n.tr("香港采用政府公布的公众假期及补假，不安排内地式周末补班；每周日沿用周末高亮。"))
+                    .font(.caption).foregroundStyle(.secondary)
             }
             Divider()
             Text(L10n.tr("显示的日历")).font(.headline)

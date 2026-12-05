@@ -495,11 +495,7 @@ private extension SettingsView {
             }
 
             HStack(spacing: 24) {
-                Toggle(L10n.tr("开机启动"), isOn: Binding(
-                    get: { store.launchAtLoginEnabled },
-                    set: { store.setLaunchAtLogin($0) }
-                ))
-                .toggleStyle(.switch)
+                LaunchAtLoginSettings()
 
                 Toggle(L10n.tr("定时监控"), isOn: Binding(
                     get: { store.isMonitoringEnabled },

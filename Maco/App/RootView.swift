@@ -23,7 +23,9 @@ struct RootView: View {
                 } else if section == .network {
                     NetworkMonitoringView(store: networkStore)
                 } else if section == .calendar {
-                    CalendarPanelView(model: calendarModel, reminders: reminderModel)
+                    CalendarPanelView(model: calendarModel, reminders: reminderModel, onOpenGantt: { coordinator.selection = .gantt })
+                } else if section == .gantt {
+                    CalendarGanttView(model: calendarModel, reminders: reminderModel, onOpenCalendar: { coordinator.selection = .calendar })
                 } else {
                     PlaceholderView(section: section)
                 }
@@ -34,7 +36,7 @@ struct RootView: View {
         }
         .onOpenURL { url in
             guard let date = CalendarWidgetLink.date(from: url) else { return }
-            coordinator.selection = .calendar
+            coordinator.selection = CalendarWidgetLink.destination(from: url) == .gantt ? .gantt : .calendar
             (calendarModel ?? CalendarViewModel.shared).select(date)
             openWindow(id: "main")
             NSApplication.shared.activate(ignoringOtherApps: true)

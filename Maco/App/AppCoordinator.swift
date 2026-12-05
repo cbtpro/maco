@@ -2,7 +2,7 @@ import SwiftUI
 
 enum AppSection: String, CaseIterable, Identifiable {
     case overview, monitoring, storage, cleanup, applications, developer
-    case network, calendar, system, files, containers, automation, privacy, assistant
+    case network, calendar, gantt, system, files, containers, automation, privacy, assistant
 
     var id: Self { self }
 
@@ -16,6 +16,7 @@ enum AppSection: String, CaseIterable, Identifiable {
         case .developer: return L10n.tr("开发者工具")
         case .network: return L10n.tr("网络管理")
         case .calendar: return L10n.tr("日历")
+        case .gantt: return L10n.tr("任务甘特图")
         case .system: return L10n.tr("系统管理")
         case .files: return L10n.tr("文件管理")
         case .containers: return L10n.tr("容器管理")
@@ -35,6 +36,7 @@ enum AppSection: String, CaseIterable, Identifiable {
         case .developer: return "hammer"
         case .network: return "network"
         case .calendar: return "calendar"
+        case .gantt: return "chart.bar.xaxis"
         case .system: return "gearshape"
         case .files: return "folder"
         case .containers: return "shippingbox"

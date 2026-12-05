@@ -15,6 +15,7 @@ protocol CalendarServing {
 @MainActor
 final class EventKitCalendarService: CalendarServing {
     private let store = EKEventStore()
+    private var accessRequest: Task<Bool, Error>?
     private var eventCache: [String: EKEvent] = [:]
 
     var access: CalendarAccess {
@@ -38,22 +39,28 @@ final class EventKitCalendarService: CalendarServing {
     }
 
     func requestAccess() async throws -> Bool {
-        let granted: Bool = try await withCheckedThrowingContinuation { continuation in
-            let completion: @Sendable (Bool, Error?) -> Void = { granted, error in
-                if let error {
-                    continuation.resume(throwing: error)
+        if access == .authorized { return true }
+        guard access == .notDetermined || access == .writeOnly else { return false }
+        if let accessRequest { return try await accessRequest.value }
+        let store = self.store
+        let request = Task<Bool, Error> {
+            let granted: Bool = try await withCheckedThrowingContinuation { continuation in
+                let completion: @Sendable (Bool, Error?) -> Void = { granted, error in
+                    if let error { continuation.resume(throwing: error) }
+                    else { continuation.resume(returning: granted) }
+                }
+                if #available(macOS 14.0, *) {
+                    store.requestFullAccessToEvents(completion: completion)
                 } else {
-                    continuation.resume(returning: granted)
+                    store.requestAccess(to: .event, completion: completion)
                 }
             }
-            if #available(macOS 14.0, *) {
-                store.requestFullAccessToEvents(completion: completion)
-            } else {
-                store.requestAccess(to: .event, completion: completion)
-            }
+            if granted { store.reset() }
+            return granted
         }
-        if granted { store.reset() }
-        return granted
+        accessRequest = request
+        defer { accessRequest = nil }
+        return try await request.value
     }
 
     func calendars() -> [CalendarSource] {

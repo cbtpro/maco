@@ -6,6 +6,11 @@ import XCTest
 private final class FakeCalendarService: CalendarServing {
     var access: CalendarAccess = .notDetermined
     var requests = 0
+    var requestResult = true
+    var accessAfterRequest: CalendarAccess = .authorized
+    var requestError: Error?
+    var holdRequest = false
+    var pendingRequest: CheckedContinuation<Bool, Error>?
     var fetches = 0
     var requestedIDs = Set<String>()
     var items: [CalendarEntry] = []
@@ -19,8 +24,12 @@ private final class FakeCalendarService: CalendarServing {
 
     func requestAccess() async throws -> Bool {
         requests += 1
-        access = .authorized
-        return true
+        if let requestError { throw requestError }
+        let result: Bool
+        if holdRequest { result = try await withCheckedThrowingContinuation { pendingRequest = $0 } }
+        else { result = requestResult }
+        access = accessAfterRequest
+        return result
     }
     func calendars() -> [CalendarSource] { sources }
     func events(from: Date, to: Date, calendarIDs: Set<String>) -> [CalendarEntry] {
@@ -129,5 +138,117 @@ final class CalendarTests: XCTestCase {
         model.delete(event, span: .future)
         XCTAssertEqual(service.deleted?.0.id, "repeat")
         XCTAssertEqual(service.deleted?.1, .future)
+    }
+}
+
+extension CalendarTests {
+    func testDateDecorationsPersistIndependentlyOfCalendarPermission() throws {
+        let name = "MacoDecorationTests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let service = FakeCalendarService()
+        let model = CalendarViewModel(service: service, defaults: defaults, observeSystemChanges: false)
+        XCTAssertEqual(model.decorations, CalendarDecorationSettings())
+        model.decorations.showSolarTerms = false
+        model.decorations.showLunarDates = false
+        let reloaded = CalendarViewModel(service: service, defaults: defaults, observeSystemChanges: false)
+        XCTAssertEqual(reloaded.decorations, model.decorations)
+        XCTAssertTrue(reloaded.decorations.showHolidays)
+        XCTAssertEqual(service.requests, 0)
+    }
+}
+
+extension CalendarTests {
+    func testGrantedCalendarPermissionIsReusedAfterRecreatingViewModel() async throws {
+        let name = "MacoPermissionTests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let service = FakeCalendarService()
+        let first = CalendarViewModel(service: service, defaults: defaults, observeSystemChanges: false)
+        await first.requestAccess()
+        XCTAssertEqual(service.requests, 1)
+        let reloaded = CalendarViewModel(service: service, defaults: defaults, observeSystemChanges: false)
+        reloaded.refresh()
+        await reloaded.requestAccess()
+        await reloaded.requestAccess()
+        XCTAssertEqual(service.requests, 1)
+        XCTAssertEqual(reloaded.access, .authorized)
+        XCTAssertEqual(reloaded.sources.count, 2)
+        XCTAssertFalse(reloaded.isRequestingAccess)
+    }
+
+    func testConcurrentCalendarPermissionClicksProduceOneRequest() async {
+        let service = FakeCalendarService()
+        service.holdRequest = true
+        let model = CalendarViewModel(service: service, observeSystemChanges: false)
+        let first = Task { await model.requestAccess() }
+        for _ in 0..<100 {
+            if service.pendingRequest != nil { break }
+            await Task.yield()
+        }
+        XCTAssertTrue(model.isRequestingAccess)
+        await model.requestAccess()
+        XCTAssertEqual(service.requests, 1)
+        service.pendingRequest?.resume(returning: true)
+        await first.value
+        XCTAssertEqual(model.access, .authorized)
+        XCTAssertFalse(model.isRequestingAccess)
+    }
+
+    func testUnconfirmedCalendarPermissionHasVisibleFailureAndCanRetry() async {
+        let service = FakeCalendarService()
+        service.requestResult = false
+        service.accessAfterRequest = .notDetermined
+        let model = CalendarViewModel(service: service, observeSystemChanges: false)
+        await model.requestAccess()
+        XCTAssertEqual(model.access, .notDetermined)
+        XCTAssertNotNil(model.errorMessage)
+        XCTAssertFalse(model.isRequestingAccess)
+        service.requestResult = true
+        service.accessAfterRequest = .authorized
+        await model.requestAccess()
+        XCTAssertEqual(service.requests, 2)
+        XCTAssertEqual(model.access, .authorized)
+        XCTAssertNil(model.errorMessage)
+    }
+
+    func testDeniedAndRestrictedCalendarPermissionDoNotReprompt() async {
+        for state in [CalendarAccess.denied, .restricted] {
+            let service = FakeCalendarService()
+            service.access = state
+            let model = CalendarViewModel(service: service, observeSystemChanges: false)
+            await model.requestAccess()
+            XCTAssertEqual(service.requests, 0)
+            XCTAssertEqual(model.access, state)
+            XCTAssertNotNil(model.errorMessage)
+        }
+    }
+
+    func testWriteOnlyPermissionCanUpgradeToFullAccess() async {
+        let service = FakeCalendarService()
+        service.access = .writeOnly
+        let model = CalendarViewModel(service: service, observeSystemChanges: false)
+        await model.requestAccess()
+        XCTAssertEqual(service.requests, 1)
+        XCTAssertEqual(model.access, .authorized)
+    }
+
+    func testPermissionErrorsResetLoadingAndRevocationIsRespected() async {
+        let service = FakeCalendarService()
+        service.requestError = CalendarError.unavailable
+        let model = CalendarViewModel(service: service, observeSystemChanges: false)
+        await model.requestAccess()
+        XCTAssertFalse(model.isRequestingAccess)
+        XCTAssertNotNil(model.errorMessage)
+        service.requestError = nil
+        await model.requestAccess()
+        XCTAssertEqual(model.access, .authorized)
+        service.access = .denied
+        model.refresh()
+        XCTAssertEqual(model.access, .denied)
+        XCTAssertTrue(model.events.isEmpty)
+        XCTAssertTrue(model.sources.isEmpty)
+        await model.requestAccess()
+        XCTAssertEqual(service.requests, 2)
     }
 }

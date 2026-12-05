@@ -4,12 +4,19 @@ import SwiftUI
 struct CalendarPanelView: View {
     @ObservedObject private var model: CalendarViewModel
     @ObservedObject private var reminders: ReminderViewModel
+    @Environment(\.openWindow) private var openWindow
+    private let compact: Bool
+    private let onOpenGantt: (() -> Void)?
+    @State private var panelHeight: CGFloat = 570
+    @State private var showingGantt = false
     @State private var showingSettings = false
     @State private var showingNewEvent = false
     @State private var selectedEvent: CalendarEntry?
     @State private var recurringReminder: ReminderEntry?
 
-    init(model: CalendarViewModel? = nil, reminders: ReminderViewModel? = nil) {
+    init(model: CalendarViewModel? = nil, reminders: ReminderViewModel? = nil, compact: Bool = false, onOpenGantt: (() -> Void)? = nil) {
+        self.compact = compact
+        self.onOpenGantt = onOpenGantt
         self.model = model ?? CalendarViewModel.shared
         self.reminders = reminders ?? ReminderViewModel.shared
     }
@@ -19,15 +26,28 @@ struct CalendarPanelView: View {
             header
             weekdayHeader
             monthGrid
+            selectedDayDetails
             Divider()
             agenda
         }
         .padding(16)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .background {
+            GeometryReader { geometry in
+                Color.clear.onAppear { panelHeight = geometry.size.height }
+                    .onChange(of: geometry.size.height) { panelHeight = $0 }
+            }
+        }
         .onAppear { model.refresh(); updateReminderRange(); reminders.refresh() }
         .onChange(of: model.selectedDate) { _ in updateReminderRange() }
         .onChange(of: model.firstWeekday) { _ in updateReminderRange() }
         .onChange(of: model.agendaDays) { _ in updateReminderRange() }
+        .sheet(isPresented: $showingGantt) {
+            VStack {
+                CalendarGanttView(model: model, reminders: reminders, onOpenCalendar: { showingGantt = false })
+                Button(L10n.tr("完成")) { showingGantt = false }.padding(.bottom, 12)
+            }.frame(width: 900, height: 600)
+        }
         .sheet(isPresented: $showingSettings) { CalendarSettingsView(model: model, reminders: reminders) }
         .sheet(isPresented: $showingNewEvent) { NewCalendarEventView(model: model) }
         .sheet(item: $selectedEvent) { event in
@@ -60,15 +80,27 @@ struct CalendarPanelView: View {
     }
 
     private var header: some View {
-        HStack {
-            Button { model.moveMonth(-1) } label: { Image(systemName: "chevron.left") }
-                .help(L10n.tr("上个月"))
+        HStack(spacing: 8) {
             Text(model.displayedMonth, format: .dateTime.year().month(.wide).locale(L10n.locale))
                 .font(.headline)
-                .frame(maxWidth: .infinity)
-            Button { model.moveMonth(1) } label: { Image(systemName: "chevron.right") }
+                .lineLimit(1).minimumScaleFactor(0.8)
+                .frame(width: compact ? 112 : 160, alignment: .leading)
+            HStack(spacing: 4) {
+                Button { model.moveMonth(-1) } label: {
+                    Image(systemName: "chevron.left").frame(width: 24, height: 24).contentShape(Rectangle())
+                }
+                .accessibilityLabel(L10n.tr("上个月"))
+                .help(L10n.tr("上个月"))
+                Button { model.moveMonth(1) } label: {
+                    Image(systemName: "chevron.right").frame(width: 24, height: 24).contentShape(Rectangle())
+                }
+                .accessibilityLabel(L10n.tr("下个月"))
                 .help(L10n.tr("下个月"))
+            }
             Button(L10n.tr("今天")) { model.select(Date()) }
+            Spacer(minLength: 0)
+            Button { openGantt() } label: { Image(systemName: "chart.bar.xaxis") }
+                .help(L10n.tr("任务甘特图"))
             Button { showingSettings = true } label: { Image(systemName: "gearshape") }
                 .help(L10n.tr("日历设置"))
         }
@@ -80,8 +112,9 @@ struct CalendarPanelView: View {
             if model.showWeekNumbers {
                 Text(L10n.tr("周")).frame(width: 26)
             }
-            ForEach(Array(model.grid.weekdaySymbols.enumerated()), id: \.offset) { _, symbol in
+            ForEach(Array(model.grid.weekdaySymbols.enumerated()), id: \.offset) { index, symbol in
                 Text(symbol).frame(maxWidth: .infinity)
+                    .foregroundStyle(model.decorations.highlightWeekends && [1, 7].contains((model.calendar.firstWeekday - 1 + index) % 7 + 1) ? Color.red : .secondary)
             }
         }
         .font(.caption)
@@ -89,21 +122,49 @@ struct CalendarPanelView: View {
     }
 
     private var monthGrid: some View {
-        VStack(spacing: 2) {
+        let days = model.grid.days
+        let layout = CalendarTimelineLayout(tasks: model.events.map(\.timelineTask), start: days.first ?? model.displayedMonth,
+                                            dayCount: days.count, calendar: model.calendar, multiDayOnly: true)
+        let maximumLanes = compact ? 1 : 2
+        let height = (0..<6).reduce(CGFloat(0)) { total, week in
+            let segments = layout.segments(in: (week * 7)..<(week * 7 + 7))
+            let lanes = Set(segments.map(\.lane)).count
+            return total + 45 + CGFloat(min(lanes, maximumLanes)) * 15 + (lanes > maximumLanes ? 12 : 0)
+        }
+        return ScrollView(.vertical) {
+            VStack(spacing: 2) {
             ForEach(0..<6, id: \.self) { week in
-                HStack(spacing: 0) {
-                    if model.showWeekNumbers, model.grid.days.count == 42 {
-                        Text("\(model.calendar.component(.weekOfYear, from: model.grid.days[week * 7]))")
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                            .frame(width: 26)
+                VStack(spacing: 1) {
+                    HStack(spacing: 0) {
+                        if model.showWeekNumbers, days.count == 42 {
+                            Text("\(model.calendar.component(.weekOfYear, from: days[week * 7]))")
+                                .font(.caption2).foregroundStyle(.secondary).frame(width: 26)
+                        }
+                        ForEach(Array(days.dropFirst(week * 7).prefix(7)), id: \.self) { day in dayButton(day) }
                     }
-                    ForEach(Array(model.grid.days.dropFirst(week * 7).prefix(7)), id: \.self) { day in
-                        dayButton(day)
+                    let segments = layout.segments(in: (week * 7)..<(week * 7 + 7))
+                    if !segments.isEmpty {
+                        CalendarLaneStrip(segments: segments, maximumLanes: compact ? 1 : 2, localization: L10n.current,
+                                          onSelect: { task in selectedEvent = model.events.first { $0.id == task.id } },
+                                          onOverflow: {
+                                              if let day = days.dropFirst(week * 7).first { model.select(day) }
+                                              openGantt()
+                                          })
+                            .padding(.leading, model.showWeekNumbers ? 26 : 0)
                     }
                 }
             }
+            }
         }
+        .frame(height: min(height, min(compact ? 300 : 450, max(180, panelHeight - 230))))
+    }
+
+    private func openGantt() {
+        if let onOpenGantt {
+            onOpenGantt()
+            openWindow(id: "main")
+            NSApplication.shared.activate(ignoringOtherApps: true)
+        } else { showingGantt = true }
     }
 
     private func dayButton(_ day: Date) -> some View {
@@ -113,24 +174,28 @@ struct CalendarPanelView: View {
         return Button {
             model.select(day)
         } label: {
-            VStack(spacing: 1) {
-                Text("\(model.calendar.component(.day, from: day))")
-                    .font(.system(size: 13, weight: model.calendar.isDateInToday(day) ? .bold : .regular))
-                HStack(spacing: 2) {
-                    ForEach(Array(colors.enumerated()), id: \.offset) { _, color in
-                        Circle().fill(Color(hex: color)).frame(width: 4, height: 4)
-                    }
-                }
-                .opacity(model.showEventDots ? 1 : 0)
-                .frame(height: 4)
-            }
-            .frame(maxWidth: .infinity)
-            .frame(height: 31)
-            .background(selected ? Color.accentColor.opacity(0.18) : .clear, in: RoundedRectangle(cornerRadius: 6))
-            .opacity(thisMonth ? 1 : 0.45)
+            CalendarDateCell(date: day, calendar: model.calendar,
+                             metadata: CalendarAlmanac.metadata(for: day, calendar: model.calendar, region: model.decorations.holidayRegion),
+                             settings: model.decorations, localization: L10n.current, size: .app,
+                             isToday: model.calendar.isDateInToday(day), isSelected: selected, isInMonth: thisMonth,
+                             dotColors: model.showEventDots ? colors.map { Color(hex: $0) } : [])
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(L10n.date(day, dateStyle: .complete, timeStyle: .omitted))
+        .help(CalendarAlmanac.metadata(for: day, calendar: model.calendar, region: model.decorations.holidayRegion).details(settings: model.decorations, localization: L10n.current))
+    }
+
+    private var selectedDayDetails: some View {
+        let metadata = CalendarAlmanac.metadata(for: model.selectedDate, calendar: model.calendar, region: model.decorations.holidayRegion)
+        let details = metadata.details(settings: model.decorations, localization: L10n.current)
+        return VStack(alignment: .leading, spacing: 2) {
+            if !details.isEmpty {
+                Text(details).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+            }
+            if model.decorations.showHolidays, !CalendarAlmanac.holidayYears(for: model.decorations.holidayRegion).contains(model.calendar.component(.year, from: model.selectedDate)) {
+                Text(L10n.tr("当年假期安排未收录")).font(.caption2).foregroundStyle(.secondary)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var agenda: some View {
@@ -174,7 +239,7 @@ struct CalendarPanelView: View {
             Text(L10n.tr("授权后可查看和管理系统日历中的日程。"))
                 .foregroundStyle(.secondary)
             if model.access == .notDetermined || model.access == .writeOnly {
-                Button(L10n.tr("授权访问日历")) { Task { await model.requestAccess() } }
+                CalendarAuthorizationButton(model: model)
             } else {
                 Text(L10n.tr("日历访问受限或已被拒绝。"))
                     .foregroundStyle(.secondary)

@@ -302,3 +302,136 @@
 "默认" = "Default";
 "（我）" = " (me)";
 "，今天" = ", today";
+
+// Chinese calendar, official holiday schedules and solar terms.
+"高亮周末" = "Highlight weekends";
+"显示节假日与补班" = "Show holidays and make-up workdays";
+"显示农历" = "Show lunar dates";
+"显示节气" = "Show solar terms";
+"中国大陆调休数据：%@；其他年份不推算休／班。" = "Mainland China schedules: %@. No days off or make-up workdays are inferred for other years.";
+"当年调休安排未收录" = "No official holiday schedule included for this year";
+"农历 %@" = "Lunar %@";
+"%@假期" = "%@ holiday";
+"班" = "W";
+"休" = "Off";
+"补班" = "Make-up workday";
+"元旦" = "New Year's Day";
+"春节" = "Spring Festival";
+"清明节" = "Qingming Festival";
+"劳动节" = "Labour Day";
+"端午节" = "Dragon Boat Festival";
+"中秋节" = "Mid-Autumn Festival";
+"国庆节" = "National Day";
+"国庆节／中秋节" = "National Day / Mid-Autumn Festival";
+"情人节" = "Valentine’s Day";
+"妇女节" = "Women’s Day";
+"植树节" = "Arbor Day";
+"青年节" = "Youth Day";
+"儿童节" = "Children’s Day";
+"教师节" = "Teachers’ Day";
+"宪法日" = "Constitution Day";
+"平安夜" = "Christmas Eve";
+"圣诞节" = "Christmas";
+"元宵节" = "Lantern Festival";
+"龙抬头" = "Dragon Head Festival";
+"七夕" = "Qixi Festival";
+"中元节" = "Ghost Festival";
+"重阳节" = "Double Ninth Festival";
+"腊八节" = "Laba Festival";
+"除夕" = "Lunar New Year’s Eve";
+"闰月" = "leap month";
+"小寒" = "Minor Cold";
+"大寒" = "Major Cold";
+"立春" = "Start of Spring";
+"雨水" = "Rain Water";
+"惊蛰" = "Awakening of Insects";
+"春分" = "Spring Equinox";
+"清明" = "Pure Brightness";
+"谷雨" = "Grain Rain";
+"立夏" = "Start of Summer";
+"小满" = "Grain Buds";
+"芒种" = "Grain in Ear";
+"夏至" = "Summer Solstice";
+"小暑" = "Minor Heat";
+"大暑" = "Major Heat";
+"立秋" = "Start of Autumn";
+"处暑" = "End of Heat";
+"白露" = "White Dew";
+"秋分" = "Autumn Equinox";
+"寒露" = "Cold Dew";
+"霜降" = "Frost’s Descent";
+"立冬" = "Start of Winter";
+"小雪" = "Minor Snow";
+"大雪" = "Major Snow";
+"冬至" = "Winter Solstice";
+
+// Calendar swimlanes and task timeline.
+"任务甘特图" = "Task Gantt Chart";
+"Maco 任务甘特图" = "Maco Task Gantt Chart";
+"任务" = "Task";
+"到期提醒" = "Due reminder";
+"仅跨天任务" = "Multi-day tasks only";
+"搜索任务" = "Search tasks";
+"此时间范围内没有任务" = "No tasks in this date range";
+"条带表示日程时间范围，菱形表示提醒事项到期日。" = "Bars show event dates; diamonds show reminder due dates.";
+"条带为日程，菱形为到期提醒" = "Bars: events · Diamonds: reminders";
+"另有 %@ 项，查看甘特图" = "%@ more · Open Gantt chart";
+"七天任务时间线，跨天日程与提醒事项到期日。" = "A seven-day timeline of events and reminder due dates.";
+"时间范围" = "Date range";
+"跨天任务" = "Multi-day task";
+"交付提醒" = "Delivery reminder";
+
+// Calendar authorization feedback.
+"正在请求授权…" = "Requesting access…";
+"请在系统授权弹窗中选择允许。" = "Choose Allow in the system permission dialog.";
+"日历访问未获允许，请在系统设置中开启 Maco 的日历权限。" = "Calendar access is not allowed. Enable calendar access for Maco in System Settings.";
+"系统未完成日历授权，请重新打开应用后重试，或在系统设置中检查日历权限。" = "The system did not complete calendar authorization. Reopen Maco and try again, or check calendar access in System Settings.";
+
+// Interactive calendar widget.
+"日历操作" = "Calendar action";
+"上一页" = "Previous";
+"下一页" = "Next";
+"上一周" = "Previous week";
+"下一周" = "Next week";
+"月视图" = "Month";
+"周视图" = "Week";
+"本周日程" = "This Week";
+"本月日程" = "This Month";
+"所选范围内暂无日程" = "No events in this date range";
+"打开 Maco 同步此范围日程" = "Open Maco to sync events for this date range";
+
+/* Launch at login */
+"通用设置…" = "General Settings…";
+"登录 Mac 时自动启动 Maco。" = "Automatically launch Maco when you log in to your Mac.";
+"已添加登录项，请在系统设置中允许 Maco 开机启动。" = "The login item is registered. Allow Maco to launch at login in System Settings.";
+"打开登录项设置" = "Open Login Items Settings";
+"开机启动设置未生效，请重试。" = "The launch at login setting did not take effect. Please try again.";
+"无法更改开机启动：%@" = "Unable to change launch at login: %@";
+
+/* Hong Kong public holidays */
+"中国大陆" = "Mainland China";
+"香港" = "Hong Kong";
+"节假日地区" = "Holiday Region";
+"%@假期数据：%@；未收录年份不推算。" = "%@ holiday data: %@. Unlisted years are not estimated.";
+"当年假期安排未收录" = "Holiday schedule not available for this year";
+"香港采用政府公布的公众假期及补假，不安排内地式周末补班；每周日沿用周末高亮。" = "Hong Kong uses published public and substitute holidays, without mainland-style weekend workdays. Sundays use weekend highlighting.";
+"一月一日" = "New Year's Day";
+"农历年初一" = "Lunar New Year’s Day";
+"农历年初二" = "Second Day of Lunar New Year";
+"农历年初三" = "Third Day of Lunar New Year";
+"农历年初四" = "Fourth Day of Lunar New Year";
+"耶稣受难节" = "Good Friday";
+"耶稣受难节翌日" = "Day Following Good Friday";
+"复活节星期一" = "Easter Monday";
+"复活节星期一翌日" = "Day Following Easter Monday";
+"清明节翌日" = "Day Following Ching Ming Festival";
+"佛诞" = "Buddha’s Birthday";
+"佛诞翌日" = "Day Following Buddha’s Birthday";
+"香港特别行政区成立纪念日" = "Hong Kong SAR Establishment Day";
+"中秋节翌日" = "Day Following Mid-Autumn Festival";
+"国庆日" = "National Day";
+"重阳节翌日" = "Day Following Chung Yeung Festival";
+"圣诞节后第一个周日" = "First Weekday After Christmas Day";
+"显示公众假期与补假" = "Show public and substitute holidays";
+
+"返回日历" = "Back to Calendar";

@@ -3,11 +3,14 @@ import SwiftUI
 @main
 struct MacoApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    #if MACO_TEST_HOST
+    var body: some Scene { Settings { EmptyView() } }
+    #else
     @StateObject private var coordinator = AppCoordinator()
     @StateObject private var monitor = MonitorStore.shared
     @StateObject private var calendarClock = CalendarMenuClock()
     @StateObject private var countdown = CountdownTimer.shared
-    @StateObject private var widgetPublisher = CalendarWidgetPublisher()
+    @StateObject private var widgetPublisher = CalendarWidgetPublisher(reminders: .shared)
 
     var body: some Scene {
         Window("Maco", id: "main") {
@@ -30,7 +33,7 @@ struct MacoApp: App {
         }
 
         MenuBarExtra {
-            CalendarPanelView()
+            CalendarPanelView(compact: true, onOpenGantt: { coordinator.selection = .gantt })
                 .environment(\.locale, L10n.locale)
                 .frame(width: 350, height: 570)
         } label: {
@@ -38,4 +41,5 @@ struct MacoApp: App {
         }
         .menuBarExtraStyle(.window)
     }
+    #endif
 }

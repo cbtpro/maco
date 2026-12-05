@@ -3,7 +3,6 @@ import Foundation
 import Network
 import UserNotifications
 import UniformTypeIdentifiers
-import ServiceManagement
 
 // MARK: - Models
 
@@ -219,7 +218,7 @@ final class MonitorStore: ObservableObject {
     @Published private(set) var isMonitoringActive: Bool = false
     @Published var highLatencyThresholdMs: Double = 200
     @Published var notificationThrottleSec: TimeInterval = 60
-    @Published var launchAtLoginEnabled: Bool = false
+    var launchAtLoginEnabled: Bool { systemIntegrationEnabled && LaunchAtLoginController.shared.isRegistered }
 
     // Alert rules
     @Published var alertRules: [AlertRule] = []
@@ -269,7 +268,6 @@ final class MonitorStore: ObservableObject {
         static let enabled = "monitor_enabled"
         static let threshold = "monitor_latency_threshold"
         static let throttle = "monitor_notification_throttle"
-        static let launchAtLogin = "monitor_launch_at_login"
         static let alertRules = "monitor_alert_rules"
         static let webhooks = "monitor_webhooks"
         static let messageTemplate = "monitor_message_template"
@@ -1234,7 +1232,6 @@ final class MonitorStore: ObservableObject {
         defaults.set(isMonitoringEnabled, forKey: Keys.enabled)
         defaults.set(highLatencyThresholdMs, forKey: Keys.threshold)
         defaults.set(notificationThrottleSec, forKey: Keys.throttle)
-        defaults.set(launchAtLoginEnabled, forKey: Keys.launchAtLogin)
 
         if let data = try? JSONEncoder().encode(alertRules) {
             defaults.set(data, forKey: Keys.alertRules)
@@ -1272,7 +1269,6 @@ final class MonitorStore: ObservableObject {
         highLatencyThresholdMs = threshold > 0 ? threshold : 200
         let throttle = defaults.double(forKey: Keys.throttle)
         notificationThrottleSec = throttle > 0 ? throttle : 60
-        launchAtLoginEnabled = systemIntegrationEnabled && SMAppService.mainApp.status == .enabled
 
         if let data = defaults.data(forKey: Keys.alertRules),
            let decoded = try? JSONDecoder().decode([AlertRule].self, from: data) {
@@ -1313,20 +1309,9 @@ final class MonitorStore: ObservableObject {
         }
     }
 
-    // MARK: - Launch at Login
-
     func setLaunchAtLogin(_ enabled: Bool) {
         guard systemIntegrationEnabled else { return }
-        do {
-            if enabled {
-                try SMAppService.mainApp.register()
-            } else {
-                try SMAppService.mainApp.unregister()
-            }
-            launchAtLoginEnabled = enabled
-            saveSettings()
-        } catch {
-            launchAtLoginEnabled = SMAppService.mainApp.status == .enabled
-        }
+        LaunchAtLoginController.shared.setEnabled(enabled)
     }
+
 }

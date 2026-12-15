@@ -3,6 +3,7 @@ import SwiftUI
 struct NetworkMonitoringView: View {
     @ObservedObject private var store: MonitorStore
     @State private var showingSettings = false
+    @State private var showingProfiles = false
     @State private var showingNewProfile = false
     @State private var newProfileName = ""
     @State private var renameProfileId: MonitoringProfile.ID?
@@ -14,17 +15,21 @@ struct NetworkMonitoringView: View {
     }
 
     var body: some View {
-        NavigationSplitView {
-            sidebarContent
-        } detail: {
-            if showingSettings {
-                SettingsView(store: store)
-            } else {
-                DashboardView(store: store)
+        DebugComponentBoundary("NetworkMonitoringView") {
+            VStack(spacing: 0) {
+                MacoPageHeader(title: "网络与连接", subtitle: "查看连通性、延迟与网络趋势，按配置组织监控目标。") {
+                    HStack {
+                        Button(L10n.tr("监控配置")) { showingProfiles = true }
+                            .popover(isPresented: $showingProfiles) { sidebarContent.frame(width: 290, height: 510).macoTheme() }
+                        Button(L10n.tr(showingSettings ? "返回监控" : "监控设置")) { showingSettings.toggle() }
+                    }
+                }.padding(.horizontal, 24).padding(.top, 24).padding(.bottom, 8)
+                if showingSettings { SettingsView(store: store) }
+                else { DashboardView(store: store) }
             }
-        }
-        .onReceive(NotificationCenter.default.publisher(for: .init("ShowSettings"))) { _ in
-            showingSettings = true
+            .onReceive(NotificationCenter.default.publisher(for: .init("ShowSettings"))) { _ in
+                showingSettings = true
+            }
         }
     }
 
@@ -176,13 +181,15 @@ private struct ProfileRow: View {
     let isActive: Bool
 
     var body: some View {
-        HStack(spacing: 8) {
-            Image(systemName: "circle.fill")
-                .font(.system(size: 6))
-                .foregroundStyle(isActive ? Color.accentColor : .secondary)
-            Text(profile.name)
-                .lineLimit(1)
-            Spacer()
+        DebugComponentBoundary("ProfileRow") {
+            HStack(spacing: 8) {
+                Image(systemName: "circle.fill")
+                    .font(.system(size: 6))
+                    .foregroundStyle(isActive ? Color.accentColor : .secondary)
+                Text(profile.name)
+                    .lineLimit(1)
+                Spacer()
+            }
         }
     }
 }

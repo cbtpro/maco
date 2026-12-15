@@ -19,14 +19,16 @@ struct CalendarGanttChart: View {
     private var dates: [Date] { (0..<dayCount).compactMap { calendar.date(byAdding: .day, value: $0, to: calendar.startOfDay(for: start)) } }
 
     var body: some View {
-        if compact {
-            GeometryReader { geometry in
-                content(dayWidth: max(1, (geometry.size.width - labelWidth) / CGFloat(max(1, dayCount))), scrollDates: false)
-            }
-            .frame(height: headerHeight + CGFloat(layout.placements.count) * rowHeight)
-        } else {
-            ScrollView(.vertical) {
-                content(dayWidth: 46, scrollDates: true)
+        DebugComponentBoundary("CalendarGanttChart") {
+            if compact {
+                GeometryReader { geometry in
+                    content(dayWidth: max(1, (geometry.size.width - labelWidth) / CGFloat(max(1, dayCount))), scrollDates: false)
+                }
+                .frame(height: headerHeight + CGFloat(layout.placements.count) * rowHeight)
+            } else {
+                ScrollView(.vertical) {
+                    content(dayWidth: 46, scrollDates: true)
+                }
             }
         }
     }

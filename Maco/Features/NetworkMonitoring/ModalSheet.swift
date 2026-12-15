@@ -57,60 +57,61 @@ struct ModalSheet<Content: View, Buttons: View>: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            // Title bar
-            HStack {
-                Text(title)
-                    .font(.title3)
-                    .fontWeight(.semibold)
-                Spacer()
-                Button {
-                    dismiss()
-                } label: {
-                    Image(systemName: "xmark.circle.fill")
-                        .foregroundStyle(.tertiary)
-                }
-                .buttonStyle(.plain)
-            }
-            .padding(.horizontal, 24)
-            .padding(.top, 20)
-            .padding(.bottom, 12)
-
-            Divider()
-
-            // Scrollable content
-            ScrollView {
-                modalContent
-                    .frame(maxWidth: .infinity)
-                    .padding(.horizontal, 24)
-            }
-            .frame(minHeight: 240, maxHeight: 600)
-
-            Divider()
-
-            // Bottom buttons
-            Group {
-                if let defaults = _defaultButtons {
-                    HStack {
-                        Button(L10n.tr("取消")) { dismiss() }
-                            .keyboardShortcut(.cancelAction)
-
-                        Spacer()
-
-                        Button(L10n.tr("保存")) {
-                            defaults.onSave()
-                            dismiss()
-                        }
-                        .keyboardShortcut(.defaultAction)
-                        .disabled(defaults.saveDisabled)
+        DebugComponentBoundary("ModalSheet") {
+            VStack(spacing: 0) {
+                // Title bar
+                HStack {
+                    Text(title)
+                        .font(.system(size: 23, weight: .medium))
+                    Spacer()
+                    Button {
+                        dismiss()
+                    } label: {
+                        Image(systemName: "xmark.circle.fill")
+                            .foregroundStyle(.tertiary)
                     }
-                } else {
-                    modalButtons
+                    .buttonStyle(.plain)
                 }
+                .padding(.horizontal, 24)
+                .padding(.top, 20)
+                .padding(.bottom, 12)
+
+                Divider()
+
+                // Scrollable content
+                ScrollView {
+                    modalContent
+                        .frame(maxWidth: .infinity)
+                        .padding(24)
+                }
+                .frame(minHeight: 240, maxHeight: 600)
+
+                Divider()
+
+                // Bottom buttons
+                Group {
+                    if let defaults = _defaultButtons {
+                        HStack {
+                            Button(L10n.tr("取消")) { dismiss() }
+                                .keyboardShortcut(.cancelAction)
+
+                            Spacer()
+
+                            Button(L10n.tr("保存")) {
+                                defaults.onSave()
+                                dismiss()
+                            }
+                            .keyboardShortcut(.defaultAction)
+                            .disabled(defaults.saveDisabled).buttonStyle(MacoButtonStyle(prominent: true))
+                        }
+                    } else {
+                        modalButtons
+                    }
+                }
+                .padding(.horizontal, 24)
+                .padding(.vertical, 14)
             }
-            .padding(.horizontal, 24)
-            .padding(.vertical, 14)
+            .frame(width: modalWidth).macoTheme()
         }
-        .frame(width: modalWidth)
     }
 }

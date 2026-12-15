@@ -1,0 +1,156 @@
+{
+  "title": "Maco · Quiet Utility",
+  "version": 1,
+  "artboards": 29,
+  "pages": 4,
+  "nativeText": true,
+  "editableVectors": true,
+  "productionCodeChanged": false,
+  "boards": [
+    {
+      "slug": "00-foundation",
+      "title": "Maco / Quiet Utility",
+      "page": "01 · 设计基础"
+    },
+    {
+      "slug": "00-components",
+      "title": "组件与交互规范",
+      "page": "01 · 设计基础"
+    },
+    {
+      "slug": "01-overview",
+      "title": "一切井然有序",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "02-monitor",
+      "title": "系统监控",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "03-storage",
+      "title": "磁盘管理",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "07-cleanup",
+      "title": "系统清理",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "04-review",
+      "title": "检视迁移方案",
+      "page": "03 · 迁移与恢复"
+    },
+    {
+      "slug": "04-confirm",
+      "title": "确认后开始迁移",
+      "page": "03 · 迁移与恢复"
+    },
+    {
+      "slug": "05-migration",
+      "title": "批量迁移",
+      "page": "03 · 迁移与恢复"
+    },
+    {
+      "slug": "05-paused",
+      "title": "批量迁移",
+      "page": "03 · 迁移与恢复"
+    },
+    {
+      "slug": "05-failed",
+      "title": "批量迁移",
+      "page": "03 · 迁移与恢复"
+    },
+    {
+      "slug": "05-result",
+      "title": "任务结果与处理建议",
+      "page": "03 · 迁移与恢复"
+    },
+    {
+      "slug": "06-rollback-review",
+      "title": "检视恢复方案",
+      "page": "03 · 迁移与恢复"
+    },
+    {
+      "slug": "06-rollback",
+      "title": "恢复到内置磁盘",
+      "page": "03 · 迁移与恢复"
+    },
+    {
+      "slug": "08-calendar",
+      "title": "日历与计划",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "09-gantt",
+      "title": "任务甘特图",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "10-containers",
+      "title": "容器管理",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "11-automation",
+      "title": "自动化",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "12-ai",
+      "title": "AI 额度与余额",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "13-logs",
+      "title": "操作日志",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "14-settings",
+      "title": "设置",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "14-shortcuts",
+      "title": "快捷键",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "15-web",
+      "title": "Web 管理",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "19-privacy",
+      "title": "隐私与安全",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "20-network",
+      "title": "网络与连接",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "21-tools",
+      "title": "应用与开发",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "16-dark-overview",
+      "title": "一切井然有序",
+      "page": "04 · 深色与小组件"
+    },
+    {
+      "slug": "17-dark-storage",
+      "title": "磁盘管理",
+      "page": "04 · 深色与小组件"
+    },
+    {
+      "slug": "18-widgets",
+      "title": "桌面小组件",
+      "page": "04 · 深色与小组件"
+    }
+  ]
+}

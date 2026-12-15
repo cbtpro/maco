@@ -450,22 +450,19 @@ final class MonitorStore: ObservableObject {
 
             if let targetProbeOverride {
                 result = await targetProbeOverride(target)
-            } else {
-                switch target.type {
-                case .host:
-                    if let latency = await performPing(address: target.address, count: 1, timeout: 3) {
-                        result = (true, latency)
-                    } else {
-                        result = (false, nil)
-                    }
-                case .http:
-                    result = await checkHTTP(address: target.address)
-                case .dns:
-                    result = await checkDNS(address: target.address)
-                case .tcp:
-                    result = await checkTCP(address: target.address)
+            } else if target.type == .host, let pingOverride {
+                let value = await pingOverride(target.address, 1, 3)
+                result = (value != nil, value)
+            } else if systemIntegrationEnabled {
+                guard let kind = BackgroundNetworkRequest.Kind(rawValue: target.type.rawValue) else { continue }
+                let value = await BackgroundProbeClient.probe(.init(kind: kind, address: target.address))
+                guard generation == checkGeneration, profileID == activeProfileId else { return }
+                if let error = value.error {
+                    addEvent(title: L10n.tr("后台探测未完成"), detail: L10n.tr(error), icon: "exclamationmark.triangle", color: .yellow)
+                    continue // A helper failure is not evidence that the target is offline.
                 }
-            }
+                result = (value.online, value.latency)
+            } else { result = (false, nil) }
 
             guard generation == checkGeneration, profileID == activeProfileId else { return }
             guard let index = targets.firstIndex(where: { $0.id == target.id }),
@@ -604,183 +601,32 @@ final class MonitorStore: ObservableObject {
 
     func ping(address: String, count: Int, timeout: Int) async -> Double? {
         guard systemIntegrationEnabled else { return nil }
-        let host = address.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !host.isEmpty, !host.hasPrefix("-"),
-              host.rangeOfCharacter(from: .whitespacesAndNewlines) == nil else { return nil }
-        return await withCheckedContinuation { continuation in
-            let completion = PingCompletion(continuation)
-            DispatchQueue.global(qos: .userInitiated).async {
-                completion.finish(ICMPProbe.ping(host: host, timeout: timeout))
-            }
-            // DNS resolution can outlive the socket timeout; never block the scheduler.
-            DispatchQueue.global().asyncAfter(deadline: .now() + .seconds(max(1, timeout) + 2)) {
-                completion.finish(nil)
-            }
-        }
+        let result = await BackgroundProbeClient.probe(.init(kind: .host, address: address))
+        return result.latency
     }
 
     // MARK: - HTTP Health Check (NWConnection bypasses ATS)
 
     func checkHTTP(address: String) async -> (online: Bool, latency: Double?) {
         guard systemIntegrationEnabled else { return (false, nil) }
-        let urlStr: String
-        if address.hasPrefix("http://") || address.hasPrefix("https://") {
-            urlStr = address
-        } else {
-            urlStr = "https://\(address)"
-        }
-
-        guard let components = URLComponents(string: urlStr),
-              let host = components.host else {
-            return (false, nil)
-        }
-
-        let isHTTPS = urlStr.hasPrefix("https://")
-        let defaultPort = isHTTPS ? 443 : 80
-        guard let port = UInt16(exactly: components.port ?? defaultPort), port > 0,
-              let endpointPort = NWEndpoint.Port(rawValue: port) else {
-            return (false, nil)
-        }
-
-        let connParams: NWParameters = isHTTPS ? .tls : .tcp
-        let endpoint = NWEndpoint.hostPort(host: NWEndpoint.Host(host), port: endpointPort)
-        let connection = NWConnection(to: endpoint, using: connParams)
-
-        let start = Date()
-
-        return await withCheckedContinuation { continuation in
-            let probe = ProbeState()
-            let queue = DispatchQueue(label: "maco.http-probe.\(UUID().uuidString)")
-
-            @Sendable func finish(_ online: Bool) {
-                guard !probe.finished else { return }
-                probe.finished = true
-                connection.cancel()
-                let latency = online ? Date().timeIntervalSince(start) * 1000 : nil
-                continuation.resume(returning: (online, latency))
-            }
-
-            @Sendable func receiveResponse() {
-                connection.receive(minimumIncompleteLength: 1, maximumLength: 4096) { content, _, complete, error in
-                    guard !probe.finished else { return }
-                    if let content { probe.response.append(content) }
-                    if let response = String(data: probe.response, encoding: .utf8),
-                       let end = response.range(of: "\r\n") {
-                        let statusLine = response[..<end.lowerBound]
-                        finish(statusLine.hasPrefix("HTTP/1.") || statusLine.hasPrefix("HTTP/2"))
-                    } else if error != nil || complete || probe.response.count >= 8192 {
-                        finish(false)
-                    } else {
-                        receiveResponse()
-                    }
-                }
-            }
-
-            connection.stateUpdateHandler = { (state: NWConnection.State) in
-                switch state {
-                case .ready:
-                    let path = components.percentEncodedPath.isEmpty ? "/" : components.percentEncodedPath
-                    let query = components.percentEncodedQuery.map { "?\($0)" } ?? ""
-                    let request = "HEAD \(path)\(query) HTTP/1.1\r\nHost: \(host)\r\nConnection: close\r\n\r\n"
-                    let sendData = Data(request.utf8)
-                    connection.send(content: sendData, completion: .idempotent)
-                    receiveResponse()
-
-                case .failed:
-                    finish(false)
-
-                default:
-                    break
-                }
-            }
-
-            connection.start(queue: queue)
-
-            queue.asyncAfter(deadline: .now() + 10) {
-                finish(false)
-            }
-        }
+        let result = await BackgroundProbeClient.probe(.init(kind: .http, address: address))
+        return (result.online, result.latency)
     }
 
     // MARK: - DNS Check
 
     private func checkDNS(address: String) async -> (online: Bool, latency: Double?) {
         guard systemIntegrationEnabled else { return (false, nil) }
-        let host = address.trimmingCharacters(in: .whitespaces)
-        guard !host.isEmpty else { return (false, nil) }
-
-        let start = Date()
-
-        return await withCheckedContinuation { continuation in
-            DispatchQueue.global(qos: .userInitiated).async {
-                var hints = addrinfo()
-                hints.ai_family = AF_UNSPEC
-                hints.ai_socktype = SOCK_STREAM
-
-                var result: UnsafeMutablePointer<addrinfo>?
-                let status = getaddrinfo(host, nil, &hints, &result)
-
-                let latency = Date().timeIntervalSince(start) * 1000
-
-                if status == 0 {
-                    freeaddrinfo(result)
-                    continuation.resume(returning: (true, latency))
-                } else {
-                    continuation.resume(returning: (false, nil))
-                }
-            }
-        }
+        let result = await BackgroundProbeClient.probe(.init(kind: .dns, address: address))
+        return (result.online, result.latency)
     }
 
     // MARK: - TCP Port Check
 
     func checkTCP(address: String) async -> (online: Bool, latency: Double?) {
         guard systemIntegrationEnabled else { return (false, nil) }
-        // Parse "host:port" format
-        let parts = address.split(separator: ":")
-        guard parts.count == 2, let port = UInt16(parts[1]), port > 0,
-              let endpointPort = NWEndpoint.Port(rawValue: port) else {
-            return (false, nil)
-        }
-        let host = String(parts[0])
-
-        let endpoint = NWEndpoint.hostPort(
-            host: NWEndpoint.Host(host),
-            port: endpointPort
-        )
-        let connection = NWConnection(to: endpoint, using: .tcp)
-
-        let start = Date()
-
-        return await withCheckedContinuation { continuation in
-            let probe = ProbeState()
-            let queue = DispatchQueue(label: "maco.tcp-probe.\(UUID().uuidString)")
-
-            @Sendable func finish(_ online: Bool) {
-                guard !probe.finished else { return }
-                probe.finished = true
-                connection.cancel()
-                let latency = online ? Date().timeIntervalSince(start) * 1000 : nil
-                continuation.resume(returning: (online, latency))
-            }
-
-            connection.stateUpdateHandler = { state in
-                switch state {
-                case .ready:
-                    finish(true)
-                case .failed:
-                    finish(false)
-                default:
-                    break
-                }
-            }
-
-            connection.start(queue: queue)
-
-            queue.asyncAfter(deadline: .now() + 10) {
-                finish(false)
-            }
-        }
+        let result = await BackgroundProbeClient.probe(.init(kind: .tcp, address: address))
+        return (result.online, result.latency)
     }
 
     // MARK: - Internet Check

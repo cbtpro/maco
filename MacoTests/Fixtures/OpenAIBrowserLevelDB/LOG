@@ -1,0 +1,6 @@
+2026/12/13-19:45:49.952379 0x1ee512240 Creating DB MacoTests/Fixtures/OpenAIBrowserLevelDB since it was missing.
+2026/12/13-19:45:49.977593 0x1ee512240 Delete type=3 #1
+2026/12/13-19:45:49.995903 0x16fc0f000 Level-0 table #5: started
+2026/12/13-19:45:49.998652 0x16fc0f000 Level-0 table #5: 2306 bytes OK
+2026/12/13-19:45:50.003493 0x16fc0f000 Delete type=0 #3
+2026/12/13-19:45:50.003916 0x16fc0f000 Manual compaction at level-0 from (begin) .. (end); will stop at (end)

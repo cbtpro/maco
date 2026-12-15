@@ -12,24 +12,26 @@ struct DashboardView: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 20) {
-                statusOverview
-                if !store.isMonitoringActive {
-                    HStack {
-                        Text(L10n.tr("目标已启用不代表定时监控正在运行。"))
-                            .foregroundStyle(.secondary)
-                        Spacer()
-                        Button(L10n.tr("启动监控")) { store.startMonitoring() }
+        DebugComponentBoundary("DashboardView") {
+            ScrollView {
+                VStack(spacing: 20) {
+                    statusOverview
+                    if !store.isMonitoringActive {
+                        HStack {
+                            Text(L10n.tr("目标已启用不代表定时监控正在运行。"))
+                                .foregroundStyle(.secondary)
+                            Spacer()
+                            Button(L10n.tr("启动监控")) { store.startMonitoring() }
+                        }
                     }
+                    latencyChart
+                    statisticsCards
+                    targetGrid
+                    recentEvents
                 }
-                latencyChart
-                statisticsCards
-                targetGrid
-                recentEvents
+                .padding(24)
+                .frame(maxWidth: .infinity)
             }
-            .padding(20)
-            .frame(maxWidth: .infinity)
         }
     }
 
@@ -158,7 +160,8 @@ private extension DashboardView {
             }
         }
         .padding(16)
-        .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 12))
+        .background(MacoPalette.surface, in: RoundedRectangle(cornerRadius: 22))
+        .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(MacoPalette.border, lineWidth: 1))
     }
 }
 
@@ -362,7 +365,7 @@ private extension DashboardView {
                         }
                     }
                 }
-                .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 10))
+                .background(MacoPalette.surface, in: RoundedRectangle(cornerRadius: 14))
             }
         }
     }
@@ -377,26 +380,29 @@ struct StatusCard: View {
     let color: Color
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                Image(systemName: icon)
-                    .font(.title3)
-                    .foregroundStyle(color)
-                Spacer()
-                Text(title)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
+        DebugComponentBoundary("StatusCard") {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack {
+                    Image(systemName: icon)
+                        .font(.title3)
+                        .foregroundStyle(color)
+                    Spacer()
+                    Text(title)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
 
-            Text(value)
-                .font(.title2)
-                .fontWeight(.semibold)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
+                Text(value)
+                    .font(.title2)
+                    .fontWeight(.semibold)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(MacoPalette.surface, in: RoundedRectangle(cornerRadius: 22))
+        .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(MacoPalette.border, lineWidth: 1))
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 12))
     }
 }
 
@@ -409,26 +415,29 @@ struct StatCard: View {
     let color: Color
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                Image(systemName: icon)
-                    .font(.title3)
-                    .foregroundStyle(color)
-                Spacer()
-                Text(title)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
+        DebugComponentBoundary("StatCard") {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack {
+                    Image(systemName: icon)
+                        .font(.title3)
+                        .foregroundStyle(color)
+                    Spacer()
+                    Text(title)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
 
-            Text(value)
-                .font(.title3)
-                .fontWeight(.semibold)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
+                Text(value)
+                    .font(.title3)
+                    .fontWeight(.semibold)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(MacoPalette.surface, in: RoundedRectangle(cornerRadius: 22))
+        .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(MacoPalette.border, lineWidth: 1))
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 12))
     }
 }
 
@@ -439,67 +448,69 @@ struct TargetStatusCard: View {
     @Binding var isOn: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Circle()
-                    .fill(dotColor)
-                    .frame(width: 8, height: 8)
-                Text(target.name)
-                    .font(.subheadline)
-                    .fontWeight(.medium)
-                    .lineLimit(1)
-                Spacer()
-                Toggle("", isOn: $isOn)
-                    .toggleStyle(.switch)
-                    .controlSize(.mini)
-                    .labelsHidden()
-            }
-
-            HStack {
-                Text(target.type.label)
-                    .font(.caption2)
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 2)
-                    .background(.quaternary, in: Capsule())
-                Spacer()
-            }
-
-            Text(target.address)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
-
-            HStack {
-                if !isOn {
-                    Text(L10n.tr("已暂停"))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                } else if let latency = target.latencyMs {
-                    Text(String(format: "%.0f ms", latency))
-                        .font(.caption)
-                        .monospacedDigit()
-                } else {
-                    Text("--")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+        DebugComponentBoundary("TargetStatusCard") {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Circle()
+                        .fill(dotColor)
+                        .frame(width: 8, height: 8)
+                    Text(target.name)
+                        .font(.subheadline)
+                        .fontWeight(.medium)
+                        .lineLimit(1)
+                    Spacer()
+                    Toggle("", isOn: $isOn)
+                        .toggleStyle(.switch)
+                        .controlSize(.mini)
+                        .labelsHidden()
                 }
 
-                Spacer()
-
-                if let date = target.lastChecked {
-                    Text(date, style: .relative)
+                HStack {
+                    Text(target.type.label)
                         .font(.caption2)
-                        .foregroundStyle(.tertiary)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .background(.quaternary, in: Capsule())
+                    Spacer()
+                }
+
+                Text(target.address)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+
+                HStack {
+                    if !isOn {
+                        Text(L10n.tr("已暂停"))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    } else if let latency = target.latencyMs {
+                        Text(String(format: "%.0f ms", latency))
+                            .font(.caption)
+                            .monospacedDigit()
+                    } else {
+                        Text("--")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+
+                    Spacer()
+
+                    if let date = target.lastChecked {
+                        Text(date, style: .relative)
+                            .font(.caption2)
+                            .foregroundStyle(.tertiary)
+                    }
                 }
             }
+            .padding(12)
+            .opacity(isOn ? 1.0 : 0.55)
+            .background(MacoPalette.surface, in: RoundedRectangle(cornerRadius: 14))
+            .overlay(
+                RoundedRectangle(cornerRadius: 10)
+                    .strokeBorder(dotColor.opacity(isOn ? 0.3 : 0.1), lineWidth: 1)
+            )
         }
-        .padding(12)
-        .opacity(isOn ? 1.0 : 0.55)
-        .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 10))
-        .overlay(
-            RoundedRectangle(cornerRadius: 10)
-                .strokeBorder(dotColor.opacity(isOn ? 0.3 : 0.1), lineWidth: 1)
-        )
     }
 
     private var dotColor: Color {
@@ -515,27 +526,29 @@ struct EventRow: View {
     let event: AppEvent
 
     var body: some View {
-        HStack(spacing: 12) {
-            Image(systemName: event.icon)
-                .foregroundStyle(eventColor)
-                .frame(width: 20)
+        DebugComponentBoundary("EventRow") {
+            HStack(spacing: 12) {
+                Image(systemName: event.icon)
+                    .foregroundStyle(eventColor)
+                    .frame(width: 20)
 
-            VStack(alignment: .leading, spacing: 2) {
-                Text(event.title)
-                    .font(.subheadline)
-                Text(event.detail)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(event.title)
+                        .font(.subheadline)
+                    Text(event.detail)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
+                Spacer()
+
+                Text(event.timestamp, style: .relative)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.tertiary)
             }
-
-            Spacer()
-
-            Text(event.timestamp, style: .relative)
-                .font(.caption)
-                .foregroundStyle(.tertiary)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 10)
     }
 
     private var eventColor: Color {

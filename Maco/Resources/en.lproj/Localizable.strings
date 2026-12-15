@@ -435,3 +435,2058 @@
 "显示公众假期与补假" = "Show public and substitute holidays";
 
 "返回日历" = "Back to Calendar";
+
+/* Application data migration */
+"应用数据迁移" = "App Data Migration";
+"应用" = "Application";
+"选择迁移内容" = "Choose What to Move";
+"选择应用" = "Choose Application";
+"数据所在目录" = "Data Parent Folder";
+"数据文件夹" = "Data Folder";
+"外置目标目录" = "External Destination Folder";
+"尚未选择" = "Not selected";
+"选择…" = "Choose…";
+"检查迁移方案" = "Check Migration Plan";
+"迁移方案" = "Migration Plan";
+"开始迁移…" = "Start Migration…";
+"取消迁移" = "Cancel Migration";
+"迁移记录与恢复" = "Migration History and Recovery";
+"暂无迁移记录" = "No migration history";
+"恢复到原磁盘…" = "Restore to Original Disk…";
+"恢复中断的迁移" = "Recover Interrupted Migration";
+"确认迁移应用数据？" = "Migrate this application's data?";
+"退出应用并迁移" = "Quit Application and Migrate";
+"恢复当前数据到原磁盘？" = "Restore current data to the original disk?";
+"退出应用并恢复" = "Quit Application and Restore";
+"迁移操作未完成" = "Migration Not Completed";
+"将单个应用的数据目录迁移到外置磁盘，原位置通过符号链接继续访问。" = "Move one application's data folder to an external disk while keeping its original path accessible through a symbolic link.";
+"只选择与该应用对应的数据子目录。系统目录、应用程序包、沙盒容器及云盘目录不支持通用迁移。" = "Select only the data folder belonging to this application. System folders, application bundles, sandbox containers and cloud folders require dedicated support.";
+"数据大小：%@；文件与链接：%@" = "Data size: %@; files and links: %@";
+"外置磁盘至少需要 %@，用于数据、独立备份及预留空间。" = "The external disk needs at least %@ for the data, a separate backup and reserved space.";
+"开始后将请求应用正常退出、备份并校验数据、切换原路径，全部验证通过后释放内置原件。请先保存工作，迁移期间不要重新打开应用或断开磁盘。" = "Maco will request a normal quit, back up and verify data, switch the original path, then remove the internal original after all checks pass. Save your work first. Keep the application closed and the disk connected until migration finishes.";
+"取消将在当前复制或校验步骤结束后执行；回滚与恢复过程不会中途删除有效副本。" = "Cancellation takes effect after the current copy or verification step. Valid copies are preserved during rollback and recovery.";
+"外置磁盘需要保持连接。通用验证检查文件内容、权限及扩展属性，不代表已验证应用业务功能；迁移后请自行打开应用检查。恢复操作保留外置副本，并使用迁移后的最新数据。" = "Keep the external disk connected. Generic verification checks file contents, permissions and extended attributes. Open the application afterward to check its behavior. Restore uses the latest external data and preserves the external copies.";
+"迁移会更改所选数据目录的位置。验证成功后删除内置原件，外置磁盘保留数据和独立备份。" = "Migration changes the selected data folder's location. After successful verification, the internal original is removed. The data and a separate backup remain on the external disk.";
+"将请求应用退出并复制外置磁盘中的当前数据，需要内置磁盘有足够空间；外置数据及备份不会删除。" = "Maco will request the application to quit and copy its current external data back. The internal disk needs enough free space. External data and backups are retained.";
+"选择数据文件夹的上一级目录，以授权切换原路径。" = "Choose the data folder's parent to authorize switching the original path.";
+"选择外置磁盘上的目标目录，迁移数据与备份将保存在该目录中。" = "Choose a folder on the external disk for migrated data and its backup.";
+"正在检查迁移条件" = "Checking migration requirements";
+"正在备份原始数据" = "Backing up original data";
+"正在复制并校验数据" = "Copying and verifying data";
+"正在切换数据路径" = "Switching data path";
+"正在验证迁移结果" = "Verifying migration";
+"迁移完成" = "Migration completed";
+"正在回滚迁移" = "Rolling back migration";
+"已回滚，原始数据保留" = "Rolled back; original data preserved";
+"需要恢复迁移" = "Migration needs recovery";
+"正在恢复到原磁盘" = "Restoring to original disk";
+"已恢复到原磁盘" = "Restored to original disk";
+"无法确定磁盘属性，请选择本地磁盘目录。" = "Cannot determine disk properties. Select a local disk folder.";
+"目录授权缺失，请重新选择目录。" = "Folder authorization is missing. Select the folder again.";
+"目录位置或授权已变化，请重新选择目录。" = "The folder location or authorization has changed. Select it again.";
+"无法读取数据目录。" = "Unable to read the data folder.";
+"目录包含不属于当前用户的文件，通用迁移无法安全处理。" = "The folder contains files owned by another user. Generic migration cannot safely handle them.";
+"数据目录包含指向外部位置的符号链接，请使用应用专属迁移方式。" = "The data contains links outside its folder. Use an application-specific migration method.";
+"目录包含套接字、设备或其他特殊文件，暂不支持通用迁移。" = "The folder contains sockets, devices or other special files unsupported by generic migration.";
+"文件属性在校验过程中发生变化。" = "File attributes changed during verification.";
+"已有迁移任务正在运行。" = "Another migration task is already running.";
+"请选择内置磁盘上的数据目录及支持符号链接的可写外置本地磁盘。" = "Select data on the internal disk and a writable external local disk that supports symbolic links.";
+"外置磁盘空间不足，需要同时保存迁移数据和独立备份。" = "The external disk needs enough space for both migrated data and a separate backup.";
+"该目录有未完成的迁移，请先恢复历史任务。" = "This folder has an unfinished migration. Recover the previous task first.";
+"目标迁移目录已存在，已停止以避免覆盖。" = "The destination already exists. Migration stopped to avoid overwriting it.";
+"源路径发生变化，已停止以避免覆盖。" = "The source path changed. Migration stopped to avoid overwriting it.";
+"迁移已验证，但内置原件未能完全清理；备份和迁移数据均保留。" = "Migration was verified, but the internal original could not be fully removed. The backup and migrated data are preserved.";
+"迁移已取消。" = "Migration cancelled.";
+"该任务当前不能恢复。" = "This task cannot be recovered in its current state.";
+"源磁盘身份已变化，已停止恢复。" = "The source disk identity changed. Recovery stopped.";
+"恢复过程中已出现本地目录，请核对后再处理；不会覆盖现有数据。" = "A local folder already exists from the interrupted restore. Review it before proceeding. Existing data will not be overwritten.";
+"已恢复外置路径连接，未完成的本地恢复副本保留。" = "The external link was restored. The unfinished local restore copy is preserved.";
+"内置磁盘空间不足，无法恢复当前数据。" = "The internal disk has insufficient space to restore current data.";
+"本地恢复副本已存在，请先核对该目录。" = "A local restore copy already exists. Review that folder first.";
+"已恢复当前数据；外置数据及迁移前备份仍保留。" = "Current data was restored. External data and the pre-migration backup are preserved.";
+"目标迁移目录不可用或是符号链接。" = "The migration destination is unavailable or is a symbolic link.";
+"请选择单个应用的数据子目录，不能迁移应用本身。" = "Select one application's data folder, not the application bundle itself.";
+"目录位置发生变化或包含路径重定向，请重新选择。" = "The folder moved or contains path redirection. Select it again.";
+"不能迁移系统目录、用户主目录、容器目录或互相包含的路径。" = "System folders, home folders, containers and overlapping paths cannot be migrated.";
+"源数据必须是尚未迁移的真实目录。" = "The source must be a real folder that has not already been migrated.";
+"原始数据保留目录异常，请手动核对。" = "The retained original folder is not valid. Review it manually.";
+"原始目录无法确认，请保留所有副本并手动恢复。" = "The original folder cannot be verified. Preserve all copies and recover manually.";
+"磁盘已断开或身份发生变化，迁移已停止。" = "A disk disconnected or its identity changed. Migration stopped.";
+"应用仍在运行或已重新启动，请退出后重试。" = "The application is running or restarted. Quit it and try again.";
+"原路径已被其他数据占用，不会覆盖或删除。" = "Other data occupies the original path. It will not be overwritten or deleted.";
+"内容或文件属性校验失败，迁移不会替换原始数据。" = "Content or file attributes failed verification. Migration will not replace the original data.";
+"数据大小超出可处理范围。" = "The data size exceeds the supported range.";
+"只能退出明确选择的非系统应用。" = "Only the explicitly selected non-system application may be quit.";
+"应用未退出，请保存工作并退出应用后重试；不会强制结束进程。" = "The application did not quit. Save your work and quit it before retrying. Maco will not force-quit it.";
+"请选择非系统应用，不能迁移 Maco 自身。" = "Choose a non-system application. Maco cannot migrate itself.";
+"无法验证应用签名信息，暂不支持通用迁移。" = "The application signing information cannot be verified. Generic migration is unavailable.";
+"该应用使用沙盒，通用符号链接不能授予外置目录访问权，请等待专属适配。" = "This application is sandboxed. A symbolic link cannot grant it external folder access. Application-specific support is required.";
+"测试宿主不能控制真实应用。" = "The test host cannot control real applications.";
+"应用身份已变化，请重新选择。" = "The application identity changed. Select it again.";
+"无法确定应用身份。" = "Cannot determine the application identity.";
+"退出应用辅助进程中断，请确认应用已退出后重试。" = "The application quit helper was interrupted. Confirm the application has quit and try again.";
+"无法连接退出应用辅助进程，请使用完整签名版本。" = "Cannot connect to the application quit helper. Use the complete signed build.";
+"目录包含其他挂载磁盘，不能作为单个数据目录迁移。" = "The folder contains another mounted disk and cannot be migrated as a single data folder.";
+"云盘数据需要使用应用专属迁移方式。" = "Cloud data requires an application-specific migration method.";
+"该应用包含独立后台服务，需要专属迁移适配。" = "This application includes independent background services and needs a dedicated migration adapter.";
+"数据目录包含绝对路径或指向外部位置的符号链接，请使用应用专属迁移方式。" = "The data contains absolute links or links outside its folder. Use an application-specific migration method.";
+"迁移记录已变化，请刷新后重试。" = "The migration record changed. Refresh and try again.";
+"需要恢复中断的还原" = "Interrupted restore needs recovery";
+"刷新记录" = "Refresh History";
+"查看备份与恢复路径" = "Backup and Recovery Paths";
+"迁移前备份：%@" = "Pre-migration backup: %@";
+"内置原件暂存：%@" = "Retained internal original: %@";
+"恢复副本暂存：%@" = "Local restore staging: %@";
+"请选择数据文件夹" = "Select a data folder";
+"预览或测试不能访问真实迁移目录。" = "Previews and tests cannot access real migration folders.";
+
+/* Automatic migration and developer profiles */
+"%@ · 可用 %@" = "%@ · %@ available";
+"Android 模拟器" = "Android Emulators";
+"Docker Desktop 磁盘映像" = "Docker Desktop Disk Image";
+"Docker 会先自动备份，磁盘位置变更由 Docker 官方设置完成。" = "Maco creates a verified backup first. Docker's own settings then move the disk image.";
+"Docker 备份完成，等待官方迁移" = "Docker backup ready; awaiting vendor migration";
+"Docker 磁盘位置需要由 Docker 官方设置迁移。" = "Move Docker's disk image using Docker's own settings.";
+"Xcode 归档" = "Xcode Archives";
+"Xcode 必须通过 Apple 签名验证。" = "Xcode must pass Apple signature verification.";
+"Xcode 构建缓存" = "Xcode Build Cache";
+"Xcode 设备支持文件" = "Xcode Device Support";
+"下一步：在 Docker 的 Settings → Resources → Advanced → Disk image location 中选择下方目标路径并应用。" = "Next: In Docker, open Settings → Resources → Advanced → Disk image location, select the destination below and apply.";
+"专属迁移目录与自动识别结果不一致，请重新扫描。" = "The profile's source no longer matches discovery. Scan again.";
+"为未适配应用手动指定数据目录。" = "Manually specify data folders for applications without a built-in profile.";
+"位置详情" = "Location Details";
+"允许 Maco 访问自动识别到的目录。无需查找或更改数据位置，直接点击授权。" = "Allow Maco to access the detected folder. No need to locate or change the data path; click Allow Access.";
+"后台任务仍在使用数据：%@。请停止构建、模拟器或相关服务后重试。" = "Background tasks still use the data: %@. Stop builds, emulators or related services and try again.";
+"备份前会请求 Docker 退出并检查后台进程，原始数据和现有设置会保留。" = "Maco requests Docker to quit and checks background processes before backing up. Original data and settings are preserved.";
+"复制目标路径" = "Copy Destination Path";
+"官方迁移与恢复说明" = "Official Move and Restore Instructions";
+"已使用路径链接" = "Already using a path link";
+"已在外置磁盘" = "Already on an external disk";
+"已选择" = "Selected";
+"已验证迁移前备份。请在 Docker 设置的 Resources → Advanced → Disk image location 中使用目标路径完成迁移；当前尚未更改 Docker 数据位置。" = "The pre-migration backup was verified. In Docker Settings → Resources → Advanced → Disk image location, use the destination path to complete the move. Docker's current data location is unchanged.";
+"应用身份与专属迁移类型不匹配。" = "The application identity does not match this migration profile.";
+"开始备份 Docker…" = "Back Up Docker…";
+"手动指定迁移内容" = "Specify Data Manually";
+"打开 Docker" = "Open Docker";
+"授权访问" = "Allow Access";
+"无法检查后台任务，已停止迁移。" = "Cannot check background tasks. Migration stopped.";
+"未发现支持的内置数据。可检查应用是否安装，或展开高级自定义迁移。" = "No supported internal data was found. Check whether the application is installed, or expand advanced migration.";
+"未找到 Docker 磁盘映像，请重新扫描。" = "Docker's disk image was not found. Scan again.";
+"本步骤只创建并验证备份，之后由 Docker 官方设置完成迁移。" = "This step only creates and verifies a backup. Complete the move in Docker's own settings afterward.";
+"此记录仅表示备份已验证；Docker 的迁移结果请在 Docker 中确认，恢复时按官方备份流程使用保留的备份。" = "This record confirms the backup only. Verify the migration in Docker. To restore, use the retained backup following Docker's official procedure.";
+"目标外置磁盘" = "Destination External Disk";
+"确认备份 Docker 数据？" = "Back up Docker data?";
+"自动备份已停止的 Docker 磁盘映像，随后由 Docker 官方设置完成位置变更。" = "Back up Docker's stopped disk image, then complete the location change in Docker's own settings.";
+"自动识别占用内置空间的开发工具数据，选择项目和外置磁盘即可开始。" = "Automatically find developer data using internal storage. Choose an item and an external disk to begin.";
+"自动识别未返回有效数据。" = "Automatic discovery returned no valid data.";
+"自动识别的迁移项目" = "Automatically Detected Items";
+"至少 %@" = "At least %@";
+"该任务不是 Docker 备份方案。" = "This task is not a Docker backup plan.";
+"请连接支持符号链接的可写外置磁盘，再重新扫描。" = "Connect a writable external disk with symbolic-link support, then scan again.";
+"请选择外置磁盘" = "Select an external disk";
+"请选择已识别的目录进行授权；自定义路径请使用高级迁移。" = "Authorize the detected folder. Use advanced migration for custom paths.";
+"辅助进程请求超时，请重试。" = "The helper request timed out. Try again.";
+"迁移 AVD 虚拟设备数据，保留原路径；开始前需关闭模拟器及相关任务。" = "Move AVD virtual-device data while keeping its original path. Close emulators and related tasks first.";
+"迁移 Archives，保留归档及 dSYM；不处理模拟器或 Xcode 应用程序包。" = "Move Archives while preserving archives and dSYMs. Simulator data and the Xcode app bundle are excluded.";
+"迁移 DerivedData，保留 Xcode 原有构建路径；开始前需结束构建任务。" = "Move DerivedData while keeping Xcode's current build path. Finish build tasks first.";
+"迁移 SDK 工具及平台包，保留原路径，已有 ANDROID_HOME 与项目 SDK 路径可继续使用。" = "Move SDK tools and platform packages while keeping the original path, existing ANDROID_HOME and project SDK paths.";
+"迁移 iOS DeviceSupport；开始前请结束设备调试并退出 Xcode。" = "Move iOS DeviceSupport. End device debugging and quit Xcode first.";
+"退出 Docker 并备份" = "Quit Docker and Back Up";
+"选择此项目" = "Select Item";
+"选择磁盘" = "Choose Disk";
+"逻辑数据大小：%@；文件与链接：%@" = "Logical data size: %@; files and links: %@";
+"重新扫描" = "Scan Again";
+"首次使用只需按系统提示授权已识别目录；后续复用授权，无需手动定位数据文件夹。" = "On first use, authorize the detected folders when prompted. Authorization is reused afterward; no need to find data folders manually.";
+"高级自定义迁移" = "Advanced Custom Migration";
+"高级自定义迁移（未适配应用）" = "Advanced Migration for Other Applications";
+"已选择：%@" = "Selected: %@";
+"来源：%@；目标：%@" = "Source: %@; destination: %@";
+"数据位置暂不可用" = "Data location unavailable";
+
+"npm 缓存" = "npm Cache";
+"nvm 下载缓存" = "nvm Download Cache";
+"nvm Node 版本" = "nvm Node Versions";
+"VS Code 扩展" = "VS Code Extensions";
+"迁移 npm 缓存及 npx 数据，保留原路径；开始前需停止 Node 和包管理任务。" = "Move npm cache and npx data while keeping the original path. Stop Node and package manager jobs before starting.";
+"迁移 nvm 下载与编译缓存，保留原路径；开始前需停止版本安装、下载和构建任务。" = "Move nvm download and build caches while keeping the original path. Stop version installs, downloads and builds before starting.";
+"迁移 nvm 已安装的 Node 版本及其全局包，保留 PATH 和版本别名；开始前需停止 Node 和版本管理任务。" = "Move nvm-installed Node versions and their global packages while keeping PATH and version aliases. Stop Node and version management jobs before starting.";
+"迁移 VS Code 扩展，保留原路径；开始前会退出编辑器，并检查扩展及 Node 后台任务。" = "Move VS Code extensions while keeping the original path. The editor will quit and extension and Node background jobs will be checked.";
+
+"开始前请停止 Node、包管理、版本安装及下载构建任务。迁移会备份并校验数据、保留原路径，全部验证通过后释放内置原件；期间不要启动相关任务或断开磁盘。" = "Stop Node, package managers, version installs, downloads and builds before starting. Migration backs up and verifies data, preserves its original path and releases the internal copy after verification. Keep related jobs stopped and the disk connected.";
+"备份并迁移" = "Back Up and Move";
+"恢复数据" = "Restore Data";
+"恢复前请停止相关任务；如有目标应用，将请求其退出。复制外置磁盘中的当前数据需要内置磁盘有足够空间；外置数据及备份不会删除。" = "Stop related jobs before restoring. The target app, if any, will be asked to quit. Copying the current external data requires sufficient internal space; external data and backups are retained.";
+"7z 分包压缩传输" = "7z Split Archive Transfer";
+"7z 分包：%@.001（恢复时需要整组分包）" = "7z volumes: %@.001 (keep the complete set for recovery)";
+"7z 压缩组件不可用，请使用完整的 Maco 安装包。" = "The 7z component is unavailable. Use the complete Maco application.";
+"7z 打包或解包失败：%@" = "7z packing or extraction failed: %@";
+"传输方式" = "Transfer Method";
+"低压缩级别、单线程 7z；压缩分包直接写入外置盘，再解包并逐文件校验。适合海量小文件，实际速度取决于磁盘和压缩率；内置盘不暂存压缩包。" = "Fast compression with a single 7z thread. Split archives go straight to the external disk, then are extracted and verified file by file. Suitable for many small files; speed depends on the disks and compression ratio. Archives are never staged internally.";
+"分包大小" = "Volume Size";
+"压缩分包大小无效。" = "Invalid archive volume size.";
+"压缩分包缺失或不连续，原始数据保留。" = "Archive volumes are missing or out of sequence. Original data is retained.";
+"压缩方案另保留整组 7z 分包，分包大小 %@；空间估算包含分包和元数据余量。" = "The complete 7z volume set is also retained, with %@ volumes. Required space includes archives and metadata headroom.";
+"安全模式：单任务 · CPU 25%（单核）· 进程内存 512 MiB · 读写 32 MiB/s；系统压力过高时等待或停止。" = "Safe mode: one task, 25% of one CPU core, 512 MiB process memory budget and 32 MiB/s I/O. Work waits or stops under system pressure.";
+"已发现 %@ 个文件" = "%@ files found";
+"已处理 %@" = "%@ processed";
+"扩展属性超过迁移内存预算，已停止迁移。" = "Extended attributes exceed the memory budget. Migration has stopped.";
+"数据：%@ / %@" = "Data: %@ / %@";
+"文件内容或属性复制失败，原始数据保留。" = "File content or metadata could not be copied. Original data is retained.";
+"文件数量将在逐文件校验时更新" = "File counts update during verification";
+"文件清单达到内存预算，已停止迁移；原始数据保留。请分批迁移较小目录。" = "The file manifest reached its memory budget. Migration stopped with original data retained. Move smaller directories separately.";
+"文件：%@ / %@" = "Files: %@ / %@";
+"无法检查迁移内存占用，已停止迁移。" = "Memory usage could not be checked. Migration has stopped.";
+"无法锁定迁移目标磁盘，已停止迁移。" = "The destination disk could not be locked. Migration has stopped.";
+"正在创建 7z 分包" = "Creating 7z volumes";
+"正在同步写入磁盘" = "Synchronizing disk writes";
+"正在复制运行数据" = "Copying working data";
+"正在恢复当前数据" = "Restoring current data";
+"正在扫描数据" = "Scanning data";
+"正在校验原始数据" = "Verifying original data";
+"正在校验当前数据" = "Verifying current data";
+"正在解包备份数据" = "Extracting backup data";
+"正在解包运行数据" = "Extracting working data";
+"正在逐文件校验" = "Verifying files";
+"正在释放内置空间" = "Releasing internal storage";
+"百分比为阶段估算；校验与释放内置空间完成后才显示完成。" = "Percentages estimate stage progress. Completion appears after verification and internal cleanup.";
+"目录层级过深，已停止迁移。" = "Directory nesting exceeds the supported limit. Migration has stopped.";
+"直接迁移（低负载）" = "Direct Transfer (Low Load)";
+"系统内存或温度压力过高，迁移已安全停止。" = "Memory or thermal pressure is too high. Migration stopped safely.";
+"系统持续繁忙，迁移已停止，原始数据及已有副本保留。" = "The system remains busy. Migration stopped, retaining original data and existing copies.";
+"系统繁忙，正在等待资源" = "Waiting for system resources";
+"约 %@%%" = "About %@%%";
+"迁移内存达到安全上限，已停止并保留有效数据。请关闭其他窗口后重试。" = "Migration reached its memory limit and stopped with valid data retained. Close other windows before retrying.";
+"迁移已验证，内置清理未完成" = "Verified; internal cleanup incomplete";
+"迁移方式" = "Migration Method";
+"迁移期间请保持外置磁盘连接，不要启动相关应用或任务。" = "Keep the external disk connected and related apps and jobs stopped during migration.";
+"预检忽略 %@ 个 Finder .DS_Store 文件；资源叉、._ 文件和应用索引会保留并校验。" = "Preflight excludes %@ Finder .DS_Store files. Resource forks, ._ files and application indexes are retained and verified.";
+"目标磁盘必须使用 APFS 或 Mac OS 扩展（HFS+）格式；不支持其他或无法识别的格式。" = "The destination must use APFS or Mac OS Extended (HFS+). Other or unrecognized formats are not supported.";
+"目标磁盘仅支持 APFS 或 Mac OS 扩展（HFS+）；卷级 Spotlight 索引等系统目录不属于应用数据迁移范围。" = "Destinations must use APFS or Mac OS Extended (HFS+). Volume-level Spotlight indexes and other system directories are outside application data migration.";
+"%@ · %@ · 可用 %@" = "%@ · %@ · %@ available";
+"请连接 APFS 或 Mac OS 扩展（HFS+）格式的可写外置磁盘，再重新扫描。" = "Connect a writable external disk formatted as APFS or Mac OS Extended (HFS+), then scan again.";
+"已准备 %@ 个文件" = "%@ files listed";
+"无法监控压缩工作进程的资源，已停止迁移。" = "Archive worker resources could not be monitored. Migration has stopped.";
+"原目录会保留符号链接，现有环境变量和项目路径无需修改；验证会通过原路径读取迁移后的文件。" = "A symbolic link stays at the original location, so environment variables and project paths keep working. Verification reads the migrated files through the original path.";
+"%@（当前目录在迁移范围内）" = "%@ (working directory is being migrated)";
+"进程或终端仍在使用数据：%@。请保存工作，结束相关任务，或将终端切换到其他目录后重试。" = "Processes or terminals still use the data: %@. Save your work, stop related jobs, or move the terminal to another directory before retrying.";
+"链接对新的路径访问立即生效；旧进程仍可能持有文件、当前目录或缓存。请重新打开相关应用，或关闭旧终端会话后新开会话；环境变量无需修改。" = "New path lookups use the link immediately. Existing processes may retain files, working directories or caches. Reopen related apps, or close old terminal sessions and start new ones. Environment variables stay unchanged.";
+"重新打开应用" = "Reopen App";
+"打开新终端会话" = "Open New Terminal Session";
+"正在检查压缩组件" = "Checking archive component";
+"无法保存目录授权：" = "Could not save directory access: ";
+"Hugging Face 缓存" = "Hugging Face Cache";
+"文件迁移已验证，内置原件保留；请验证 AI 工具后再确认清理。" = "File migration verified; internal originals retained. Verify your AI tools before confirming cleanup.";
+"AI 工具验证通过，清理内置原件" = "AI Tools Verified — Remove Internal Originals";
+"该任务不处于等待应用验证状态。" = "This task is not awaiting application validation.";
+"迁移 Hugging Face 模型、数据集及 Xet 缓存，保留原路径和快照链接；请先停止下载、训练、推理及相关 AI 工具。迁移后重开工具，外置盘需保持连接。" = "Move Hugging Face models, datasets and Xet caches while keeping original paths and snapshot links. Stop downloads, training, inference and related AI tools first. Reopen tools after migration and keep the external drive connected.";
+"压缩组件自检未通过，尚未开始迁移；原始数据保留。" = "Archive component verification failed. Migration has not started; the original data is retained.";
+
+"请先停止 AI 下载、训练和推理任务。迁移会备份并校验文件、保留原路径；内置原件保留到 AI 工具验证通过并确认清理后才删除。" = "Stop AI downloads, training and inference first. Migration backs up and verifies files while keeping the original paths. Internal originals remain until AI tool validation passes and cleanup is confirmed.";
+
+"压缩任务参数无效。" = "Invalid archive task parameters.";
+
+"压缩辅助进程未返回状态。" = "The archive helper returned no status.";
+
+"无法连接压缩辅助进程。" = "Could not connect to the archive helper.";
+
+"压缩辅助进程响应超时。" = "The archive helper response timed out.";
+
+"系统资源压力持续超过30秒，迁移已安全停止。" = "System resource pressure persisted for 30 seconds; migration stopped safely.";
+
+"迁移资源节流等待超过30秒，已安全停止。" = "Migration throttling waited for 30 seconds; stopped safely.";
+
+"压缩时系统资源压力持续超过30秒，已安全停止。" = "System resource pressure persisted for 30 seconds during archiving; stopped safely.";
+
+"压缩CPU节流持续超过30秒，已安全停止。" = "Archive CPU throttling persisted for 30 seconds; stopped safely.";
+
+"内存警告时自动降至 CPU 10%（单核）、内存 256 MiB、读写 16 MiB/s；严重内存压力仍立即停止。" = "Memory warnings lower the budget to 10% of one CPU core, 256 MiB memory and 16 MiB/s I/O. Critical memory pressure still stops migration immediately.";
+
+"无法检查系统内存压力，已停止迁移。" = "Could not check system memory pressure; migration stopped.";
+
+"系统维护的来源标记按 macOS 默认方式保留；文件内容、权限、隔离属性和其他扩展属性仍严格校验。" = "OS-managed origin metadata follows default macOS copy behavior. File contents, permissions, quarantine and other extended attributes remain strictly verified.";
+
+"打开操作日志" = "Open operation log";
+"源目录逻辑大小：%@；当前占盘：%@；文件与链接：%@" = "Source logical size: %@; allocated size: %@; files and links: %@";
+"源目录大小与外置所需空间分别计算；占盘按文件分配块累计，APFS 共享块不等于可释放空间。" = "Source size and required external space are separate. Allocated blocks may be shared on APFS and do not predict freed space.";
+"内置原件已清理（历史路径）：%@" = "Internal original removed (historical path): %@";
+"原目录改名保留（不新增一份数据）：%@" = "Original renamed in place (no extra copy): %@";
+"仅执行恢复时才创建的内置路径：%@" = "Internal staging path created only during restore: %@";
+"迁移时只在同一内置卷改名，便于原子切换与回滚；恢复时需在内置盘写入一份当前外置数据，校验后改名为原路径，不会再复制第二份。" = "Migration renames the original on the same internal volume for switching and rollback. Restore writes one current copy to the internal disk, verifies it, then renames it into place without a second copy.";
+"容量待完整统计" = "Full size not yet measured";
+"逻辑大小 %@" = "Logical size %@";
+"快速发现只检查部分条目，不把局部数值当作总容量；检查方案时会完整统计。" = "Quick discovery inspects a subset. It does not present a partial count as the total. Preflight measures the complete directory.";
+"清理可重建缓存（不迁移）…" = "Clear rebuildable cache (no migration)…";
+"永久删除可重建缓存？" = "Permanently delete rebuildable cache?";
+"永久删除缓存，下次重新下载或构建" = "Permanently delete cache; download or rebuild later";
+"不备份、不迁移、不放入废纸篓。仅删除此项目的可重建缓存，后续使用需要网络重新下载或重新构建。已安装版本、SDK、模型和源代码不属于此操作。npm 的日志及其他自定义文件会保留。" = "No backup, migration, or Trash recovery. Deletes only rebuildable caches for this item. Future use requires downloading or rebuilding. Installed versions, SDKs, models, and source code are excluded. npm logs and other custom files are kept.";
+"当前阶段 %@ / %@：%@" = "Stage %@ of %@: %@";
+"本阶段" = "Current stage";
+"本阶段：正在处理，暂无法估计百分比" = "Current stage: processing; percentage is not yet available";
+"剩余 %@ 个阶段" = "%@ stages remaining";
+"总进度" = "Overall progress";
+"无法写入操作日志，请检查内置磁盘剩余空间。" = "Unable to write the operation log. Check available internal disk space.";
+"此项目不支持删除后重新生成。" = "This item cannot be deleted and rebuilt.";
+"缓存路径已变化，请重新扫描。" = "Cache path changed. Scan again.";
+"正在清理可重建缓存" = "Clearing rebuildable cache";
+"删除可重建缓存" = "Delete rebuildable cache";
+"完成（下次使用自动重新下载或构建）" = "Complete (download or rebuild on next use)";
+"缓存清理完成" = "Cache cleanup complete";
+"缓存清理未完成；已经删除的缓存需重新下载或构建，剩余部分可以重试。" = "Cache cleanup is incomplete. Deleted cache entries need downloading or rebuilding. Retry to remove the remainder.";
+"完整统计容量（只读元数据）" = "Measure full size (metadata only)";
+"检查外置空间及冲突" = "Check external space and conflicts";
+"校验原始数据" = "Verify original data";
+"创建 7z 分包" = "Create split 7z archive";
+"解包迁移前备份" = "Extract pre-migration backup";
+"复制迁移前备份" = "Copy pre-migration backup";
+"校验备份" = "Verify backup";
+"同步备份到磁盘" = "Flush backup to disk";
+"复核原始数据" = "Recheck original data";
+"创建外置运行副本" = "Create external working copy";
+"校验运行副本" = "Verify working copy";
+"同步运行副本到磁盘" = "Flush working copy to disk";
+"切换前复核原始数据" = "Recheck original before switching";
+"切换原路径链接" = "Switch original path to link";
+"校验保留原件" = "Verify retained original";
+"通过原路径校验" = "Verify through original path";
+"最终校验备份" = "Final backup verification";
+"清理内置原件" = "Remove internal original";
+"校验 Docker 原始数据" = "Verify original Docker data";
+"解包 Docker 备份" = "Extract Docker backup";
+"复制 Docker 备份" = "Copy Docker backup";
+"准备 Docker 官方迁移路径" = "Prepare Docker migration path";
+"校验当前外置数据" = "Verify current external data";
+"复制回内置磁盘" = "Copy back to internal disk";
+"校验恢复副本" = "Verify restored copy";
+"同步恢复副本到磁盘" = "Flush restored copy to disk";
+"复核外置数据" = "Recheck external data";
+"切换为内置目录" = "Switch to internal directory";
+
+"检查当前运行数据" = "Check current working data";
+"正在检查外置空间及冲突" = "Checking external space and conflicts";
+"正在校验保留原件" = "Verifying retained original";
+"正在校验备份" = "Verifying backup";
+"正在检查当前运行数据" = "Checking current working data";
+"正在准备 Docker 官方迁移路径" = "Preparing Docker migration path";
+"正在切换为内置目录" = "Switching to internal directory";
+
+"暂停迁移" = "Pause migration";
+"继续迁移" = "Continue migration";
+"已暂停，可继续" = "Paused; ready to continue";
+"从检查点继续…" = "Continue from checkpoint…";
+"该任务当前不能继续，请先恢复中断的迁移。" = "This task cannot continue. Recover the interrupted migration first.";
+"已写入数据与源文件不同，已停止继续迁移；所有副本保留。" = "Previously written data differs from the source. Resume stopped; all copies are kept.";
+"剩余原件与已验证备份不一致，已停止清理；所有副本保留。" = "Remaining originals differ from the verified backup. Cleanup stopped; all copies are kept.";
+"继续清理内置原件" = "Continue internal original cleanup";
+"已核对中断恢复的内置数据，外置副本保留。" = "Verified the interrupted internal restore. External copies are kept.";
+"已请求暂停；当前文件操作结束后停下。可直接继续，或退出后从历史记录的检查点继续。" = "Pause requested. Processing stops after the current file operation. Continue now, or quit and resume from the history checkpoint later.";
+"暂停已请求，当前文件操作结束后停止。可继续，或退出后从迁移记录恢复。" = "Pause requested. Stops after the current file operation. Continue now, or resume from migration history after quitting.";
+"继续前会重新验证已有数据。直接复制接着已验证的文件位置写入；7z 会重做未完成的当前压缩或解包阶段，并保留中断副本。" = "Existing data is revalidated first. Direct copying continues from the verified file offset; 7z restarts the interrupted compression or extraction stage and keeps interrupted copies.";
+
+"已请求暂停；可在当前窗口继续。方案预检退出后需重新检查，缓存清理退出后可重新执行。" = "Pause requested. Continue in this window. Preflight must be rerun after quitting; cache cleanup can be retried.";
+
+"正在检查 npm 清理命令" = "Checking npm cleanup commands";
+"正在执行 npm 缓存清理" = "Running npm cache cleanup";
+"正在执行 npx 缓存清理" = "Running npx cache cleanup";
+"正在执行 nvm 缓存清理" = "Running nvm cache cleanup";
+"无对应清理命令，正在删除可重建缓存" = "No cleanup command available; deleting rebuildable cache";
+"优先使用工具清理命令，不可用时删除" = "Use vendor cleanup commands first; delete only when unavailable";
+"工具清理命令执行失败（退出码 %@），未改用目录删除。" = "Vendor cleanup command failed (exit code %@). No deletion fallback was used.";
+"工具清理命令输出未结束，已停止。" = "Cleanup command output did not finish. Stopped.";
+"工具清理子进程过多，已安全停止。" = "Too many cleanup subprocesses. Stopped safely.";
+"工具命令不提供逐文件进度，正在等待命令完成；可暂停或取消。" = "The tool does not report per-file progress. Waiting for completion; you can pause or cancel.";
+"已处理 %@ 个文件" = "Processed %@ files";
+"不备份、不迁移、不放入废纸篓。仅删除此项目的可重建缓存，后续使用需要网络重新下载或重新构建。已安装版本、SDK、模型和源代码不属于此操作。优先调用工具自带的清理命令；只有没有对应命令的缓存项才直接删除。命令失败时停止，不自动改用删除。npm 的日志及其他自定义文件会保留。" = "No backup, migration, or Trash recovery. Only rebuildable caches for this item are cleared. Future use requires downloading or rebuilding. Installed versions, SDKs, models, and source code are excluded. Vendor cleanup commands are used first; direct deletion is only for cache targets without a command. A failed command stops cleanup without falling back to deletion. npm logs and custom files are kept.";
+
+"无法识别 npm 清理命令能力，未改用目录删除。" = "Unable to identify npm cleanup capabilities. No deletion fallback was used.";
+
+"项目" = "Item";
+"逻辑容量" = "Logical size";
+"数据目录" = "Data directory";
+"操作" = "Actions";
+"选择" = "Select";
+"可迁移" = "Ready to migrate";
+"搜索项目或目录" = "Search items or directories";
+"没有匹配的迁移项目" = "No matching migration items";
+"源目录：%@" = "Source: %@";
+"实际位置：%@" = "Resolved location: %@";
+"清理缓存…" = "Clear cache…";
+"逻辑容量不等于可释放空间；外置空间需求以迁移方案为准。" = "Logical size does not predict freed space. See the migration plan for required external space.";
+
+"清理…" = "Clear…";
+"单击行查看详情；可迁移项目会同时选中。" = "Click a row to inspect it. Ready items are also selected for migration.";
+
+// Migration table operations and live capacity.
+"等待统计" = "Queued";
+"已更新" = "Updated";
+"上次统计" = "Last measurement";
+"统计中" = "Measuring";
+"等待系统资源" = "Waiting for resources";
+"统计未完成" = "Measurement incomplete";
+"当前数值是已发现容量的下限，完整统计仍在进行。" = "This is a lower bound for discovered data. Full measurement is still in progress.";
+"已统计 %d 个文件" = "%d files measured";
+"复制清理命令" = "Copy cleanup command";
+"执行清理命令…" = "Run cleanup command…";
+"按住 ⌘ 或 Shift 可多选；所选可迁移项目将按顺序处理。" = "Hold ⌘ or Shift to select multiple rows. Eligible items are processed sequentially.";
+"检查方案 %d/%d：%@" = "Checking %d/%d: %@";
+"所选目录存在包含关系，请分别迁移。" = "Selected directories overlap. Migrate them separately.";
+"外置磁盘可用空间不足以容纳所选项目的全部数据、备份与预留空间。" = "The external disk cannot fit all selected data, backups, and reserved space.";
+"已准备 %d 个项目；按顺序迁移，失败或取消时停止后续项目。" = "%d items ready. Items run sequentially; failure or cancellation stops the queue.";
+"批量方案检查已取消。" = "Batch preflight cancelled.";
+"迁移 %d/%d：%@" = "Migrating %d/%d: %@";
+"本次已完成 %d/%d 个项目；未完成项目保留原状，可从迁移记录继续当前项目。" = "Completed %d/%d items. Remaining items are preserved; resume the current item from migration history.";
+"批量迁移方案" = "Batch migration plan";
+"已选择 %d 个可迁移项目" = "%d eligible items selected";
+"将按方案顺序处理所有选中项目；会退出相关应用并备份、验证。Docker 仅自动备份。失败或取消时停止后续项目，已完成项目不会回滚。请先保存工作。" = "Selected items will run in order, quitting their apps, backing up, and verifying. Docker is backed up only. Failure or cancellation stops remaining items; completed items stay migrated. Save your work first.";
+"统计参数无效。" = "Invalid measurement parameters.";
+"统计未返回有效数据。" = "Measurement returned no valid result.";
+"目录层级、挂载磁盘或文件所有者不符合安全统计要求。" = "Directory depth, mounted volume, or file ownership does not meet measurement safety requirements.";
+
+"确认批量迁移？" = "Confirm batch migration?";
+
+"按顺序备份并迁移" = "Back up and migrate in order";
+
+"开始批量迁移…" = "Start batch migration…";
+
+"批量项目进度：%d/%d 已完成" = "Batch items: %d/%d completed";
+
+"%@（打开了缓存文件）" = "%@ (has an open cache file)";
+
+"进程打开文件过多，无法安全检查缓存占用。" = "Too many open files to safely check cache use.";
+
+"进程文件列表变化过快，请稍后重试。" = "The process file list is changing too quickly. Please retry shortly.";
+
+"选择数据项目和外置磁盘，检查方案后开始迁移。" = "Select data and an external disk, then review the plan to migrate.";
+
+"安全说明" = "Safety info";
+
+"迁移与清理说明" = "Migration and cleanup";
+
+"单线程分包压缩到外置盘，再解包校验；适合海量小文件。" = "Single-threaded split archives on the external disk, extracted and verified. Suited to many small files.";
+
+"目标磁盘" = "Destination";
+
+"从表格选择要迁移的项目；⌘ / Shift 可多选。" = "Select items in the table; hold ⌘ / Shift for multiple selection.";
+
+"清除搜索" = "Clear search";
+
+"%d 个项目" = "%d items";
+
+"⌘ / Shift 多选 · 右键查看清理命令" = "⌘ / Shift to select multiple · Right-click for cleanup commands";
+
+"项目说明" = "Item details";
+
+"用户缓存" = "User cache";
+
+"目录清理" = "Directory cleanup";
+
+"当前项目" = "Current project";
+
+"工具数据" = "Tool data";
+
+"清理当前 npm 配置指向的包内容缓存。" = "Clear the package content cache selected by the current npm configuration.";
+
+"停止 npm 安装任务；下次安装可能重新下载。不会删除项目 node_modules。" = "Stop npm installs first. Future installs may download again; project node_modules remain.";
+
+"npx 缓存" = "npx cache";
+
+"清理 npx 执行下载的缓存包。" = "Remove packages cached for npx execution.";
+
+"需要支持 cache npx rm 的 npm 版本；执行前可用 npm cache --help 核对。" = "Requires npm support for cache npx rm. Check npm cache --help first.";
+
+"清理 Node 下载和编译缓存，保留已安装的 Node 版本。" = "Clear Node download and build caches while keeping installed Node versions.";
+
+"在已加载 nvm 的终端执行；先停止版本安装、下载和编译。" = "Run in a terminal with nvm loaded. Stop version installs, downloads, and builds first.";
+
+"清空 Xcode DerivedData 的内容，保留根目录。" = "Remove contents of Xcode DerivedData while keeping the root directory.";
+
+"先退出 Xcode 和构建任务；没有全局官方清理命令，此项直接删除生成数据。自定义或链接目录请先核对完整路径。" = "Quit Xcode and builds first. There is no official global cleanup command; this directly deletes generated data. Verify custom or linked paths.";
+
+"pip 缓存" = "pip cache";
+
+"清空当前 Python / pip 的 wheel 和 HTTP 缓存。" = "Clear wheel and HTTP caches for the selected Python/pip.";
+
+"切换到目标 Python 环境后执行；包本身不会卸载，后续安装需要重新下载。" = "Select the target Python environment first. Installed packages remain; future installs download again.";
+
+"Flutter 构建缓存" = "Flutter build cache";
+
+"删除当前 Flutter 项目的 build 和 .dart_tool 等生成数据。" = "Remove generated data including build and .dart_tool in the current Flutter project.";
+
+"在含 pubspec.yaml 的项目目录执行；下次需要 flutter pub get 和重新构建。不会清空 Flutter SDK。" = "Run in the project containing pubspec.yaml. Run flutter pub get and rebuild afterward. The Flutter SDK remains.";
+
+"Dart / Flutter 依赖缓存" = "Dart / Flutter package cache";
+
+"清空 Pub 下载依赖的全局缓存。" = "Clear the global Pub package download cache.";
+
+"Dart 2.14 起支持；可能提示确认，下次 pub get 需要重新下载。全局激活工具也可能需要重新激活。" = "Requires Dart 2.14+. May ask for confirmation; pub get downloads again. Global tools may need reactivation.";
+
+"删除 pnpm Store 中未被使用的缓存包。" = "Remove unused packages from the pnpm store.";
+
+"先停止包安装和 Store 服务；后续切换分支可能需要重新下载。" = "Stop installs and the store server first. Switching branches may require downloads again.";
+
+"Homebrew 缓存与旧版本" = "Homebrew cache and old versions";
+
+"清理 Homebrew 旧版本及符合清理条件的下载缓存。" = "Remove old Homebrew versions and eligible cached downloads.";
+
+"先用 brew cleanup -n 预览；删除旧版本后无法直接回退到该版本。" = "Preview with brew cleanup -n. Removed old versions will no longer be available for direct rollback.";
+
+"Maven 构建产物" = "Maven build artifacts";
+
+"按项目 Clean 插件配置删除构建生成的数据，通常为 target。" = "Remove generated data according to the project Clean plugin, usually target.";
+
+"在目标 Maven 项目执行；不清空 ~/.m2 下载依赖，插件配置可能扩展删除范围。" = "Run in the target Maven project. Downloaded ~/.m2 dependencies remain; plugin settings may extend the deletion scope.";
+
+"Cargo 构建产物" = "Cargo build artifacts";
+
+"清理 Cargo 项目生成的 target 构建产物。" = "Remove generated Cargo target build artifacts.";
+
+"在目标 Rust 项目执行；自定义 target-dir 可能影响共享构建缓存，下次需要重新编译。" = "Run in the target Rust project. A custom target-dir may affect shared artifacts; rebuilding is required.";
+
+"常用清理命令" = "Cleanup commands";
+
+"选择项目查看清理范围，复制后在终端执行。" = "Select an item to review its scope, then copy the command to your terminal.";
+
+"搜索工具、命令或范围" = "Search tools, commands, or scope";
+
+"清理范围" = "Scope";
+
+"清理命令" = "Command";
+
+"没有匹配的清理命令" = "No matching cleanup commands";
+
+"%d 条命令" = "%d commands";
+
+"单击查看详情 · 右键或行内按钮复制" = "Select for details · Right-click or use the copy button";
+
+"官方说明" = "Official documentation";
+
+"复制命令" = "Copy command";
+
+"复制不会执行命令。清理会删除缓存或生成数据，执行前请核对范围并停止相关任务；项目配置和工具版本可能改变实际行为。" = "Copying does not execute commands. Review the deletion scope and stop related tasks before running. Project settings and tool versions may change behavior.";
+
+"磁盘管理功能" = "Disk management section";
+
+"数据迁移" = "Data migration";
+
+"记录与恢复" = "History & recovery";
+
+"⌘ / Shift 多选 · 先检查方案再迁移" = "⌘ / Shift for multiple selection · Review the plan before migration";
+
+"包管理缓存" = "Package caches";
+
+"构建产物" = "Build artifacts";
+
+"工具维护" = "Tool maintenance";
+
+"系统清理功能" = "Cleanup section";
+
+"清理缓存" = "Clean caches";
+
+"清理操作未完成" = "Cleanup did not complete";
+
+"清理可重建缓存，或按工具分类查找清理命令。" = "Clean rebuildable caches or browse cleanup commands by category.";
+
+"分类" = "Category";
+
+"全部分类" = "All categories";
+
+"可重建缓存" = "Rebuildable caches";
+
+"支持在 Maco 中清理 npm、nvm 下载缓存和 Xcode 构建缓存。其他工具可在“清理命令”中查找。" = "Clean npm, nvm download caches, and Xcode DerivedData in Maco. Find other tools under Cleanup commands.";
+
+"未发现支持直接清理的内置缓存。" = "No supported internal caches were found.";
+
+"继续清理" = "Resume cleanup";
+
+"暂停清理" = "Pause cleanup";
+
+"清理会永久删除可重建数据；优先调用工具清理命令，无对应命令时才删除白名单目录。每次执行前仍需确认。" = "Cleanup permanently removes rebuildable data. Tool commands are preferred; allowlisted directories are deleted only without a suitable command. Each cleanup requires confirmation.";
+
+"查看任务状态、继续中断的迁移或恢复数据。" = "Check task status, resume interrupted migrations, or restore data.";
+
+"操作日志" = "Operation log";
+
+"自动刷新" = "Auto refresh";
+
+"打开原始日志" = "Reveal log file";
+
+"级别" = "Level";
+
+"事件" = "Event";
+
+"摘要" = "Summary";
+
+"复制日志" = "Copy log entry";
+
+"正在读取日志…" = "Reading logs…";
+
+"暂无匹配日志" = "No matching log entries";
+
+"显示 %d / %d 条日志" = "Showing %d / %d entries";
+
+"更新于 %@" = "Updated at %@";
+
+"详情仅展示前 32 KB，复制可获取此条完整日志。" = "Details show the first 32 KB. Copy to get this entire entry.";
+
+"仅加载最近日志（最多 2000 条）；更早记录请打开原始日志。搜索和筛选仅作用于已加载内容。" = "Only recent entries are loaded (up to 2,000). Reveal the log file for older records. Search and filters apply to loaded entries only.";
+
+"读取当前日志及上一份轮转日志；搜索和筛选仅作用于已加载内容。" = "Reading the current and previous rotated log. Search and filters apply to loaded entries only.";
+
+"全部事件" = "All events";
+
+"全部级别" = "All levels";
+
+"重置" = "Reset";
+
+"搜索已加载日志" = "Search loaded entries";
+
+"信息" = "Info";
+
+"警告" = "Warning";
+
+"错误" = "Error";
+
+"系统资源" = "System assets";
+
+"macOS 4K 视频壁纸" = "macOS 4K video wallpapers";
+
+"系统与用户缓存" = "System and user caches";
+
+"清理已下载的视频壁纸，保留清单、缩略图和设置。" = "Remove downloaded wallpaper videos while keeping manifests, thumbnails, and settings.";
+
+"先切换静态壁纸和非航拍屏保；命令先列出文件，输入 DELETE 确认。系统目录需要管理员权限。" = "Switch to a static wallpaper and non-aerial screen saver first. Review listed files and type DELETE to confirm. System folders require administrator access.";
+
+"用户视频壁纸" = "User video wallpapers";
+
+"视频壁纸扫描未返回数据。" = "Wallpaper scanning returned no data.";
+
+"按类型查看应用缓存、视频壁纸和清理命令。" = "Browse app caches, video wallpapers, and cleanup commands.";
+
+"视频壁纸" = "Video wallpapers";
+
+"已下载视频：%d 个 · 逻辑容量 %@" = "Downloaded videos: %d · Logical size %@";
+
+"兼容系统 4K 下载目录及新版本用户视频缓存。仅统计 MOV/MP4 视频，保留壁纸清单、缩略图和设置。" = "Supports system 4K download folders and newer user video caches. Counts MOV/MP4 videos only; manifests, thumbnails, and settings remain.";
+
+"缓存位置" = "Cache location";
+
+"无法读取" = "Unreadable";
+
+"权限" = "Access";
+
+"管理员" = "Administrator";
+
+"当前用户" = "Current user";
+
+"在访达中显示" = "Reveal in Finder";
+
+"此版本未使用该缓存目录。" = "This cache folder is not used on this version.";
+
+"部分目录无法读取，容量统计不完整。" = "Some folders are unreadable; size measurement is incomplete.";
+
+"未发现已下载的视频壁纸，无需清理。" = "No downloaded wallpaper videos found. No cleanup is needed.";
+
+"先切换到静态壁纸和非航拍屏保，避免自动重新下载。复制命令后在终端核对文件，输入 DELETE 确认；系统目录还需管理员授权。Maco 不自动提权或修改当前壁纸。" = "Switch to a static wallpaper and non-aerial screen saver to avoid automatic downloads. Paste the command in Terminal, review files, then type DELETE; system folders also need administrator access. Maco does not elevate privileges or change your wallpaper.";
+
+// Home directory cleanup methods
+"JetBrains IDE 缓存" = "JetBrains IDE caches";
+"应用内清理" = "Clean in app";
+"命令仅定位目录；在对应 IDE 使用 File → Invalidate Caches → Invalidate and Restart。" = "Only reveals the folder. In the IDE, use File > Invalidate Caches > Invalidate and Restart.";
+"缓存目录也含 Local History、插件等数据；不要整目录删除，先核对额外清理选项。" = "The folder also includes Local History and plugins. Do not delete it wholesale; review the optional cleanup actions.";
+"JetBrains Toolbox 旧版本" = "JetBrains Toolbox old versions";
+"命令仅定位目录；通过 Toolbox 的工具设置管理旧版本和回退备份。" = "Only reveals the folder. Manage old versions and rollback backups in Toolbox tool settings.";
+"backup 与 download 可能占用较大；删除回退备份后不能直接回退。不要删除 IDE 安装目录。" = "Backups and downloads may be large. Removing rollback backups prevents an immediate rollback. Keep IDE installation folders.";
+"Chrome 浏览器缓存" = "Chrome browser cache";
+"命令仅定位目录；在 Chrome 设置的删除浏览数据中仅选择缓存图片和文件。" = "Only reveals the folder. In Chrome Clear browsing data settings, select cached images and files only.";
+"取消 Cookie、密码和历史记录选项；不要删除 Application Support/Google 的用户配置。" = "Deselect cookies, passwords and history. Keep the user profile under Application Support/Google.";
+"Edge 浏览器缓存" = "Edge browser cache";
+"命令仅定位目录；在 Edge 设置的清除浏览数据中仅选择缓存图片和文件。" = "Only reveals the folder. In Edge Clear browsing data settings, select cached images and files only.";
+"取消 Cookie、密码和历史记录选项；不要删除浏览器用户配置。" = "Deselect cookies, passwords and history. Keep browser user profiles.";
+"微信缓存" = "WeChat cache";
+"命令仅定位目录；在微信设置的存储管理中预览和清理缓存。" = "Only reveals the folder. Preview and clear caches in WeChat storage settings.";
+"缓存与聊天文件不同，聊天附件可能无法重新下载；不要删除 Containers 或聊天数据库。" = "Chat attachments may not be downloadable again. Do not delete Containers or chat databases.";
+"飞书缓存" = "Lark cache";
+"命令仅定位目录；在飞书设置中使用缓存清理或存储管理。" = "Only reveals the folder. Use cache cleanup or storage management in Lark settings.";
+"先保存未发送内容与离线文件，不整目录删除 Application Support/LarkShell。" = "Save unsent content and offline files first. Keep Application Support/LarkShell.";
+"Gradle 缓存与分发包" = "Gradle caches and distributions";
+"手动管理" = "Manual management";
+"命令仅打开默认缓存目录；Gradle 会自动清理过期缓存，也可停止所有 Gradle/IDE 后将确认可重建的缓存移入废纸篓。" = "Only opens the default cache folder. Gradle removes expired caches automatically; after stopping all Gradle and IDE processes, move confirmed rebuildable caches to Trash if needed.";
+"用 GRADLE_USER_HOME 时路径可能不同；保留 gradle.properties、init.d、凭据、JDK 和离线依赖，勿清空整个 .gradle。" = "GRADLE_USER_HOME may override this location. Keep gradle.properties, init.d, credentials, JDKs and offline dependencies. Do not clear the entire .gradle folder.";
+"Podman 下载镜像缓存（.local）" = "Podman downloaded image cache (.local)";
+"命令仅打开虚拟机目录；退出 Podman 后核对各 provider/cache 下可重新下载的 .raw.zst 压缩镜像，再移入废纸篓。" = "Only opens the VM folder. Quit Podman, check redownloadable .raw.zst images in provider/cache folders, then move those downloads to Trash.";
+"不要删除主 .raw 虚拟磁盘、配置、容器或卷；压缩下载缓存与虚拟机数据不同。" = "Keep the main .raw virtual disk, configuration, containers and volumes. Download archives differ from VM data.";
+"uv 已安装 Python（.local）" = "uv installed Python (.local)";
+"只读检查" = "Read-only inspection";
+"列出已安装 Python；~/.local/share/uv/python 是运行时，不是下载缓存。" = "Lists installed Python versions. ~/.local/share/uv/python contains runtimes, not download caches.";
+"不要整目录删除 .local；确认无虚拟环境、脚本或工具依赖某版本后，再手动使用 uv python uninstall 指定版本。" = "Keep .local. Only use uv python uninstall with a specific version after checking that no environment, script or tool depends on it.";
+"Playwright 浏览器下载" = "Playwright browser downloads";
+"卸载当前 Playwright 安装使用的浏览器二进制；默认通常位于 ~/Library/Caches/ms-playwright。" = "Uninstalls browsers used by the current Playwright installation, usually under ~/Library/Caches/ms-playwright.";
+"在已安装 Playwright 的项目执行并停止测试；下次需 playwright install。不加 --all，不清理浏览器个人配置。" = "Run in a project with Playwright installed and stop tests first. Run playwright install later. Does not use --all or clear personal browser profiles.";
+"Cypress 二进制缓存" = "Cypress binary cache";
+"清理已下载的 Cypress 二进制版本，默认通常位于 ~/Library/Caches/Cypress。" = "Removes downloaded Cypress binary versions, usually under ~/Library/Caches/Cypress.";
+"先用 npx --no-install cypress cache list 核对，并停止测试；后续需 cypress install。" = "Inspect with npx --no-install cypress cache list and stop tests first. Run cypress install later.";
+"uv 未使用缓存" = "uv unused cache";
+"清理 uv 缓存中的未使用条目；默认通常位于 ~/.cache/uv。" = "Prunes unused uv cache entries, usually under ~/.cache/uv.";
+"保留已安装 Python 与工具；不使用 --force。可先运行 uv cache dir 核对环境变量覆盖后的路径。" = "Keeps installed Python versions and tools, without --force. Use uv cache dir to check the location after environment overrides.";
+"uv 全部缓存" = "uv entire cache";
+"清空 uv 下载、构建和临时环境缓存，不删除 ~/.local/share/uv/python。" = "Clears uv downloads, builds and temporary environments. Keeps ~/.local/share/uv/python.";
+"停止 uv 操作；下次会重新下载。使用 link-mode=symlink 的环境可能依赖缓存，需先重建方案。" = "Stop uv operations first. Downloads will be needed again. Environments using link-mode=symlink may depend on this cache; plan to rebuild them first.";
+"Yarn 缓存" = "Yarn cache";
+"用户或项目缓存" = "User or project cache";
+"按当前 Yarn 版本和项目配置清理依赖缓存。" = "Clears dependency caches according to the active Yarn version and project configuration.";
+"先运行 yarn --version；Classic 与现代 Yarn 的缓存范围不同。零安装项目应检查受 Git 管理的缓存。" = "Check yarn --version first. Classic and modern Yarn use different cache scopes. Review Git-tracked caches in zero-install projects.";
+"Bun 缓存" = "Bun cache";
+"清理 Bun 包缓存；通常位于 ~/.bun/install/cache。" = "Clears the Bun package cache, usually under ~/.bun/install/cache.";
+"停止 Bun 安装任务；下次重新下载，使用全局 store 的项目可能需要重新安装依赖。" = "Stop Bun installs first. Downloads will be needed again; projects using the global store may need dependencies reinstalled.";
+"Conda 下载压缩包" = "Conda package archives";
+"通过 Conda 清理已下载的包压缩文件，保留安装环境与解压包目录。" = "Uses Conda to remove downloaded package archives while keeping installed environments and extracted packages.";
+"保留工具确认；可先用 conda clean --tarballs --dry-run 预览。不使用 --force-pkgs-dirs，避免破坏链接环境。" = "Keeps the tool confirmation. Preview with conda clean --tarballs --dry-run. Avoid --force-pkgs-dirs, which may break linked environments.";
+"CocoaPods 下载缓存" = "CocoaPods download cache";
+"清空 CocoaPods 下载缓存，通常位于 ~/Library/Caches/CocoaPods。" = "Clears downloaded CocoaPods caches, usually under ~/Library/Caches/CocoaPods.";
+"该命令不再次询问；先用 pod cache list 预览并停止 pod install。项目 Pods 和锁文件保持不变。" = "This command does not prompt again. Inspect with pod cache list and stop pod install first. Keeps project Pods and lockfiles.";
+"Hugging Face 未引用缓存" = "Hugging Face unreferenced cache";
+"模型缓存" = "Model cache";
+"清理 Hugging Face 未引用版本；缓存可能已迁移到外置盘。" = "Prunes unreferenced Hugging Face revisions. The cache may already be on an external disk.";
+"先用 hf cache prune --dry-run 预览并核对 hf cache --help；旧版本可能不支持。不删除仍被引用的全部模型，离线使用前核对保留版本。" = "Preview with hf cache prune --dry-run and check hf cache --help; older versions may not support it. Referenced models are retained. Check required revisions before offline use.";
+"Go 构建缓存" = "Go build cache";
+"清空 go env GOCACHE 指向的构建缓存。" = "Clears the build cache shown by go env GOCACHE.";
+"先停止构建；下次重新编译，不删除 Go SDK 或项目源码。" = "Stop builds first. Recompilation will be needed; keeps the Go SDK and project sources.";
+"Go 依赖缓存" = "Go dependency cache";
+"清理 go env GOMODCACHE 指向的下载模块。" = "Clears downloaded modules shown by go env GOMODCACHE.";
+"停止构建；下次需要网络或私有仓库权限，不删除项目源码。" = "Stop builds first. Downloads and private repository access may be needed again. Keeps project sources.";
+"Maven 项目依赖缓存" = "Maven project dependency cache";
+"通过 Maven 清理当前项目直接依赖的本地仓库版本，默认通常位于 ~/.m2/repository。" = "Uses Maven to purge direct project dependency versions from the local repository, usually ~/.m2/repository.";
+"在目标项目执行；读取 settings.xml 的实际仓库路径，包括自定义 Developer/.m2。不清空整个仓库，不删除 settings.xml；仅本地安装且无法下载的依赖请先备份。" = "Run in the target project. Uses the repository from settings.xml, including custom Developer/.m2 locations. Keeps settings.xml and other repository data. Back up locally installed artifacts that cannot be downloaded.";
+"Docker 构建缓存" = "Docker build cache";
+"当前容器引擎" = "Current container engine";
+"清理当前 Docker context 的未使用构建缓存。" = "Prunes unused build caches in the current Docker context.";
+"保留工具确认，不附加 --force；可能连接远程引擎，先核对 docker context show。" = "Keeps tool confirmation without --force. Check docker context show first; the engine may be remote.";
+"Docker 未使用资源" = "Docker unused resources";
+"显示占用，再清理停止的容器、未使用网络、悬空镜像和构建缓存。" = "Shows usage, then removes stopped containers, unused networks, dangling images and build caches.";
+"停止的容器可写层也会删除；先核对 context 和容器数据。保留确认，不加 --volumes / --all / --force；虚拟磁盘文件不一定立即缩小。" = "Stopped container writable layers are deleted too. Check the context and data first. Keeps confirmation without --volumes, --all or --force. The virtual disk may not shrink immediately.";
+"Podman 未使用资源（.local）" = "Podman unused resources (.local)";
+"容器与虚拟机" = "Containers and VMs";
+"通过 Podman 清理未使用资源；macOS 虚拟机通常位于 ~/.local/share/containers/podman。" = "Uses Podman to prune unused resources. macOS VMs are usually under ~/.local/share/containers/podman.";
+"先核对 podman system connection list；需虚拟机正在运行。会删除停止的容器及其可写层，保留确认，不删除卷或整个 .local；稀疏磁盘逻辑大小不等于实际占盘。" = "Check podman system connection list first; the VM must be running. Removes stopped containers and their writable layers, with confirmation. Keeps volumes and .local. Sparse disk logical size differs from allocated size.";
+"Xcode 不可用模拟器" = "Xcode unavailable simulators";
+"模拟器数据" = "Simulator data";
+"删除不可用的模拟器设备及其数据，保留可用设备和运行时。" = "Deletes unavailable simulator devices and their data. Keeps available devices and runtimes.";
+"先用 xcrun simctl list devices unavailable 核对；设备内的应用数据会删除。运行时请通过 Xcode 设置管理，不直接删除 CoreSimulator。" = "Inspect with xcrun simctl list devices unavailable first. Device app data is deleted. Manage runtimes in Xcode settings; do not delete CoreSimulator manually.";
+"pnpm Store" = "pnpm Store";
+"应用内与手动管理" = "In-app and manual management";
+"清理命令或定位" = "Cleanup command or location";
+"文档与参考" = "Documentation and references";
+"单击查看方法与注意事项 · 右键或行内按钮复制" = "Select for instructions and cautions; right-click or use the row button to copy";
+"复制不会执行。应用内与手动管理的命令仅定位目录或检查数据；请按详情操作。其他清理命令可能永久删除数据，执行前核对范围并停止相关任务。" = "Copying does not execute. In-app and manual commands only reveal folders or inspect data; follow the details. Other cleanup commands may permanently delete data. Check the scope and stop related tasks first.";
+
+// Space reclaim plans
+"下载与旧安装包" = "Downloads and old installers";
+"移入废纸篓" = "Move to Trash";
+"在下载目录按大小或日期排序，核对不再使用的 DMG、PKG、ZIP 和重复下载，将确认不要的项目移入废纸篓。" = "Sort Downloads by size or date, review unused DMG, PKG, ZIP and duplicate downloads, and move confirmed unwanted items to Trash.";
+"保留购买凭证、唯一副本和离线安装包；移入废纸篓不立即释放空间，核对后再手动清空。" = "Keep receipts, unique copies and offline installers. Moving to Trash does not immediately free space; review before emptying it manually.";
+"大文件与长期不用的文档" = "Large and unused documents";
+"系统存储管理" = "System storage management";
+"打开系统设置 → 通用 → 存储空间，在文稿中按大小检查大文件；重要素材先备份或迁移到外置磁盘并验证。" = "Open System Settings > General > Storage and review large documents by size. Back up important material or move it to an external disk and verify it first.";
+"不要仅凭文件名或访问时间判断无用；容量包含共享块时，删除后的释放量可能较少。" = "Names and access dates alone do not prove a file is unused. Shared blocks may reduce the space actually freed.";
+"废纸篓与应用最近删除" = "Trash and Recently Deleted";
+"核对后清空" = "Review before emptying";
+"先在 Finder 废纸篓恢复误删文件，再手动清空；照片等应用的最近删除需在各自应用中管理。" = "Restore mistakenly deleted files in Finder Trash before emptying it manually. Manage Recently Deleted in Photos and other apps separately.";
+"清空后无法通过废纸篓恢复；Maco 仅打开目录，不代为清空。" = "Emptying Trash prevents normal recovery. Maco only opens the folder; it does not empty it.";
+"照片图库迁移到外置盘" = "Move Photos library to an external disk";
+"官方迁移流程" = "Official migration workflow";
+"退出照片，将图库按 Apple 流程移到 APFS 或 Mac OS 扩展外置卷，打开新图库并核对；使用 iCloud 时检查系统照片图库设置。" = "Quit Photos, follow Apple's workflow to move the library to an APFS or Mac OS Extended external volume, then open and verify it. Check the System Photo Library setting when using iCloud.";
+"先做独立备份；不要用通用目录符号链接代替照片官方流程，也不要放到 Time Machine 备份卷。" = "Make an independent backup first. Use the Photos workflow instead of a generic folder symlink. Do not use a Time Machine backup volume.";
+"照片中的重复项目" = "Duplicates in Photos";
+"应用内合并" = "Merge in app";
+"在照片侧边栏的重复项目中核对并合并；由照片管理图库关系和保留版本。" = "Review and merge items in the Photos Duplicates collection. Let Photos manage library relationships and retained versions.";
+"仅提供照片自带合并入口说明；Maco 不扫描或自动删除重复文件。iCloud 图库的修改会同步。" = "Provides instructions for the built-in Photos feature only. Maco does not scan or automatically delete duplicate files. iCloud library changes sync across devices.";
+"云端文件的本地副本" = "Local copies of cloud files";
+"优化本地存储" = "Optimize local storage";
+"核对云端上传完成后，在 iCloud Drive 或网盘应用使用移除下载/释放本地空间；系统存储中也可查看优化建议。" = "Confirm uploads are complete, then use Remove Download or Free Up Space in iCloud Drive or the cloud app. System Storage also offers optimization suggestions.";
+"使用移除本地下载，不能用删除代替；删除可能同步到云端。离线使用将需要重新下载。" = "Remove the local download instead of deleting the file; deletion may sync to the cloud. Offline use will require another download.";
+"已看影片与离线下载" = "Watched videos and offline downloads";
+"应用内移除下载" = "Remove downloads in app";
+"在电视、音乐、播客或下载应用中移除已消费的本地下载，保留媒体库条目。" = "Remove consumed local downloads in TV, Music, Podcasts or the download app while keeping library entries.";
+"先核对内容仍可重新获取；不要直接删除整个媒体库或唯一视频素材。" = "Confirm the content is still available to download. Keep entire media libraries and unique video footage.";
+"开发工具可重建缓存" = "Rebuildable developer caches";
+"优先工具命令" = "Prefer tool commands";
+"先停止安装和构建，从现有清理缓存页执行受支持的清理；其余工具在清理命令中核对版本与实际缓存路径。" = "Stop installs and builds, then use the existing cache cleanup page for supported tools. Check versions and actual cache paths in the command catalog for other tools.";
+"本页不重复执行清理；离线依赖、自定义链接模式和正在使用的数据需先确认。" = "This page does not run cleanup again. Check offline dependencies, custom link modes and data in use first.";
+"旧项目构建产物与依赖" = "Old project build outputs and dependencies";
+"按项目清理" = "Clean per project";
+"在确定不用的项目里使用对应工具的 clean；node_modules 可在核对锁文件和安装来源后手动移入废纸篓，再由包管理器重新安装。" = "Use the relevant clean command in an unused project. After checking lockfiles and install sources, move node_modules to Trash manually and reinstall with the package manager when needed.";
+"保留源码、锁文件、配置和本地修改；Maco 不递归批量删除主目录下的 node_modules。" = "Keep sources, lockfiles, configuration and local changes. Maco does not recursively delete node_modules throughout the home folder.";
+"Xcode 旧模拟器运行时" = "Old Xcode simulator runtimes";
+"Xcode 管理" = "Manage in Xcode";
+"打开 Xcode 设置的 Components 或 Platforms，按实际版本移除不再需要的模拟器运行时；不可用设备另用现有清理方法处理。" = "In Xcode Settings, open Components or Platforms and remove unused simulator runtimes for your version. Manage unavailable devices separately using the existing cleanup method.";
+"保留当前开发和测试需要的版本；不直接删除 CoreSimulator、挂载镜像或系统目录。" = "Keep versions needed for development and testing. Do not delete CoreSimulator, mounted images or system folders directly.";
+"Xcode 归档与设备支持文件" = "Xcode archives and device support";
+"优先迁移" = "Prefer migration";
+"优先通过 Maco 迁移归档和设备支持文件；确需删除归档时，在 Xcode Organizer 中核对构建版本后管理。" = "Use Maco to migrate archives and device support files first. If an archive must be deleted, review its build version in Xcode Organizer before managing it.";
+"归档可能包含重签名和崩溃符号化需要的 dSYM，不能当作普通构建缓存清空。" = "Archives may contain dSYM files needed for re-signing or crash symbolication. They are not ordinary build caches.";
+"Android SDK 与模拟器" = "Android SDK and emulators";
+"工具管理或迁移" = "Tool management or migration";
+"在 Android Studio SDK Manager 移除不用的系统镜像/平台，在 Device Manager 管理旧 AVD；需要保留的数据可在 Maco 迁移。" = "Remove unused system images and platforms in Android Studio SDK Manager, and manage old AVDs in Device Manager. Migrate data you need to retain with Maco.";
+"删除 AVD 会删除设备内应用和数据；不要删除整个 .android 或 SDK 配置。" = "Deleting an AVD removes its apps and device data. Keep the entire .android folder and SDK configuration.";
+"闲置 Python、Node 与工具版本" = "Unused Python, Node and tool versions";
+"按版本卸载" = "Uninstall selected versions";
+"先列出已安装版本，核对项目与虚拟环境依赖，再通过 uv、nvm、rustup 等各自的版本管理器卸载指定版本。" = "List installed versions, check project and virtual environment dependencies, then uninstall a specific version with its manager such as uv, nvm or rustup.";
+"运行时与扩展不是缓存；不提供全版本卸载命令，保留项目正在使用的版本。" = "Runtimes and extensions are not caches. No uninstall-all command is provided; retain versions used by projects.";
+"容器镜像与虚拟磁盘" = "Container images and virtual disks";
+"引擎管理" = "Container engine management";
+"先查看当前 Docker/Podman 引擎和空间，再使用交互清理；需要保留的 Docker 数据可使用官方磁盘位置设置与 Maco 备份。" = "Check the active Docker or Podman engine and its usage, then use interactive cleanup. Retain Docker data using its official disk location setting and Maco backup.";
+"停止容器也可能有唯一数据，卷不自动清理；稀疏虚拟磁盘逻辑大小不等于宿主实际占盘。" = "Stopped containers may hold unique data. Volumes are not cleaned automatically. Sparse disk logical size differs from host allocated space.";
+"旧 iPhone 与 iPad 本地备份" = "Old local iPhone and iPad backups";
+"Finder 管理备份" = "Manage backups in Finder";
+"在 Finder 选择设备 → 通用 → 管理备份，按设备和备份日期核对后删除或归档；目录定位仅供检查。" = "Select the device in Finder > General > Manage Backups, review devices and dates, then delete or archive selected backups. Folder access is for inspection only.";
+"先确认仍有可恢复的备份；不要手动拆删 MobileSync/Backup 内的文件。" = "Ensure a recoverable backup remains. Do not manually delete individual files inside MobileSync/Backup.";
+"不用的应用与旧版本" = "Unused apps and old versions";
+"官方卸载" = "Official uninstall workflow";
+"在系统存储查看应用大小，用应用自带卸载器或厂商说明卸载；JetBrains Toolbox 等通过版本管理器清理旧版本。" = "Review app sizes in System Storage and use the app's uninstaller or vendor instructions. Manage old versions through tools such as JetBrains Toolbox.";
+"不自动扫除 Library 残留，避免误删共享数据、许可证和用户文档。" = "No automatic Library leftovers sweep: shared data, licenses and user documents must be retained.";
+"聊天、浏览器与应用下载" = "Chat, browser and app downloads";
+"应用内管理" = "Manage in app";
+"使用微信/飞书的存储管理和浏览器缓存设置；模型、聊天附件及离线文件在所属应用中逐项核对。" = "Use WeChat or Lark storage management and browser cache settings. Review models, chat attachments and offline files individually in their owning apps.";
+"清理缓存与删除记录不同；未上传附件、密码、Cookie 和数据库不自动处理。" = "Cache cleanup differs from deleting records. Unuploaded attachments, passwords, cookies and databases are not handled automatically.";
+"迁移后的内置原件" = "Internal originals after migration";
+"检查记录后释放" = "Review records before releasing";
+"在磁盘管理的记录与恢复中检查已完成任务；等待应用验证的记录需验证通过，再使用记录中的清理入口。" = "In Disk Management > Records and Recovery, review completed tasks. Validate the app first for records awaiting validation, then use the record's cleanup action.";
+"不要手动删除 .maco-original 或 .maco-restore；失败、暂停或恢复中的数据可能仍是唯一有效副本。" = "Do not manually delete .maco-original or .maco-restore. Data from failed, paused or recovering tasks may be the only valid copy.";
+"应用日志与诊断报告" = "App logs and diagnostic reports";
+"手动核对" = "Review manually";
+"退出相关应用后检查旧日志和诊断报告；优先应用自带的保留策略，只将确认不再需要的日志移入废纸篓。" = "Quit the related app before reviewing old logs and diagnostic reports. Prefer app retention settings; only move confirmed unneeded logs to Trash.";
+"保留正在排障或运行任务所需的日志；不直接删除整个 Library/Logs、系统日志库或审计日志。" = "Keep logs needed for troubleshooting or running tasks. Do not delete all of Library/Logs, system log databases or audit logs.";
+"Time Machine 本地快照" = "Time Machine local snapshots";
+"复制检查命令查看本地快照。macOS 会按空间需要自动管理；优先接上备份盘完成备份，在系统工具中管理恢复点。" = "Copy the inspection command to list local snapshots. macOS manages them according to space needs. Prefer connecting the backup disk to finish a backup and manage restore points in system tools.";
+"快照空间可能已计入可用空间；不提供批量删快照、强制瘦身或关闭备份操作。" = "Snapshot space may already count as available. No bulk snapshot deletion, forced thinning or backup disabling is provided.";
+"已删除但仍被进程占用的文件" = "Deleted files still open in a process";
+"只读诊断" = "Read-only diagnostics";
+"复制命令在终端检查已删除但仍打开的文件；保存工作后正常退出对应应用，必要时重启再核对空间。" = "Copy the command to check deleted files that remain open in Terminal. Save your work, quit the corresponding app normally, and restart if needed before checking space again.";
+"命令仅检查，可能请求管理员密码并显示路径；不杀进程，不把列表大小直接当作可回收空间。" = "The command only inspects. It may request an administrator password and display paths. It does not kill processes or treat listed sizes as reclaimable space.";
+"4K 视频壁纸下载" = "4K video wallpaper downloads";
+"专用清理入口" = "Dedicated cleanup page";
+"先改用静态壁纸和非航拍屏保，再到视频壁纸页扫描、预览和复制确认清理命令。" = "Switch to a static wallpaper and non-aerial screen saver, then scan, preview and copy a confirmed cleanup command on the Video Wallpapers page.";
+"保留设置、清单与缩略图；继续使用航拍壁纸可能再次下载。" = "Keeps settings, manifests and thumbnails. Aerial wallpapers may download videos again if left enabled.";
+"系统数据与可清除空间" = "System Data and purgeable space";
+"系统数据是分类汇总，并非单一文件夹。先核对系统存储、备份和应用数据；更新或退出任务后再检查可用空间。" = "System Data is a broad category, not one folder. Review System Storage, backups and app data first. Check available space again after updates or tasks finish.";
+"不删除 /System、/private/var/vm、Spotlight 索引，不关闭 SIP，也不承诺清理某个分类的全部容量。" = "Does not delete /System, /private/var/vm or Spotlight indexes, disable SIP, or promise to reclaim an entire category.";
+"定位目录" = "Reveal folder";
+"已复制检查命令，未执行。" = "Inspection command copied; not executed.";
+"已打开管理入口，请按方案核对后操作。" = "Management location opened. Review the plan before taking action.";
+"无法打开或复制。目录可能不存在、应用未安装或权限不足；可按方案手动进入。" = "Unable to open or copy. The folder may be missing, the app uninstalled, or access denied. Follow the plan manually.";
+"搜索空间方案或数据类型" = "Search space plans or data types";
+"处理方式" = "Method";
+"方案说明" = "Plan details";
+"没有匹配的空间方案" = "No matching space plans";
+"%d 个空间方案" = "%d space plans";
+"更多操作" = "More actions";
+"方案目录不自动扫描或删除文件。打开管理入口和复制命令不代表已清理；实际释放空间需完成操作后核对，应用数据请先备份。" = "This catalog does not automatically scan or delete files. Opening a location or copying a command does not mean cleanup is complete. Verify freed space after taking action, and back up app data first.";
+"文件与媒体" = "Files and media";
+"开发环境与构建" = "Development and builds";
+"应用数据与备份" = "App data and backups";
+"系统存储与诊断" = "System storage and diagnostics";
+"打开管理应用" = "Open management app";
+"打开系统存储" = "Open System Storage";
+"复制检查命令" = "Copy inspection command";
+"查看迁移项目" = "View migration items";
+"查看清理方法" = "View cleanup method";
+"空间方案" = "Space Plans";
+"按数据类型选择空间方案、缓存清理或工具命令。" = "Choose space plans, cache cleanup or tool commands by data type.";
+
+// Editable cleanup catalogs
+"CSV 第 %d 行，第 %d 列：%@" = "CSV line %d, column %d: %@";
+"文件必须使用 UTF-8 编码。" = "The file must use UTF-8 encoding.";
+"文件包含无效的空字符。" = "The file contains an invalid null character.";
+"未加引号的字段中出现双引号。" = "A quote appears inside an unquoted field.";
+"结束引号后只能是逗号或换行。" = "Only a comma or newline may follow a closing quote.";
+"字段缺少结束双引号。" = "A field is missing its closing quote.";
+"CSV 缺少表头。" = "The CSV header is missing.";
+"表头不匹配，应包含：%@" = "The header must contain: %@";
+"条目数不能超过 5000。" = "The catalog cannot exceed 5000 entries.";
+"字段数量与表头不一致。" = "The number of fields does not match the header.";
+"字段 %@ 不能为空。" = "Field %@ cannot be empty.";
+"文档链接必须是有效的 HTTP 或 HTTPS 地址。" = "Documentation links must be valid HTTP or HTTPS URLs.";
+"ID 必须唯一，仅可使用字母、数字、点、下划线和短横线。" = "IDs must be unique and contain only letters, numbers, dots, underscores and hyphens.";
+"未知分类，请使用文档中列出的分类值。" = "Unknown category. Use a category value listed in the documentation.";
+"home 占位符必须是主目录内的相对路径。" = "The home placeholder must contain a relative path inside the home folder.";
+"未知命令占位符。" = "Unknown command placeholder.";
+"actions 必须是有效的 JSON 动作数组，且动作类型与参数必须有效。" = "actions must be a valid JSON action array with supported types and parameters.";
+"方案引用的命令 %@ 不存在，请检查 commands.csv 或修改 plans.csv 中的动作。" = "The plan references missing command %@. Check commands.csv or update its actions in plans.csv.";
+"%@ 格式错误：%@。备份失败，原文件未覆盖：%@" = "%@ is invalid: %@. Backup failed; the original file was not overwritten: %@";
+"CSV 在读取期间已改变，已保留当前文件，请重新加载。" = "The CSV changed while being read. The current file was preserved; reload it.";
+"%@ 格式错误：%@\n已备份到 %@，并恢复默认 CSV。" = "%@ is invalid: %@\nBacked up to %@ and restored the default CSV.";
+"CSV 超过 2 MiB，未修改文件，请缩小后重试。" = "The CSV exceeds 2 MiB. It was not changed; reduce its size and retry.";
+"CSV 配置" = "CSV Configuration";
+"编辑空间方案 CSV" = "Edit Space Plans CSV";
+"编辑清理命令 CSV" = "Edit Cleanup Commands CSV";
+"打开 CSV 目录" = "Open CSV Folder";
+"重新加载 CSV" = "Reload CSV";
+"CSV 配置提示" = "CSV Configuration Notice";
+
+// Migration workflow
+"待执行" = "Pending";
+"执行中" = "Running";
+"等待资源" = "Waiting for resources";
+"等待确认" = "Awaiting confirmation";
+"失败" = "Failed";
+"已跳过" = "Skipped";
+"显示已完成阶段" = "Show completed stages";
+"横向滚动查看后续阶段" = "Scroll horizontally for later stages";
+"所有阶段已完成" = "All stages completed";
+"箭头表示依赖，同列表示无相互依赖；实际并发以节点执行状态为准。" = "Arrows show dependencies. Nodes in the same column have no mutual dependencies; node states show actual execution.";
+"阶段流程 · 未完成 %@ 个" = "Stage workflow · %@ unfinished";
+"依赖：%@" = "Depends on: %@";
+"验证应用并确认清理" = "Validate apps and confirm cleanup";
+
+// Cleanup impact metadata
+"程序名称" = "Programs";
+"受影响目录" = "Affected directories";
+"程序：%@" = "Programs: %@";
+"受影响目录：%@" = "Affected directories: %@";
+"%@ 已补充目录与程序列，原有内容已保留。升级前备份：%@" = "%@ now includes directory and program columns. Existing content was preserved. Pre-upgrade backup: %@";
+
+// Migration review wizard
+"检视迁移方案" = "Review Migration Plan";
+"返回列表" = "Back to List";
+"取消检查" = "Cancel Check";
+"上一步" = "Back";
+"下一步" = "Next";
+"核对迁移的项目和目标磁盘；需要更改选择时返回列表。" = "Check the selected items and target disk. Return to the list to change your selection.";
+"目标磁盘已通过方案预检；执行前仍会复核磁盘身份、格式和剩余空间。" = "The target passed preflight. Disk identity, format and free space will be checked again before execution.";
+"来源：%@" = "Source: %@";
+"目标磁盘：%@" = "Target disk: %@";
+"Docker 仅自动备份；实际磁盘位置需在 Docker 官方设置中变更。" = "Docker is backed up automatically only. Change its disk location in Docker settings afterward.";
+"AI 工具验证通过后，才单独确认清理内置原件。" = "Validate AI tools before separately confirming internal original cleanup.";
+"可重新选择传输方案。方案改变后必须重新检查容量、组件和目标冲突。" = "You can change the transfer method. Changes require another capacity, component and target conflict check.";
+"压缩分包与解包数据、独立备份同时保留，需要额外外置空间；实际速度取决于文件和磁盘。" = "Archives, extracted data and the independent backup are retained together, requiring additional external space. Speed depends on the files and disk.";
+"受限逐文件复制；无需压缩解包，适合大文件或不可压缩数据。" = "Resource-limited file copying without compression or extraction, suitable for large or incompressible data.";
+"方案已改变或检查已失效，请重新检查后继续。" = "The method changed or the check is no longer valid. Recheck before continuing.";
+"重新检查方案" = "Recheck Plan";
+"当前方案已检查，可继续检视执行步骤。" = "The current method passed preflight. Continue to review its execution stages.";
+"批量项目按顺序执行，失败或取消时停止后续项目；已完成项目保留结果。" = "Batch items run in order. A failure or cancellation stops later items; completed results are retained.";
+"检视项目" = "Review item";
+"备份、校验和失败恢复为必需步骤，不提供跳过校验或提前删除原件的方案。" = "Backup, verification and failure recovery are required. Skipping verification or deleting originals early is not offered.";
+"开始后将按以下已检查方案执行，请确认来源、目标和原件释放规则。" = "Execution will use this checked plan. Confirm sources, targets and the rules for releasing originals.";
+"分包大小：%@" = "Archive volume size: %@";
+"验证与恢复规则" = "Verification and recovery rules";
+"本向导只创建并验证 Docker 备份，保留原始数据与设置；实际迁移和原件处理在 Docker 官方流程中完成。" = "This wizard only creates and verifies a Docker backup, keeping original data and settings. Complete migration and original data handling through Docker's official workflow.";
+"保留外置独立备份，逐文件校验并通过原路径验证。切换前失败保留源目录；切换后按事务状态恢复。验证后才释放内置原件。" = "Keep an independent external backup and verify each file through the original path. Failures before switching retain the source; afterward recover according to transaction state. Release internal originals only after verification.";
+"恢复时需要内置空间，外置数据及备份会保留。请保持外置磁盘连接，迁移期间不要重新启动相关应用或下载任务。" = "Restoring requires internal free space. External data and backups are retained. Keep the external disk connected and do not restart related apps or downloads during migration.";
+"当前检查已失效，请返回传输方案重新检查。" = "This check is no longer valid. Return to Transfer Method and recheck.";
+"我已保存工作、停止相关任务，并确认以上来源、目标及原件释放规则。" = "I saved my work, stopped related tasks, and confirmed the sources, targets and original cleanup rules above.";
+"请求相关应用正常退出，并检查后台任务和源目录占用；不会强制杀进程。" = "Request related apps to quit normally, then check background tasks and source directory use. Processes are not forcibly killed.";
+"单线程 7-Zip 压缩，分包直接写到外置磁盘，内置磁盘不暂存压缩包。" = "Single-threaded 7-Zip compression writes volumes directly to the external disk, with no internal archive staging.";
+"从外置 7z 分包解包，并恢复 macOS 文件元数据；之后独立校验。" = "Extract external 7z volumes and restore macOS file metadata, then verify independently.";
+"受资源限制的逐文件复制，在外置事务目录中建立独立副本。" = "Copy files within resource limits to create an independent copy in the external transaction directory.";
+"将副本文件与目录同步到磁盘，再进入下一步校验或切换。" = "Synchronize files and directories to disk before the next verification or switch.";
+"同盘改名保留原件，再建立原路径符号链接；不在内置盘复制另一份原件。" = "Rename within the same volume to retain originals, then create the original-path symlink. No additional original copy is made internally.";
+"保留内置原件，等待用户验证 AI 工具能正常读取模型后单独确认清理。" = "Retain internal originals until the user validates AI model access and separately confirms cleanup.";
+"只有副本与原路径验证通过后才释放内置原件，外置数据和独立备份继续保留。" = "Release internal originals only after verifying copies and the original path. Keep external data and the independent backup.";
+"只准备已验证的备份与目标路径；之后在 Docker 官方设置中手动变更磁盘位置。" = "Only prepare the verified backup and target path. Change the disk location manually in Docker settings afterward.";
+"逐文件核对内容与元数据，复核来源或副本；出现不一致时停止并按事务状态恢复。" = "Compare file contents and metadata, rechecking sources or copies. Stop on mismatch and recover according to transaction state.";
+"项目与目标" = "Items and Target";
+"传输方案" = "Transfer Method";
+"执行步骤" = "Execution Stages";
+"最终确认" = "Final Confirmation";
+"开始备份 Docker" = "Start Docker Backup";
+"退出应用并检查占用" = "Quit Apps and Check Usage";
+"方案检查完成，请进入向导检视并确认。" = "Preflight complete. Review and confirm the plan in the wizard.";
+"迁移方案检查未完成" = "Migration Plan Check Incomplete";
+
+// Balanced migration resource budget
+"常规模式：单任务 · CPU 目标约 100%（单核）· 内存预算 2 GiB · 读写目标 256 MiB/s；普通节流等待不会终止迁移。" = "Normal mode: one task, a cooperative target of 100% of one CPU core, a 2 GiB memory budget and 256 MiB/s I/O. Ordinary throttling does not stop migration.";
+"内存警告时降至 CPU 目标约 50%（单核）、读写 64 MiB/s，保留 2 GiB 内存上限；严重内存或温度压力仍安全停止。" = "Memory warnings reduce the CPU target to 50% of one core and I/O to 64 MiB/s while keeping the 2 GiB memory ceiling. Critical memory or thermal pressure still stops safely.";
+
+/* Background worker tasks */
+"后台任务参数无效。" = "Invalid background task parameters.";
+"后台辅助进程未返回状态。" = "The background helper did not return a status.";
+"无法连接后台辅助进程。" = "Unable to connect to the background helper.";
+"后台辅助进程响应超时。" = "The background helper response timed out.";
+
+/* System monitoring and persistent scheduled tasks */
+"后台任务配置无效，请检查任务类型、时间间隔与目标。" = "Invalid background task configuration. Check the task type, interval, and target.";
+"后台服务连接中断。" = "The background service connection was interrupted.";
+"后台服务未连接，请检查服务状态。" = "The background service is unavailable. Check its status.";
+"CPU 使用率" = "CPU usage";
+"活跃与已占用内存" = "Active and occupied memory";
+"内置磁盘可用空间" = "Available internal disk space";
+"系统负载（1 分钟）" = "System load (1 minute)";
+"由辅助进程采样，离开页面后停止界面刷新。定时采样可在自动化中设置。" = "Samples come from the helper. View updates stop when you leave this page. Configure scheduled sampling in Automation.";
+"采样时间" = "Sample time";
+"后台探测未完成" = "Background probe did not complete";
+"后台任务日志" = "Background task logs";
+"关闭后台服务" = "Disable background service";
+"开启后台服务" = "Enable background service";
+"定时任务由登录后台服务执行，退出 Maco 后继续；可在系统设置的登录项中关闭。任务只读取状态，不自动删除文件。" = "Scheduled tasks run in the login background service and continue after Maco quits. Disable it in Login Items in System Settings. Tasks read status and never automatically delete files.";
+"打开系统登录项设置" = "Open Login Items settings";
+"任务名称" = "Task name";
+"任务类型" = "Task type";
+"每 %d 分钟" = "Every %d minutes";
+"添加任务" = "Add task";
+"探测类型" = "Probe type";
+"主机、网址或 host:port" = "Host, URL, or host:port";
+"时间间隔" = "Interval";
+"下次执行" = "Next run";
+"最近结果" = "Latest result";
+"立即运行" = "Run now";
+"删除任务" = "Remove task";
+"开启后台服务后添加任务，再勾选启用；新任务默认关闭。" = "Enable the background service, add tasks, then enable them. New tasks are disabled by default.";
+"休眠或重启后，错过的任务只补执行一次；最多同时运行两个任务。" = "After sleep or restart, overdue tasks run once. At most two tasks run concurrently.";
+"后台服务已开启" = "Background service enabled";
+"等待系统批准" = "Waiting for system approval";
+"后台服务组件未找到" = "Background service component not found";
+"后台服务未开启" = "Background service disabled";
+"系统状态快照" = "System status snapshot";
+"磁盘空间检查" = "Disk space check";
+"网络探测" = "Network probe";
+"系统负载 %.2f" = "System load %.2f";
+"检查方案" = "Check plan";
+"重新检查基础方案" = "Recheck common plan";
+"请先完成第一步的方案检查。" = "Complete the first-step plan check first.";
+"来源或目标磁盘已变化，请返回第一步重新检查。" = "The source or destination disk changed. Return to the first step and check again.";
+"正在更新传输方案" = "Updating transfer plan";
+"在此检查来源、目标和完整容量。之后切换传输方式会复用结果，只检查传输差异。" = "Check the source, destination, and full size here. Switching transfer methods reuses these results and checks only the differences.";
+"基础方案已检查，可继续选择传输方式。" = "Common checks passed. Continue to select a transfer method.";
+"请先完成本步检查，再继续。" = "Complete this step's checks before continuing.";
+"切换方式自动更新所需空间；选择 7z 时检查压缩组件，调整分包大小不重复扫描目录或检查组件。" = "Switching methods updates required space automatically. Selecting 7z checks the compression tool; changing volume size does not repeat the directory scan or tool check.";
+"传输差异检查未完成，请重试；需要重新扫描时返回第一步。" = "Transfer checks are incomplete. Retry, or return to the first step to rescan.";
+"重试传输检查" = "Retry transfer checks";
+
+"鸿蒙 SDK 与开发数据" = "HarmonyOS SDK and development data";
+"迁移 Huawei 开发数据目录及独立安装的 OpenHarmony SDK，统一保留 SDK、镜像和原路径链接；开始前需停止下载、构建、设备调试及模拟器。DevEco Studio 应用包内置 SDK 不单独迁移。" = "Move the Huawei development data folder and separately installed OpenHarmony SDKs, preserving SDKs, images, and original paths through links. Stop downloads, builds, device debugging, and emulators first. SDKs bundled inside DevEco Studio are not migrated separately.";
+
+"迁移项目" = "Migration Items";
+
+"添加项目" = "Add Item";
+
+"添加迁移项目" = "Add Migration Item";
+
+"修改数据目录" = "Edit Data Directory";
+
+"项目名称" = "Item Name";
+
+"选择目录…" = "Choose Folder…";
+
+"移除自定义项目（保留文件）" = "Remove Custom Item (Keep Files)";
+
+"容量和状态自动检测。保存只更新项目，不移动文件；自定义目录使用通用迁移规则，迁移前请自行停止相关应用。" = "Size and status are detected automatically. Saving only updates the item; it does not move files. Custom directories use general migration rules. Stop related apps before migrating.";
+
+"请填写项目名称和完整的数据目录。" = "Enter an item name and a full data directory path.";
+
+"该数据目录已在项目列表中。" = "This data directory is already in the item list.";
+
+"请选择存在的数据目录。" = "Choose an existing data directory.";
+
+"%@（%@，PID %@；%@）" = "%@ (%@, PID %@; %@)";
+
+"%@（PID %@；%@）" = "%@ (PID %@; %@)";
+
+"工作目录位于迁移目录内" = "Working directory is inside the migration source";
+
+"包管理任务正在运行" = "A package-management task is running";
+
+"打开了迁移目录中的文件" = "Files in the migration source are open";
+
+"程序位于迁移目录内" = "The running executable is inside the migration source";
+
+"相关开发或后台任务正在运行" = "A related development or background task is running";
+
+"正在执行迁移" = "Migration in Progress";
+
+"迁移结果" = "Migration Result";
+
+"原因与处理建议" = "Cause and Suggested Action";
+
+"请处理以上问题后重新检查。结果会保留在此页面，不会自动关闭占用应用或自动重试。" = "Resolve the issues above, then check again. This page keeps the result visible. Blocking apps will not be closed automatically, and migration will not retry automatically.";
+
+"重新检查" = "Check Again";
+
+"Xcode 开发数据" = "Xcode Development Data";
+
+"整体迁移 Xcode 开发数据，包含构建缓存、归档、设备支持和用户配置，保留原路径；请先结束构建、调试任务并退出 Xcode。" = "Move the complete Xcode development data folder, including build caches, archives, device support, and user configuration, while preserving its original path. Stop builds and debugging, and quit Xcode first.";
+
+"迁移…" = "Migrate…";
+
+"迁移设置" = "Migration Setup";
+
+"选择项目后点击“迁移…”，在弹窗中设置并检视方案。" = "Select projects, then click Migrate… to configure and review the plan in a dialog.";
+
+"未发现支持的内置数据。可检查应用是否安装，或使用高级自定义迁移。" = "No supported internal data found. Check whether the app is installed, or use advanced custom migration.";
+
+"恢复检查已取消。" = "Recovery check cancelled.";
+
+"正在恢复到内置磁盘" = "Restoring to Internal Disk";
+
+"恢复结果" = "Recovery Result";
+
+"恢复到内置磁盘" = "Restore to Internal Disk";
+
+"正在检查恢复条件" = "Checking recovery conditions";
+
+"继续恢复" = "Resume Recovery";
+
+"暂停恢复" = "Pause Recovery";
+
+"取消恢复" = "Cancel Recovery";
+
+"恢复完成" = "Recovery Complete";
+
+"恢复未完成" = "Recovery Incomplete";
+
+"请查看操作日志确认恢复状态。" = "Check the operation log for recovery status.";
+
+"从外置当前数据恢复，包含迁移后的修改；不使用旧备份覆盖。先复制并校验内置副本，再将原路径链接切换为真实目录。外置数据及迁移前备份均保留。" = "Restore the current external data, including changes made after migration. Copy and verify the internal data before replacing the original link with a real directory. Keep both external data and the pre-migration backup.";
+
+"恢复前请保存工作并停止相关任务。检查会核对磁盘身份、原路径链接、实际占用及当前数据；执行前仍会复核。" = "Save your work and stop related tasks first. The check verifies disk identity, the original link, active processes and current data. These checks run again before execution.";
+
+"当前数据：%@；文件与链接：%@" = "Current data: %@; files and links: %@";
+
+"内置至少需要 %@；当前可用 %@" = "Internal space required: %@; available: %@";
+
+"恢复检查通过" = "Recovery checks passed";
+
+"我已保存工作并停止相关任务，确认恢复到内置磁盘并保留外置副本。" = "I have saved my work and stopped related tasks. Restore to the internal disk and keep external copies.";
+
+"检查恢复条件" = "Check Recovery Conditions";
+
+"开始恢复" = "Start Recovery";
+
+"外置当前数据：%@" = "Current external data: %@";
+
+"内置恢复位置：%@" = "Internal recovery location: %@";
+
+"保留的迁移前备份：%@" = "Preserved pre-migration backup: %@";
+
+"恢复百分比为阶段估算；内置副本校验及原路径切换完成后才显示完成。" = "Recovery progress is estimated by stage. Completion requires internal verification and switching the original path.";
+
+"无法从磁盘授权创建目录访问权限，请重新授权磁盘。" = "Could not derive directory access from the disk grant. Authorize the disk again.";
+
+"请选择磁盘根目录进行授权。" = "Select the root directory of the disk.";
+
+"授权磁盘" = "Authorize Disk";
+
+"允许 Maco 持久访问此磁盘及其子目录，用于迁移和恢复，避免逐个目录授权。系统隐私与受保护目录限制仍然生效。" = "Allow Maco persistent access to this disk and its subdirectories for migration and recovery, avoiding repeated folder prompts. System privacy and protected-directory restrictions still apply.";
+
+"磁盘授权…" = "Disk Access…";
+
+"按磁盘授权" = "Authorize by Disk";
+
+"一次授权磁盘根目录，迁移、恢复及扫描复用子目录权限。不会移动或删除数据；系统隐私限制仍然生效。" = "Authorize a disk root once and reuse access for migration, recovery and scanning. No data is moved or deleted. System privacy restrictions still apply.";
+
+"授权内置磁盘根目录（/）" = "Authorize Internal Disk Root (/)";
+
+"授权外置磁盘：%@" = "Authorize External Disk: %@";
+
+"核对内置空间" = "Check Internal Disk Space";
+
+"外置数据待迁回" = "External Data Ready to Restore";
+
+"外置 SDK 恢复位置无效。" = "Invalid external SDK recovery location.";
+
+"内置 SDK 位置已存在或外置来源无效。" = "The internal SDK location already exists or the external source is invalid.";
+
+"内置磁盘不可写。" = "The internal disk is not writable.";
+
+"已有外置 SDK，尚未迁回；外置原数据将保留。" = "Existing external SDK, not yet restored. The external original will be kept.";
+
+"SDK 已迁回内置目录并更新终端 SDK 路径；外置原数据保留，请重新打开终端和 IDE。" = "SDK restored internally and terminal SDK paths updated. External data is retained. Reopen terminals and IDEs.";
+
+"请从检查点继续 SDK 恢复；现有副本会保留。" = "Resume SDK recovery from its checkpoint. Existing copies will be kept.";
+
+"终端配置是符号链接，请手动核对 SDK 路径。" = "The shell configuration is a symbolic link. Review its SDK path manually.";
+
+"无法读取终端 SDK 配置。" = "Cannot read the terminal SDK configuration.";
+
+"终端配置已变化，请重新检查。" = "Shell configuration changed. Check again.";
+
+"迁回内置磁盘…" = "Restore to Internal Disk…";
+
+"将已有外置 SDK 复制并校验到标准内置位置，保留外置原数据；备份并更新终端 SDK 路径。请重新打开终端和 IDE，项目内单独指定的 SDK 路径需另行核对。" = "Copy and verify the existing external SDK into the standard internal location, retaining external data. Back up and update terminal SDK paths. Reopen terminals and IDEs. Project-specific SDK paths require separate review.";
+
+"配置备份位置：%@" = "Configuration backup: %@";
+
+"SDK 的 adb 程序不可用。" = "The SDK adb executable is unavailable.";
+
+"停止 ADB 服务超时，请手动处理。" = "Stopping ADB timed out. Resolve it manually.";
+
+"停止 ADB 服务失败，请手动处理。" = "Could not stop ADB. Resolve it manually.";
+
+"停止 ADB 会断开设备调试连接，不会删除模拟器或设备数据。" = "Stopping ADB disconnects device debugging sessions. It does not delete emulator or device data.";
+
+"停止 ADB 服务并重新检查" = "Stop ADB and Check Again";
+
+"SDK 配置备份位置发生变化。" = "The SDK configuration backup location changed.";
+
+"更新 SDK 路径配置" = "Update SDK Path Configuration";
+
+"迁移目录映射位置无效。" = "Invalid migration directory map location.";
+
+"更新目录映射" = "Update Directory Map";
+
+"没有可更新的已授权迁移目录。" = "No authorized migration directories are available to update.";
+
+"目录映射已更新：%@" = "Directory map updated: %@";
+
+"（推荐）" = " (Recommended)";
+
+"VS Code 数据" = "VS Code Data";
+
+"整体迁移 ~/.vscode，包含扩展、CLI、agent-plugins 和目录内配置，保留原路径；开始前请退出 VS Code 并停止相关任务。" = "Move the entire ~/.vscode directory, including extensions, CLI, agent-plugins and local configuration, keeping the original path. Quit VS Code and stop related tasks first.";
+
+"Android 开发数据" = "Android Development Data";
+"整体迁移 ~/Library/Android，包含 SDK 及目录内开发数据，保留原路径；~/.android 用户数据仍单独管理。请先停止下载、构建和设备调试并退出 Android Studio。" = "Move all of ~/Library/Android, including the SDK and development data within it, preserving the original path. User data in ~/.android remains separate. Stop downloads, builds, and device debugging, and quit Android Studio first.";
+
+"Android 用户数据" = "Android User Data";
+"整体迁移 ~/.android，包含 AVD、设备调试密钥及目录内配置，保留原路径；请先关闭模拟器、停止 ADB 和相关任务并退出 Android Studio。" = "Move all of ~/.android, including AVDs, device debugging keys, and configuration within it, preserving the original path. Close emulators, stop ADB and related tasks, and quit Android Studio first.";
+
+"用户缓存" = "User Cache";
+"整体迁移 ~/.cache，包含 Hugging Face 及目录内其他应用缓存，保留原路径和符号链接；请先停止下载、训练、推理及使用这些缓存的应用和任务。迁移后重开应用，外置盘需保持连接。" = "Move all of ~/.cache, including Hugging Face and other application caches, preserving the original path and symbolic links. Stop downloads, training, inference, and apps or tasks using these caches first. Reopen apps afterward and keep the external disk connected.";
+
+"Apple 开发数据" = "Apple Development Data";
+"整体迁移 ~/Library/Developer，包含 Xcode、CoreSimulator 及目录内其他开发数据，保留原路径和符号链接；请先关闭模拟器、结束构建和调试任务并退出 Xcode。已挂载卷不会作为普通文件复制。" = "Move all of ~/Library/Developer, including Xcode, CoreSimulator, and other development data within it, preserving the original path and symbolic links. Close simulators, stop builds and debugging, and quit Xcode first. Mounted volumes are not copied as ordinary files.";
+
+"项目策略" = "Project Policies";
+
+"项目策略…" = "Project Policies…";
+
+"策略控制项目识别与启用状态。升级保留自定义项目；导入按标识合并，未列出的本地项目保留。适配器安全规则由软件维护。" = "Policies control discovery and enabled projects. Upgrades preserve custom projects. Imports merge by ID and retain unlisted local projects. Adapter safety rules are maintained by Maco.";
+
+"检视导入变更" = "Review Import Changes";
+
+"没有需要应用的变更。" = "No changes to apply.";
+
+"导入只修改配置，不授予目录权限、不移动或删除文件。新目录如未授权，请在项目列表修改目录并完成本机授权。" = "Import only changes configuration. It grants no directory access and moves or deletes no files. For an unauthorized new directory, edit it in the project list and grant access on this Mac.";
+
+"内置识别策略" = "Built-in Discovery Policies";
+
+"自定义项目" = "Custom Projects";
+
+"取消导入" = "Cancel Import";
+
+"应用策略" = "Apply Policies";
+
+"导入策略…" = "Import Policies…";
+
+"导出策略…" = "Export Policies…";
+
+"恢复上次配置" = "Restore Previous Configuration";
+
+"策略已导出，不包含目录授权和迁移历史。" = "Policies exported without directory permissions or migration history.";
+
+"策略已合并。导入的目录需要本机授权，不会自动迁移文件。" = "Policies merged. Imported directories require local authorization. No files are migrated automatically.";
+
+"已恢复上一次策略配置，未更改数据文件。" = "Previous policy configuration restored. Data files were not changed.";
+
+"项目策略标识无效。" = "Invalid project policy ID.";
+
+"项目策略已变化，请重新导入并检视。" = "Policies have changed. Import and review them again.";
+
+"没有可恢复的策略备份。" = "No previous policy backup is available.";
+
+"项目策略文件过大（最大 4 MB）。" = "The policy file is too large (maximum 4 MB).";
+
+"项目策略格式错误，请检查 JSON 和 schemaVersion。" = "Invalid policy format. Check the JSON and schemaVersion.";
+
+"此策略版本暂不支持，请升级 Maco 后重试。" = "This policy version is unsupported. Upgrade Maco and try again.";
+
+"项目策略格式错误，请检查字段类型、项目标识和路径。" = "Invalid policy format. Check field types, project IDs, and paths.";
+
+"项目策略包含未知适配器、重复标识或过多项目。" = "Policies contain unknown adapters, duplicate IDs, or too many projects.";
+
+"项目策略目录或名称无效，或同一目录被重复配置。" = "A policy path or name is invalid, or a directory is configured more than once.";
+
+"项目策略的替换标识无效。" = "Invalid policy replacement ID.";
+
+"停用" = "Disabled";
+
+"方案已就绪" = "Plan Ready";
+
+"等待处理" = "Needs Attention";
+
+"已中断" = "Interrupted";
+
+"Docker 备份已就绪，请在官方设置完成迁移；后续项目尚未执行。" = "Docker backup is ready. Complete the move in official settings; later projects have not started.";
+
+"当前项目仍需验证应用或处理原件清理，后续项目尚未执行。" = "This project still requires app verification or original-data cleanup; later projects have not started.";
+
+"上次操作已中断。已有事务请从记录与恢复继续；待执行项目需重新检查方案。" = "The previous operation was interrupted. Resume existing transactions in History and Recovery; check pending projects again before starting.";
+
+"批量任务队列" = "Batch Queue";
+
+"已完成 %d/%d 个项目" = "Completed %d/%d projects";
+
+"批次百分比按项目数量和当前项目阶段估算。" = "Batch percentage is estimated from the project count and the current project stage.";
+
+"全选可迁移项目" = "Select All Migratable";
+
+"清空选择" = "Clear Selection";
+
+"选择迁移项目" = "Select Migration Project";
+
+"查看批量迁移结果" = "View Batch Results";
+
+"批量迁移 %d 项…" = "Migrate %d Projects…";
+
+"批量迁移已完成" = "Batch Migration Completed";
+
+"批次已完成 %d/%d 个项目；需处理的项目见队列，其余待执行项目尚未开始。" = "Batch completed %d/%d projects. Check the queue for projects needing attention; pending projects have not started.";
+
+"压缩文件名编码发生冲突，请改用直接迁移。" = "Archive filename encoding conflicts with existing names. Use direct transfer.";
+
+"预期 %d 个条目，实际 %d 个条目。缺失路径（最多 8 项）：%@" = "Expected %d entries, found %d. Missing paths (up to 8): %@";
+
+"仅可清理已安全回滚任务的压缩文件。" = "Only archives of safely rolled-back tasks can be cleaned.";
+
+"清理失败压缩包" = "Clean Failed Archives";
+
+"已清理 %d 个失败任务的压缩文件；备份和运行数据保留。" = "Cleaned archives from %d failed tasks. Backups and running data are retained.";
+
+"详细" = "Details";
+
+"S 型排列 · 向下滚动查看" = "S-shaped layout · Scroll down for more";
+
+"查看全部任务" = "View all tasks";
+
+"显示模式" = "Display mode";
+
+"任务详情" = "Task details";
+
+"目标位置：%@" = "Destination: %@";
+
+"任务标识：%@" = "Task ID: %@";
+
+"系统繁忙，暂不运行性能测试；保留默认安全策略。" = "The system is busy. Performance testing is deferred; default safety limits remain in use.";
+
+"性能测试需要每块磁盘至少 256 MiB 可用空间。" = "Performance testing requires at least 256 MiB free on each disk.";
+
+"磁盘性能测试超时，已清理测试文件；可使用默认策略。" = "Disk performance testing timed out. Temporary files were cleaned up; default limits remain available.";
+
+"正在测试 CPU 性能" = "Testing CPU performance";
+
+"正在测试内存性能" = "Testing memory performance";
+
+"正在测试来源磁盘性能" = "Testing source disk performance";
+
+"正在测试目标磁盘性能" = "Testing destination disk performance";
+
+"压缩 %d 线程 · 复制 %d 并发 · CPU 约 %@ 核 · 内存上限 %@ · I/O %@/s" = "Compression: %d threads · Copy: %d workers · CPU: about %@ cores · Memory limit: %@ · I/O: %@/s";
+
+"磁盘吞吐或小文件同步较慢，降低复制并发以减少争抢。" = "Disk throughput or small-file synchronization is slower; fewer copy workers reduce contention.";
+
+"根据磁盘读写及 CPU 并行测试选择有限并发。" = "Bounded concurrency is selected using disk I/O and CPU scaling measurements.";
+
+"海量小文件优先推荐 7z 分包，减少直接复制的元数据开销。" = "For many small files, split 7z archives are recommended to reduce copy metadata overhead.";
+
+"批量项目顺序提交；项目内并发共享总资源预算，内存或温度压力出现时自动让步。" = "Batch items commit in sequence. Workers share an aggregate budget and yield under memory or thermal pressure.";
+
+"性能测试未返回有效数据，保留默认策略。" = "Performance testing did not return valid data. Default limits remain in use.";
+
+"所选项目跨多个磁盘，使用默认策略；可分组后分别测试性能。" = "Selected items span multiple disks. Default limits apply; test each disk group separately.";
+
+"性能测试未完成，保留默认安全策略。" = "Performance testing did not complete. Default safety limits remain in use.";
+
+"7-Zip 使用 %d 个线程，分包直接写到外置磁盘，内置磁盘不暂存压缩包。" = "7-Zip uses %d threads and writes volumes directly to the external disk without internal archive staging.";
+
+"最多 %d 个文件并发复制，共享总资源预算；完成后独立校验。" = "Copy up to %d files concurrently within one aggregate budget, followed by independent verification.";
+
+"按已检视的线程策略分包压缩到外置盘，再解包校验；适合海量小文件。" = "Compress volumes on the external disk using the reviewed thread policy, then extract and verify. Suitable for many small files.";
+
+"性能自适应策略" = "Adaptive performance strategy";
+
+"尚无可用测试结果，使用默认安全策略。" = "No usable measurements yet. Default safety limits apply.";
+
+"来源读取 %@/s · 目标写入 %@/s · 目标读取 %@/s" = "Source read: %@/s · Destination write: %@/s · Destination read: %@/s";
+
+"CPU 单线程 %@/s · 并行 %@/s · 内存复制 %@/s" = "CPU single-thread hash: %@/s · Parallel hash: %@/s · Memory copy: %@/s";
+
+"测试时间：%@（结果缓存 30 分钟）" = "Measured: %@ (cached for 30 minutes)";
+
+"短时测试在已授权的来源父目录和目标目录各写入最多 64 MiB 临时文件，结束或取消时清理；不读取应用文件。结果为估计，运行中仍检查内存和温度压力。" = "Short tests write up to 64 MiB of temporary files in the authorized source parent and destination, then clean up on completion or cancellation. App files are not read. Measurements are estimates; runtime pressure checks remain active.";
+
+"重新测试性能" = "Retest performance";
+
+"默认策略为单任务、单线程、2 GiB 内存和 256 MiB/s I/O；性能测试后在向导确认自适应线程、分包及总资源上限。" = "Defaults use one task, one thread, 2 GiB memory and 256 MiB/s I/O. Review adaptive threads, archive volumes and aggregate limits in the wizard after testing.";
+
+"内存警告时降低 CPU 和读写速率，保留已确认的内存上限；严重内存或温度压力仍安全停止。" = "Memory warnings reduce CPU and I/O rates while retaining the reviewed memory limit. Critical memory or thermal pressure still stops safely.";
+
+"迁移与恢复任务" = "Migration and restore tasks";
+
+"磁盘管理已锁定，其他功能仍可使用。" = "Disk management is locked. Other features remain available.";
+
+"显示任务窗口" = "Show task window";
+
+"检查中" = "Checking";
+
+"选择项目后点击“迁移…”，在独立窗口中设置并检视方案。" = "Select items, then click Migrate to configure and review the plan in a separate window.";
+
+"磁盘任务已在独立窗口打开，可继续使用其他清理功能。" = "A disk task is open in a separate window. Other cleanup features remain available.";
+
+"关闭窗口" = "Close window";
+
+"执行中关闭窗口只会隐藏任务，可从 Dock 或菜单栏重新打开。" = "Closing this window during execution only hides the task. Reopen it from the Dock or menu bar.";
+
+"系统拒绝读取进程信息，无法确认是否占用。" = "The system denied access to process information; directory usage could not be determined.";
+
+"进程文件句柄数量超过检查上限。" = "The process has more file descriptors than can be safely inspected.";
+
+"进程文件列表持续变化，重试后仍无法完整检查。" = "The descriptor list keeps changing and could not be fully inspected after retries.";
+
+"进程信息读取失败，无法确认是否占用。" = "Process information could not be read; directory usage could not be determined.";
+
+"已确认的目录占用：" = "Confirmed directory users:";
+
+"以下进程检查未完成，尚不能认定它们占用了迁移目录：" = "Inspection of these processes is incomplete; this does not confirm that they use the migration directory:";
+
+"系统保护可能限制句柄读取。请先保存相关应用中的工作，再重新检查；无需强制关闭系统服务。当前检查没有修改系统权限。" = "System protections may restrict descriptor access. Save your work in relevant apps and check again; do not force-quit system services. This check does not change system permissions.";
+
+"还有其他检查结果，请查看操作日志。" = "More results are available in the operation log.";
+
+"进程检查返回的数据无效，已停止操作。" = "Process inspection returned invalid data. The operation was stopped.";
+
+"未知进程" = "Unknown process";
+
+"进程占用检查（只读）" = "Process usage inspection (read only)";
+
+"正在检查进程信息，不会退出应用或移动数据。" = "Inspecting process information without quitting apps or moving data.";
+
+"已尝试检查 %@ 个进程" = "Attempted inspection of %@ processes";
+
+"本次检查未发现目录占用。" = "No directory users were found by this check.";
+
+"检查时间：%@" = "Checked: %@";
+
+"这是当前进程状态的快照，不代表迁移已获准。开始前仍会请求相关应用正常退出并重新检查，失败时不会移动原件。" = "This is a snapshot, not migration approval. Before starting, relevant apps are asked to quit normally and processes are checked again. Originals are not moved if that check fails.";
+
+"检查 %@ 的当前占用（只读）" = "Inspect current usage of %@ (read only)";
+
+"部分已验证的 Apple 系统服务私有句柄不可读取，作为诊断提示记录；实际目录占用、来源变化及数据校验仍会阻止迁移。" = "Some verified Apple system services have private handles that cannot be inspected. This is recorded as a diagnostic warning; actual source use, source changes, and verification failures still stop migration.";
+
+"正常停止 Xcode 与模拟器开发任务并重新检查" = "Stop Xcode and simulator development tasks normally, then check again";
+
+"此操作会请求 Xcode 和模拟器正常退出、关闭模拟器设备并向当前用户的 CoreSimulator 服务发送正常终止信号；不强制结束、不删除设备数据。" = "Requests Xcode and Simulator to quit normally, shuts down simulated devices, and sends a normal termination signal to the current user’s CoreSimulator services. It does not force quit or erase device data.";
+
+"正在正常停止开发任务，随后重新检查占用；不会移动数据。" = "Stopping development tasks normally, then checking source use. No data will be moved.";
+
+"此操作仅适用于 Apple 开发数据。" = "This action only applies to Apple developer data.";
+
+"开发应用未正常退出，请先保存工作后重试。" = "A development application did not quit normally. Save your work and try again.";
+
+"模拟器正常关闭超时，请手动退出后重试。" = "Simulator shutdown timed out. Quit it manually and try again.";
+
+"模拟器正常关闭失败，请检查 Xcode 的模拟器状态。" = "Simulator shutdown failed. Check the simulator status in Xcode.";
+
+"开发后台服务未能正常停止，请查看占用检查结果。" = "A development service could not stop normally. Check the process inspection results.";
+
+"进程占用诊断（可选）" = "Process diagnostics (optional)";
+
+"遇到占用提示时再使用；开始迁移前会自动重新检查。" = "Use this if migration reports files in use. Processes are checked again automatically before migration.";
+
+"检查项目" = "Project";
+
+"检查占用" = "Check usage";
+
+"开始迁移时，Maco 会先尝试正常结束占用应用和相关开发任务，再重新检查。无法安全结束的进程会显示名称、PID 和原因，不会强制杀死系统服务。" = "Before migration, Maco attempts to quit applications and development tasks using the source, then checks again. Processes it cannot safely stop are shown with their name, PID, and reason. System services are never force killed.";
+
+"逻辑容量：%@" = "Logical size: %@";
+
+"合计逻辑容量：%@" = "Total logical size: %@";
+
+"已知逻辑容量：%@（仍有项目待统计）" = "Known logical size: %@ (some projects are still being measured)";
+
+"容量待统计" = "Size pending";
+
+"程序" = "Application";
+
+"当前占盘" = "Disk usage";
+
+"文件与链接" = "Files and links";
+
+"容量状态" = "Size status";
+
+"完整统计" = "Fully measured";
+
+"来源目录" = "Source directory";
+
+"步骤" = "Step";
+
+"执行方案" = "Method";
+
+"点击项目行查看该项目的执行步骤。" = "Select a project row to review its execution steps.";
+
+"启用状态" = "Enabled status";
+
+"上次执行时间" = "Last run";
+
+"尚未执行" = "Never run";
+
+"任务需要勾选启用才会定时执行；新任务默认关闭。“立即运行”不改变启用状态。" = "Select the task checkbox to enable scheduled runs. New tasks are disabled by default. Run Now does not enable scheduling.";
+
+"执行方式" = "Run type";
+
+"手动运行" = "Manual run";
+
+"定时运行" = "Scheduled run";
+
+"历史记录" = "Historical record";
+
+"顺序" = "Order";
+
+"请处理未解除的问题后重新检查。结果会保留在此页面，不会自动重复结束进程或重试迁移。" = "Resolve the remaining issues, then check again. This page keeps the result visible. Maco will not repeatedly stop processes or retry migration automatically.";
+
+"缩小流程图" = "Zoom out workflow";
+
+"放大流程图" = "Zoom in workflow";
+
+"拖拽画布移动 · 双指缩放 · 滚动查看全部阶段" = "Drag to pan · Pinch to zoom · Scroll through all stages";
+
+"创建运行副本（优先 APFS 克隆）" = "Create runtime copy (prefer APFS clone)";
+
+"正在创建外置运行副本（优先 APFS 克隆）" = "Creating external runtime copy (prefer APFS clone)";
+
+"压缩分包保留，只解包一次；运行副本优先使用 APFS 写时复制，不支持时自动普通复制。空间检查按普通复制预留。" = "Keep the archives and extract once. Prefer APFS copy-on-write for the runtime tree, falling back to a regular copy. Reserve enough space for the fallback.";
+
+"只跨盘传输或解包一次，再用 APFS 写时复制创建运行副本；备份和运行数据各自修改互不影响，仍执行校验和失败恢复。" = "Transfer across disks or extract once, then prefer APFS copy-on-write for the runtime tree. Changes to either tree do not affect the other. Verification and recovery remain enabled.";
+
+"复位" = "Reset";
+
+"正在处理" = "Processing";
+
+"未完成，请查看原因" = "Incomplete; see the reason";
+
+"尚未开始" = "Not started";
+
+"进度暂无法估计" = "Progress not yet measurable";
+
+"任务进度" = "Task progress";
+
+"方案检查进度" = "Plan check progress";
+
+"批次进度" = "Batch progress";
+
+"已处理 %@ 个分包" = "Processed %@ archive parts";
+
+"正在创建：%@" = "Creating: %@";
+
+"等待分包生成" = "Waiting for archive output";
+
+"正在读取：%@" = "Reading: %@";
+
+"正在读取分包，等待当前文件信息" = "Reading archive; waiting for current part details";
+
+"正在迁移：%@" = "Transferring: %@";
+
+"第 %@ / %@ 包" = "Part %@ of %@";
+
+"第 %@ 包" = "Part %@";
+
+"已生成 %@ 包" = "%@ parts created";
+
+"读取位置：%@" = "Read position: %@";
+
+"当前包大小：%@" = "Current part size: %@";
+
+"已迁移：%@" = "Transferred: %@";
+
+"最近处理：%@" = "Last processed: %@";
+
+"分包可能重复读取；包号不代表总进度。" = "Parts may be read again. The part number is not overall progress.";
+
+"开发调试" = "Developer debugging";
+
+
+
+"开发" = "Develop";
+
+
+
+
+
+"显示组件名称" = "Show component names";
+"在组件右上角显示名称，方便定位界面问题。" = "Show names at the top-right of components to help identify UI issues.";
+
+"清理失败任务残留" = "Clean failed migration residue";
+
+"已回收并归档 %d 个失败任务；来源为链接、保留原件或无法确认的任务已跳过。" = "Recycled and archived %d failed tasks; linked sources, retained originals and uncertain tasks were skipped.";
+
+"统计容量并检查文件读取权限" = "Measure size and check file read access";
+
+"后台迁移任务" = "Background migrations";
+
+"只读" = "Read only";
+
+"实时进度暂未更新" = "Live progress unavailable";
+
+"每 2 秒自动更新；仅查看，不会暂停、取消、重试或修改迁移任务。" = "Refreshes every 2 seconds. Viewing only: tasks are never paused, cancelled, retried or modified.";
+
+"隐藏已结束任务" = "Hide finished tasks";
+
+"当前阶段" = "Current stage";
+
+"存储大小" = "Storage size";
+
+"暂无后台迁移任务" = "No background migration tasks";
+
+"本阶段已处理：%@ · %@ 个文件" = "This stage: %@ processed · %@ files";
+
+"目标目录" = "Destination directory";
+
+"任务编号" = "Task ID";
+
+"开始时间" = "Started";
+
+"内置原件" = "Internal original";
+
+"已释放内置原件" = "Internal original released";
+
+"内置原件保留" = "Internal original retained";
+
+"最近任务更新" = "Latest task update";
+
+"近期没有实时进度，任务可能正在等待或已经中断；此页面不会自动恢复任务。" = "No recent live progress. The task may be waiting or interrupted; this page never resumes tasks automatically.";
+
+"任务说明与结果" = "Task details and result";
+
+"迁移阶段" = "Migration stages";
+
+"关闭查看窗口" = "Close viewer";
+
+"窗口" = "Window";
+
+/* Xcode location guide */
+"Xcode 官方路径设置指南" = "Xcode Location Settings Guide";
+"DerivedData 和 Archives 可优先使用 Xcode 自带的位置设置，减少对目录链接的依赖。" = "Prefer Xcode’s built-in location settings for DerivedData and Archives.";
+"准备：连接外置磁盘，结束构建与归档，然后打开 Xcode → Settings（旧版本为 Preferences）→ Locations。" = "Connect the external disk and finish builds and archiving. Open Xcode → Settings (Preferences in older versions) → Locations.";
+"将 Derived Data 设为 Custom，用文件夹按钮选择外置目录，例如 /Volumes/WD_BLACK/Xcode/DerivedData。重新构建项目，确认该目录产生新文件。" = "Set Derived Data to Custom and use the folder button to choose an external directory, such as /Volumes/WD_BLACK/Xcode/DerivedData. Build again and confirm new files appear there.";
+"这是可重建的索引与构建产物。修改设置不会自动搬走旧数据；确认新位置可用后，再清理旧缓存，首次构建会重新生成。" = "These indexes and build products can be regenerated. Changing the setting does not move existing data. Verify the new location before clearing the old cache; the next build will recreate it.";
+"将 Archives 设为 Custom，选择外置目录，例如 /Volumes/WD_BLACK/Xcode/Archives。旧归档需另行复制，保留日期目录结构；不要把归档当作可重建缓存删除。" = "Set Archives to Custom and choose an external directory, such as /Volumes/WD_BLACK/Xcode/Archives. Copy existing archives separately, preserving date folders. Archives are not disposable build caches.";
+"在 Window → Organizer 中验证旧归档可见，并打开 .xcarchive 检查包与 dSYM；再创建一次新归档，确认写入新位置后才处理原件。" = "Check existing archives in Window → Organizer and inspect the app and dSYM inside each .xcarchive. Create a new archive and confirm its destination before removing originals.";
+"撤销：在 Locations 中选择 Default。外置磁盘未连接时先恢复可用路径。项目或命令行的显式构建参数可能覆盖全局位置，需分别验证。" = "To revert, select Default in Locations. Use an available location when the external disk is disconnected. Explicit project or command-line build settings may override global locations; verify those separately.";
+"本指南只适用于这两个 Xcode 位置，不代表整个 Library/Developer 或 CoreSimulator 目录都适合迁移。" = "This guide covers only these two Xcode locations. It does not imply that the entire Library/Developer or CoreSimulator directory can be relocated.";
+"查看 Apple 官方说明" = "Read Apple’s documentation";
+
+/* Apple Developer copy and validation */
+"文件迁移已验证，内置原件保留；请重新打开 Xcode，验证项目构建和模拟器后再确认清理。" = "Files verified; internal originals retained. Reopen Xcode and verify project builds and Simulator before confirming cleanup.";
+"Xcode 与模拟器验证通过，清理内置原件" = "Xcode and Simulator verified; clean up internal originals";
+"保留内置原件，等待用户验证 Xcode 项目构建与模拟器后单独确认清理。" = "Keep internal originals until the user verifies Xcode builds and Simulator and confirms cleanup separately.";
+"先正常退出 Xcode、Simulator 并停止相关开发任务。推荐 APFS 外置 SSD，使用原路径软链接；请先验证项目构建和模拟器，再确认清理内置原件。" = "Quit Xcode and Simulator and stop development tasks first. An external APFS SSD is recommended. Keep the original path via a symbolic link; verify builds and Simulator before confirming cleanup.";
+"使用 Xcode 前请连接外置磁盘。若原路径被其他数据占用，Maco 会停止操作，不会自动删除或覆盖该目录。" = "Connect the external disk before using Xcode. If other data occupies the original path, Maco stops without deleting or overwriting that directory.";
+
+"符号链接扩展属性复制失败：%@\n属性：%@（%@）。原始数据保留。" = "Could not copy symbolic-link metadata: %@\nAttribute: %@ (%@). Original data is retained.";
+
+/* Detailed file access diagnostics */
+"无法%@：%@\n原因：%@。原始数据保留。" = "Could not %@: %@\nReason: %@. Original data is retained.";
+"读取扩展属性失败：%@\n属性：%@（%@，errno=%d）。原始数据保留。" = "Could not read extended attributes: %@\nAttribute: %@ (%@, errno=%d). Original data is retained.";
+"读取文件位置元数据" = "read file location metadata";
+"读取文件内容" = "read file contents";
+"读取扩展属性" = "read extended attributes";
+
+"等待解锁" = "Waiting for unlock";
+"复制文件" = "copy file";
+"读取文件属性" = "read file metadata";
+"读取目录" = "read directory";
+"读取符号链接" = "read symbolic link";
+"文件迁移已验证，等待应用验证" = "Files verified; application validation required";
+"内置原件仍保留，尚未释放对应空间。完成应用验证后，请勾选确认，再开始清理。" = "The internal originals are retained and their space has not been released. Validate the application, then select the confirmation before cleaning up.";
+"我已按以上要求完成应用验证。" = "I have completed the application validation described above.";
+"查看迁移结果" = "View migration result";
+"清理内置原件失败：%@\n原因：%@。外置运行数据和备份保留，可修复后继续清理。" = "Unable to clean up internal originals: %@\nReason: %@. External running data and the backup are retained. Fix the issue to continue cleanup.";
+"目录仍有条目（最多 8 项）：%@。请停止写入该目录的程序后继续清理。" = "Directory entries remain (up to 8): %@. Stop applications writing to this directory before continuing cleanup.";
+"内置原件清理已中断，可继续清理。" = "Cleanup of internal originals was interrupted and can be continued.";
+"内置原件清理未完成" = "Internal original cleanup incomplete";
+"外置运行数据与独立备份继续保留。修复原因后可继续清理剩余内置原件，无需重新迁移。" = "The external running data and independent backup are retained. After resolving the issue, continue cleaning up the remaining internal originals without migrating again.";
+
+/* System overview storage volumes */
+"用户目录所在卷" = "Home volume";
+"接入、弹出或重命名磁盘后会自动更新。" = "Updates automatically when disks are connected, ejected, or renamed.";
+"磁盘与存储卷" = "Disks & Volumes";
+"暂时无法读取存储卷，请稍后刷新。" = "Storage volumes are currently unavailable. Refresh to try again.";
+"内置存储卷" = "Internal volume";
+"外置存储卷" = "External volume";
+"本地存储卷" = "Local volume";
+"磁盘已用空间" = "Used disk space";
+"总容量" = "Capacity";
+"已用空间" = "Used";
+"可用空间" = "Available";
+
+"读取速度" = "Read speed";
+
+"写入速度" = "Write speed";
+
+"采样中…" = "Sampling…";
+
+"整盘读写速度，包含该磁盘上的所有卷。" = "Whole-disk I/O, including all volumes on this disk.";
+
+"最近 5 分钟" = "Last 5 minutes";
+
+"暂无有效采样" = "No valid samples yet";
+
+"现在" = "Now";
+
+"%d 分钟前" = "%d min ago";
+
+"磁盘读写速度趋势" = "Disk read and write speed trend";
+
+"悬停或拖动曲线查看历史读写速度" = "Hover or drag over the chart to inspect past read and write speeds";
+
+"%d 秒前 · 读取 %@ · 写入 %@" = "%d s ago · Read %@ · Write %@";
+
+// AI allowance and balance cards.
+"AI 额度与余额" = "AI usage and balances";
+"刷新额度" = "Refresh usage";
+"记录时间" = "Recorded";
+"缓存时间" = "Cached";
+"更新时间" = "Updated";
+"官方页面" = "Official page";
+"记录余额…" = "Record balance…";
+"设置…" = "Settings…";
+"订阅额度当前不可用" = "Subscription allowance is currently unavailable";
+"服务未提供可显示的额度窗口。" = "The service did not provide any allowance windows.";
+"剩余 %.0f%%" = "%.0f%% remaining";
+"重置：%@" = "Resets: %@";
+"赠送余额：%@" = "Granted balance: %@";
+"充值余额：%@" = "Topped-up balance: %@";
+"余额不足或 API 当前不可用" = "Insufficient balance or API currently unavailable";
+"读取中…" = "Loading…";
+"使用本机 Codex 的 ChatGPT 登录账号读取订阅档位与额度。" = "Reads the plan and allowance from the ChatGPT account signed in to local Codex.";
+"配置 API Key 后读取官方余额，不发起模型调用。" = "Set an API key to read the official balance. No model requests are made.";
+"来源：本机 Codex；以账号实际返回的订阅窗口为准，与 API 余额分开。" = "Source: local Codex. Shows the allowance windows returned by the account, separate from API balance.";
+"OpenAI 暂无已核实的公开余额查询接口。此处仅记录官网核对值，不是实时余额，也不按订阅档位估算。" = "No public OpenAI balance endpoint has been verified. This is a manual record from the official site, not a live balance or a plan-based estimate.";
+"来源：DeepSeek 官方余额接口" = "Source: official DeepSeek balance API";
+"API Key 仅保存在本机钥匙串，并只发送到 api.deepseek.com。" = "The API key is stored only in the local Keychain and sent only to api.deepseek.com.";
+"已保存，输入新密钥以替换" = "Saved. Enter a new key to replace it";
+"移除本机密钥" = "Remove local key";
+"请先在 OpenAI 官方账单页核对余额，再记录美元金额。记录不会随 API 消耗自动扣减。" = "Check the official OpenAI billing page, then record the USD balance. This record does not decrease automatically with API usage.";
+"官方余额（USD）" = "Official balance (USD)";
+"ChatGPT 订阅额度" = "ChatGPT subscription usage";
+"OpenAI API 额度" = "OpenAI API balance";
+"DeepSeek 余额" = "DeepSeek balance";
+"%d 天窗口" = "%d-day window";
+"%d 小时窗口" = "%d-hour window";
+"%d 分钟窗口" = "%d-minute window";
+"订阅档位未提供" = "Plan not provided";
+"请输入有效的美元金额，记录时间不能晚于当前时间。" = "Enter a valid USD amount and a recording time no later than now.";
+"请先配置 DeepSeek API Key。" = "Configure a DeepSeek API key first.";
+"服务返回的额度数据格式无法识别。" = "The service returned an unrecognized usage data format.";
+"密钥无效或没有余额读取权限，请检查设置。" = "The key is invalid or cannot read the balance. Check your settings.";
+"查询过于频繁，请稍后刷新。" = "Too many requests. Refresh again later.";
+"额度查询失败，请检查网络后重试。" = "Could not retrieve usage. Check your network and try again.";
+"无法读写钥匙串，设置尚未保存。" = "Cannot access the Keychain. Settings have not been saved.";
+"未找到 Codex CLI，请先安装并使用 ChatGPT 账号登录。" = "Codex CLI was not found. Install it and sign in with your ChatGPT account.";
+"无法读取订阅额度，请确认本机 Codex 已使用 ChatGPT 账号登录。" = "Cannot read subscription usage. Make sure local Codex is signed in with your ChatGPT account.";
+"订阅额度查询超时，请稍后刷新。" = "The subscription usage request timed out. Refresh again later.";
+"额度记录无法保存，原文件已保留，请检查应用数据目录。" = "Could not save the balance record. The original file is preserved. Check the application data folder.";
+"本地额度记录无法读取，原文件已保留，本次刷新仅保留在内存中。" = "Cannot read local usage records. The original file is preserved. Refreshed values will remain in memory only.";
+"额度缓存保存失败，本次数据仅保留在内存中。" = "Could not save the usage cache. Current values remain in memory only.";
+
+// Automatic AI balance queries and background schedules.
+"自动查询 · 实验性" = "Automatic · Experimental";
+"配置 Dashboard 会话后自动读取 API 剩余余额。" = "Configure a Dashboard session to read the remaining API balance automatically.";
+"来源：OpenAI 账单后台 credit_grants（非公开接口）。会话失效或接口变更时保留缓存并提示，不以费用推算余额。" = "Source: OpenAI Dashboard credit_grants (undocumented). If the session expires or the endpoint changes, cached values are retained and an error is shown. Balance is never inferred from costs.";
+"使用 OpenAI Dashboard 的 sess- 会话凭据自动查询余额，普通 API Key 不适用。会话具有账号访问权限，仅存本机辅助进程的钥匙串，只发送到 api.openai.com。" = "Use an OpenAI Dashboard sess- credential to query the balance automatically. Regular API keys do not work. This session grants account access; it is stored only in the local helper’s Keychain and sent only to api.openai.com.";
+"已保存，输入新会话以替换" = "Saved. Enter a new session to replace it";
+"组织 ID（可选，org-…）" = "Organization ID (optional, org-…)";
+"在官方账单页面的开发者工具 → 网络中，找到成功的 credit_grants 请求，复制 Authorization 中 Bearer 后的 sess- 值；组织 ID 应与该请求一致，不填则使用会话默认组织。请勿粘贴 Cookie、JWT 或普通 API Key。" = "On the official billing page, open Developer Tools → Network and find a successful credit_grants request. Copy the sess- value after Bearer in Authorization. Use the same organization ID, or leave it blank for the session’s default organization. Do not paste cookies, JWTs, or regular API keys.";
+"打开 OpenAI 官方账单页" = "Open official OpenAI billing";
+"这是非公开接口，可能变更或过期；需要时请更新会话。Maco 不会提取浏览器 Cookie 或绕过验证。" = "This undocumented endpoint may change, and sessions may expire. Update the session when needed. Maco does not extract browser cookies or bypass verification.";
+"移除本机凭据" = "Remove local credential";
+"请先配置 OpenAI Dashboard 会话，普通 API Key 不能查询剩余余额。" = "Configure an OpenAI Dashboard session first. Regular API keys cannot read the remaining balance.";
+"OpenAI Dashboard 会话已过期或没有账单权限，请更新会话并确认组织。" = "The OpenAI Dashboard session expired or lacks billing access. Update the session and confirm the organization.";
+"OpenAI 账单接口不可用或已变更，已保留上次成功的余额。" = "The OpenAI billing endpoint is unavailable or has changed. The last successful balance is preserved.";
+"该额度正在查询，请稍后刷新或保存设置。" = "This allowance is being queried. Refresh or save settings again shortly.";
+"额度任务退出 Maco 后仍会执行；请先在概览的额度卡片设置凭据。失败保留缓存，不调用模型或自动充值。" = "Allowance tasks continue after Maco exits. Configure credentials in the Overview cards first. Failures retain cached values. No model calls or automatic top-ups are made.";
+"额度已更新 · %@" = "Allowance updated · %@";
+"本地额度缓存无法读取，原文件已保留，请检查应用数据目录。" = "Cannot read the local allowance cache. The original file is preserved. Check the application data folder.";
+
+// In-app OpenAI sign-in.
+"登录 OpenAI…" = "Sign in to OpenAI…";
+"重新登录 OpenAI…" = "Sign in to OpenAI again…";
+"切换 OpenAI 账号…" = "Switch OpenAI account…";
+"在 Maco 中登录 OpenAI 后自动读取 API 剩余余额。" = "Sign in to OpenAI in Maco to read the remaining API balance automatically.";
+"已连接 OpenAI。登录失效时，可在 Maco 内重新登录，无需复制会话。" = "Connected to OpenAI. If the login expires, sign in again in Maco. No session copying is needed.";
+"账单组织：%@" = "Billing organization: %@";
+"请先在 Maco 中登录 OpenAI，以自动读取 API 余额。" = "Sign in to OpenAI in Maco to read the API balance automatically.";
+"OpenAI 登录已失效或没有账单访问权限，请重新登录并确认组织。" = "The OpenAI login expired or lacks billing access. Sign in again and confirm the organization.";
+"OpenAI 网页未能加载，请检查网络后重试。" = "Could not load the OpenAI page. Check your network and try again.";
+"登录 OpenAI 并连接 API 余额" = "Sign in to OpenAI and connect API balance";
+"重新加载账单页" = "Reload billing page";
+"在下方官方网页完成登录和验证，余额加载后会自动连接，无需复制任何会话。" = "Complete sign-in and verification on the official website below. Maco connects automatically when the balance loads. No session copying is needed.";
+"正在验证余额并保存登录状态…" = "Verifying balance and saving the login…";
+"密码和验证码仅在网页登录中使用；登录状态用于后台定时查询。" = "Passwords and verification codes stay in the website login. The connected session is used for scheduled balance queries.";
+"OpenAI 登录验证" = "OpenAI sign-in verification";
+
+// OpenAI browser local storage import.
+"导入浏览器登录…" = "Import browser login…";
+"导入浏览器登录" = "Import browser login";
+"选择已登录 OpenAI API 平台的浏览器资料。仅将 platform.openai.com 的本地存储导入 Maco，不访问密码库或 Cookie，不导入其他网站的数据。" = "Select the browser profile signed in to the OpenAI API platform. Only platform.openai.com local storage is imported into Maco. Password stores and cookies are not accessed, and other sites are not imported.";
+"导入将替换 Maco 中 OpenAI 网页的本地存储；源浏览器保持原样。有效登录需由官方网页和余额接口继续验证。" = "This replaces the OpenAI page’s local storage in Maco and leaves the source browser unchanged. The official website and balance endpoint must still validate the login.";
+"用户资料" = "Profile";
+"请先退出浏览器" = "Quit browser first";
+"可读取" = "Ready to read";
+"重新检测" = "Detect again";
+"导入 OpenAI 本地存储" = "Import OpenAI local storage";
+"未找到支持的浏览器资料；当前支持 Chrome、Edge、Brave、Arc、Chromium 和 Vivaldi。" = "No supported browser profiles found. Chrome, Edge, Brave, Arc, Chromium, and Vivaldi are supported.";
+"已导入 %d 项 OpenAI 本地存储，正在等待网页恢复登录。" = "Imported %d OpenAI local storage entries. Waiting for the website to restore the login.";
+"网页本地存储导入失败，原内容已恢复。" = "Could not import web local storage. The original contents were restored.";
+"网页本地存储导入失败，未能完整恢复 Maco 网页原内容；源浏览器未改变。" = "Could not import local storage or fully restore the previous Maco web contents. The source browser is unchanged.";
+"未找到所选浏览器资料，请重新检测。" = "The selected browser profile was not found. Detect profiles again.";
+"请先正常退出所选浏览器，再重新检测并导入，以读取已保存的登录状态。" = "Quit the selected browser normally, then detect and import again to read its saved login state.";
+"无法访问浏览器本地存储，请检查目录权限或系统的完全磁盘访问设置。" = "Cannot access browser local storage. Check folder permissions or Full Disk Access in System Settings.";
+"浏览器本地存储在读取期间发生变化，请退出浏览器后重试。" = "Browser local storage changed while being read. Quit the browser and try again.";
+"浏览器本地存储格式无法识别，未导入任何数据。" = "The browser storage format was not recognized. No data was imported.";
+"浏览器本地存储超过本次安全读取上限，请使用 Maco 内的网页登录。" = "Browser storage exceeds the safe import limit. Use the website sign-in inside Maco.";
+"所选资料没有 OpenAI Platform 本地存储，请先在该浏览器登录 API 平台。" = "This profile has no OpenAI Platform local storage. Sign in to the API platform in that browser first.";
+"浏览器存储读取组件缺失，请重新安装完整的 Maco。" = "The browser storage reader is missing. Reinstall the complete Maco application.";
+"读取浏览器本地存储超时，请退出浏览器后重试。" = "Reading browser storage timed out. Quit the browser and try again.";
+"浏览器导入辅助进程未连接，请重新打开 Maco 后重试。" = "The browser import helper is unavailable. Reopen Maco and try again.";
+
+/* Web management */
+"Web 管理" = "Web Management";
+"通过浏览器管理 Maco，并向 AI 分享有权限范围和有效期的技能地址。" = "Manage Maco in your browser and share scoped, expiring skill URLs with AI tools.";
+"开启 Web 后台服务" = "Enable background Web service";
+"允许局域网 IP 访问" = "Allow LAN IP access";
+"仅本机默认监听 127.0.0.1；局域网使用 HTTP，请只在可信网络分享短期令牌。" = "Local access listens on 127.0.0.1. LAN access uses HTTP; share short-lived tokens only on trusted networks.";
+"正在监听" = "Listening";
+"服务未运行" = "Service not running";
+"打开 Web 管理" = "Open Web Management";
+"网页中的 AI 技能页可创建、复制和撤销访问令牌。系统监控和定时任务在退出 Maco 后继续运行；迁移、恢复和清理使用原生引擎，请保持 Maco 打开。" = "Create, copy, and revoke access tokens on the AI skill page. Monitoring and scheduled tasks continue after Maco quits. Keep Maco open for native migration, restore, and cleanup operations.";
+
+/* Container management */
+"容器管理页面" = "Container management page";
+"容器" = "Containers";
+"空间分析" = "Storage analysis";
+"操作任务" = "Tasks";
+"搜索名称、项目、镜像或端口" = "Search names, projects, images or ports";
+"仅显示异常" = "Issues only";
+"容器环境" = "Container environment";
+"未发现连接" = "No connections found";
+"打开引擎" = "Open engine";
+"运行 / 总数" = "Running / Total";
+"诊断" = "Diagnostics";
+"容器详情" = "Container details";
+"详情与挂载" = "Details & Mounts";
+"搜索日志" = "Search logs";
+"最近 1000 行，自动刷新；日志可能包含业务敏感信息。" = "Last 1,000 lines, refreshed automatically. Logs may contain sensitive business data.";
+"暂无日志" = "No logs";
+"重启次数：%@" = "Restart count: %@";
+"分析空间" = "Analyze storage";
+"清理预览" = "Cleanup preview";
+"总数 %@ · 使用中 %@" = "Total %@ · Active %@";
+"预计可回收" = "Estimated reclaimable";
+"宿主磁盘映像" = "Host disk image";
+"逻辑大小" = "Logical size";
+"实际占盘" = "Allocated space";
+"磁盘映像位置通过引擎官方设置管理。" = "Manage the disk image location in the engine’s official settings.";
+"本版仅预览，不执行删除；所有数据卷保留。" = "Preview only in this version. Nothing is deleted; all volumes are retained.";
+"保留 %@ 个数据卷" = "Retaining %@ volumes";
+"暂无容器操作任务" = "No container tasks";
+"辅助程序已中断，请核对容器实际状态后重新操作；不会自动重放。" = "The helper was interrupted. Inspect actual container states before retrying. Operations are never replayed automatically.";
+"确认容器操作" = "Confirm container operation";
+"个容器" = "containers";
+"停止或重启会中断这些服务；数据卷和容器文件保留。操作会在后台执行，并逐项记录结果。" = "Stopping or restarting interrupts these services. Volumes and container files are retained. Work runs in the background with individual results.";
+"镜像" = "Images";
+"容器可写层" = "Container writable layers";
+"数据卷" = "Volumes";
+"%@ 个容器 · 更新时间 %@" = "%@ containers · Updated %@";
+"未识别到容器连接。请安装或打开 Docker Desktop / OrbStack。" = "No container connections found. Install or open Docker Desktop / OrbStack.";
+"请选择 1–50 个容器。" = "Select 1–50 containers.";
+"操作方案已失效，请刷新后重新选择。" = "The operation proposal expired. Refresh and select again.";
+"仅展示前 200 个容器，请使用容器工具管理更多对象。" = "Showing the first 200 containers. Use the container tool to manage additional objects.";
+"资源采样暂不可用，容器状态仍可查看。" = "Metrics are temporarily unavailable. Container states remain visible.";
+"容器详情暂不可用或状态已变化，基础列表仍可查看，请刷新重试。" = "Details are unavailable or container states changed. The basic list remains visible; refresh to retry.";
+"引擎可回收空间是估算值，共享镜像层不能重复相加；引擎释放空间不等于 Mac 立即释放相同空间。" = "Engine reclaimable space is an estimate. Shared layers must not be counted twice, and reclaimed engine space may not immediately become free host space.";
+"当前未读取到宿主磁盘映像，实际占盘暂不可用。" = "No host disk image was found. Allocated host space is unavailable.";
+"磁盘映像逻辑大小与实际占盘分开展示，均不等于引擎内数据总和。" = "Disk image logical size and allocated host space are shown separately; neither equals total engine data.";
+"内存不足导致进程被终止" = "Terminated because of insufficient memory";
+"健康检查未通过" = "Health check failed";
+"容器正在反复重启" = "Container is restarting repeatedly";
+"退出码 %@" = "Exit code %@";
+"累计重启 %@ 次" = "Restarted %@ times";
+
+// Keyboard shortcuts
+"快捷键" = "Keyboard Shortcuts";
+"打开日历" = "Open Calendar";
+"前往" = "Go";
+"无法注册全局快捷键，请重新打开 Maco。" = "Unable to register global shortcuts. Reopen Maco.";
+"快捷键 %@ 已被系统或其他应用占用，请更换。" = "The shortcut %@ is in use by macOS or another app. Choose another combination.";
+"快捷键配置版本不受支持。" = "Unsupported keyboard shortcut configuration version.";
+"快捷键配置无法读取，已使用默认值。原配置保留，可恢复默认后重新设置。" = "The shortcut configuration could not be read. Defaults are active; the original configuration is preserved. Restore defaults to reset it.";
+"请使用 Command 或 Control，加字母或数字；可同时按 Option、Shift。" = "Use Command or Control with a letter or number. You can also add Option and Shift.";
+"全局快捷键至少需要两个修饰键。" = "Global shortcuts require at least two modifier keys.";
+"此组合保留给系统、编辑或窗口操作，请更换。" = "This combination is reserved for system, editing, or window commands. Choose another.";
+"与“%@”的快捷键冲突，请更换。" = "This conflicts with the shortcut for “%@”. Choose another.";
+"点击快捷键后按下新的组合，立即生效并自动保存。" = "Click a shortcut and press a new combination. Changes apply immediately and save automatically.";
+"全局快捷键" = "Global Shortcuts";
+"Maco 运行时在其他应用中也可使用，无需辅助功能权限。" = "Available from other apps while Maco is running. No Accessibility permission is required.";
+"应用内导航" = "In-App Navigation";
+"⌘, 打开设置；⌘Q 退出。系统快捷键保持不变。" = "⌘, opens Settings; ⌘Q quits. Standard system shortcuts are preserved.";
+"恢复默认快捷键？" = "Restore default shortcuts?";
+"恢复所有默认快捷键？" = "Restore all default shortcuts?";
+"未设置" = "Not Set";
+"修改%@快捷键" = "Change shortcut for %@";
+"清除%@快捷键" = "Clear shortcut for %@";
+"清除快捷键" = "Clear Shortcut";
+"设置“%@”快捷键" = "Set Shortcut for “%@”";
+"按下 Command 或 Control 与字母／数字的组合，Esc 取消。全局快捷键至少使用两个修饰键。" = "Press Command or Control with a letter or number. Esc cancels. Global shortcuts require at least two modifier keys.";
+"按下新的快捷键" = "Press a new shortcut";
+
+"默认监听 127.0.0.1；管理员会话只允许本机。局域网 HTTP 明文传输令牌，敏感访问请使用 SSH 加密隧道。" = "Listens on 127.0.0.1 by default. Administrator sessions are local only. LAN HTTP exposes tokens in plaintext; use an encrypted SSH tunnel for sensitive access.";
+
+/* Quiet Utility UI */
+"一切井然有序" = "Everything in order";
+"工作台" = "Workspace";
+"工作空间" = "Your work";
+"更多工具" = "More tools";
+"应用与开发" = "Apps & Development";
+"日历与计划" = "Calendar & Plans";
+"网络与连接" = "Network & Connections";
+"搜索功能" = "Search features";
+"没有匹配的功能" = "No matching features";
+"规划中" = "Planned";
+"应用、开发环境、文件和系统工具集中管理。" = "Apps, development environments, files and system tools in one place.";
+"此功能正在规划，数据迁移与开发目录管理可在磁盘管理中使用。" = "This feature is planned. Manage application data and development directories in Disk Management.";
+"清楚了解文件、账号与后台服务的访问边界。" = "Understand access boundaries for files, accounts and background services.";
+"文件与目录" = "Files & directories";
+"账号与凭据" = "Accounts & credentials";
+"后台服务" = "Background service";
+"迁移、校验、恢复及清理只使用已授权目录；操作前检视来源与目标。" = "Migration, verification, restoration and cleanup use authorized directories. Review the source and destination before running.";
+"凭据保存在系统钥匙串，Web 令牌仅保存摘要；日志展示和复制均脱敏。" = "Credentials are stored in Keychain. Only Web token hashes are saved, and displayed or copied audit logs are redacted.";
+"定时任务由登录后台服务执行；可在系统设置的登录项中关闭。" = "Scheduled tasks run in the login background service, which can be disabled in System Settings.";
+"管理员会话仅限本机；局域网 HTTP 为明文，敏感远程访问请使用 SSH 隧道。" = "Administrator sessions are local only. LAN HTTP is unencrypted; use an SSH tunnel for sensitive remote access.";
+"当前负载" = "Current activity";
+"外置磁盘" = "External disks";
+"更多空间" = "More room";
+"空间建议" = "Storage insight";
+"让内置磁盘轻一点" = "Give your internal disk some room";
+"把空间留给重要的事" = "Make room for what matters";
+"外置磁盘已连接。先检视应用目录、磁盘格式与方案，再决定迁移。" = "An external disk is connected. Review application folders, disk format and the plan before migrating.";
+"查看可重建缓存，或连接外置磁盘后检视迁移方案。" = "Review rebuildable caches, or connect an external disk to review migration plans.";
+"检视清理建议" = "Review cleanup options";
+"检视迁移项目" = "Review migration items";
+"查看系统监控" = "View system monitor";
+"空间变化" = "Storage over time";
+"内置可用空间 · 近 7 天" = "Internal free space · Last 7 days";
+"开始记录空间变化" = "Recording storage history";
+"积累实际记录后显示趋势，不填充示例数据。" = "The trend appears after real samples accumulate. No sample data is inserted.";
+"每小时保留实际容量记录，最多保存近 7 天。" = "Stores actual hourly capacity readings for up to seven days.";
+"空间历史无法读取，原文件已保留；当前容量不受影响。" = "Storage history could not be read. The original file is retained; current capacity is unaffected.";
+"空间历史保存失败，当前容量不受影响。" = "Storage history could not be saved. Current capacity is unaffected.";
+"需要你关注" = "Needs your attention";
+"查看队列、进度与执行结果" = "View the queue, progress and results";
+"未连接外置磁盘" = "No external disk connected";
+"已连接 %d 个外置存储卷" = "%d external storage volumes connected";
+"订阅额度与 API 余额分开查看" = "View subscription limits separately from API balances";
+"内置与外置磁盘分别展示，实时观察负载和读写趋势。" = "Track load and read/write trends for internal and external disks separately.";
+"外观" = "Appearance";
+"浅色" = "Light";
+"深色" = "Dark";
+"立即生效，所有窗口使用同一外观。" = "Changes apply immediately across all windows.";
+"已加载容器" = "Loaded containers";
+"已选择容器" = "Selected containers";
+"当前环境" = "Current environment";
+"运行状态以表格为准" = "See the table for running status";
+"按项目管理容器，查看运行状态、日志和空间分析。" = "Manage containers by project and inspect status, logs and disk usage.";
+"新增任务" = "New task";
+"定时任务由后台服务执行，退出 Maco 后仍可继续。" = "Scheduled tasks run in the background, even after Maco quits.";
+"按任务与事件筛选，查看和复制的日志均脱敏。" = "Filter by task and event. Displayed and copied logs are redacted.";
+"日程、跨天泳道与节假日，在同一个月视图里。" = "Events, multi-day lanes and holidays in one month view.";
+"跨天任务以泳道呈现；日历与甘特图双向切换。" = "See multi-day tasks in lanes and switch between calendar and Gantt views.";
+"查看连通性、延迟与网络趋势，按配置组织监控目标。" = "Inspect connectivity, latency and network trends. Organize monitoring targets by profile.";
+"监控配置" = "Monitor profiles";
+"监控设置" = "Monitor settings";
+"返回监控" = "Back to monitoring";
+"检查完成后显示执行阶段。" = "Execution stages appear after the checks finish.";
+"内置可用" = "Internal free space";
+"外置可用" = "External free space";
+"已选择项目" = "Selected items";
+"关闭" = "Close";
+"异常" = "Issues";
+"重启" = "Restart";
+"启动" = "Start";
+"停止" = "Stop";
+"复制" = "Copy";
+"导出" = "Export";
+"内存" = "Memory";
+"端口" = "Ports";
+"日志" = "Logs";
+"构建缓存" = "Build cache";
+"确认执行" = "Confirm and run";
+
+/* Quiet Utility supplementary pages */
+"任务执行历史" = "Execution history";
+"先比较再确认处理" = "Compare before confirming changes";
+"全部任务" = "All tasks";
+"内容" = "Contents";
+"分别管理监控目标、告警规则、通知渠道与采样行为。" = "Manage targets, alert rules, notification channels, and sampling separately.";
+"创建后默认关闭；立即运行与启用调度是两个独立动作。" = "New tasks are disabled. Run now and enable scheduling are separate actions.";
+"变更内容" = "Changes";
+"大文件分析" = "Large file analysis";
+"定时任务" = "Scheduled tasks";
+"工具路径检查" = "Tool path inspection";
+"已下载视频" = "Downloaded videos";
+"已删除的任务" = "Deleted task";
+"已加载" = "Loaded";
+"已结束任务" = "Finished tasks";
+"序号" = "Order";
+"应用与数据关联" = "Application data mapping";
+"应用空间分析" = "Application storage analysis";
+"开发环境总览" = "Development environments";
+"手动运行与定时运行的结果将在这里分别记录。" = "Manual and scheduled executions are recorded separately here.";
+"执行结果" = "Result";
+"执行间隔" = "Run interval";
+"按目录检视空间分布" = "Inspect storage by directory";
+"文件" = "File";
+"新任务默认关闭" = "New tasks are disabled";
+"新增定时任务" = "New scheduled task";
+"未启用" = "Disabled";
+"未结束任务" = "Unfinished tasks";
+"查看环境与磁盘位置" = "Inspect environments and storage locations";
+"查看规划" = "View plans";
+"检视可迁移与可重建内容" = "Inspect movable and rebuildable data";
+"检视登录项与后台服务" = "Inspect login items and background services";
+"添加任务（默认关闭）" = "Add task (disabled)";
+"策略控制识别与启用状态；升级保留自定义项目。" = "Policies control discovery and enabled state. Upgrades preserve custom projects.";
+"类型或数据目录" = "Type or data directory";
+"系统服务概况" = "System services";
+"系统维护建议" = "System maintenance suggestions";
+"维护清理 CSV" = "Manage cleanup CSV";
+"编辑" = "Edit";
+"网络监控设置" = "Network monitoring settings";
+"网络设置页面" = "Network settings page";
+"耗时" = "Duration";
+"自动化页面" = "Automation page";
+"范围" = "Scope";
+"表格内容来自本机 CSV，可编辑并重新加载。" = "Tables load from local CSV files. Edit them and reload to apply changes.";
+"规划稿 · 尚未实现，不会扫描或更改数据。" = "Planned · Not implemented. No data is scanned or changed.";
+"规划能力" = "Planned capability";
+"解释影响范围后再操作" = "Explain the scope before making changes";
+"识别应用及其数据目录" = "Identify applications and their data directories";
+"请核对文件格式、错误位置与备份结果。" = "Review the file format, error location, and backup result.";
+"返回工具总览" = "Back to tools";
+"选择日历、时间与提醒，再保存到系统日历。" = "Choose a calendar, time, and alerts, then save to the system calendar.";
+"通知渠道" = "Notification channels";
+"重复文件检视" = "Duplicate file inspection";
+"导入按标识合并，未列出的本地项目保留。适配器安全规则由软件维护。" = "Imports merge by ID and retain unlisted local projects. Adapter safety rules are maintained by Maco.";
+"CSV 格式错误时会提示并备份原文件，再恢复默认配置；备份失败不会覆盖原文件。" = "Invalid CSV files are reported and backed up before defaults are restored. A failed backup never overwrites the original.";
+"结果与处理建议会保留，完成验证后再释放内置原件。" = "Results and guidance remain visible. Verify the application before releasing internal originals.";
+"容量和状态自动检测；保存不会移动文件。" = "Capacity and status are detected automatically. Saving does not move files.";
+"此页为规划设计，以下能力尚未实现。已支持的迁移、清理和监控可使用下方入口。" = "This is a planning page. The capabilities below are not implemented. Use the links below for existing migration, cleanup, and monitoring tools.";
+"仅处理以下选中的容器。" = "Only the selected containers below are affected.";
+"挂载目录" = "Mounts";
+"来源" = "Source";
+
+"磁盘与目录访问" = "Disk and directory access";
+
+"按磁盘复用子目录权限，减少重复授权。" = "Reuse access to subdirectories through disk-level authorization.";
+
+"失败残留检视" = "Review failed task remnants";
+
+"仅处理已回滚任务；无法确认安全的目录会跳过。" = "Only rolled-back tasks are considered. Directories that cannot be verified as safe are skipped.";
+
+"来源仍为链接、保留内置原件或无法确认的任务不会清理。执行时会重新检查，不处理已成功迁移的数据。" = "Tasks with linked sources, retained originals, or unverified state are skipped. Conditions are rechecked before cleanup; successful migrations are excluded.";
+
+"检视清理操作" = "Review cleanup";
+
+"永久删除可重建缓存；执行前请核对受影响目录。" = "Permanently deletes rebuildable caches. Review the affected directory before proceeding.";
+
+"清理完成" = "Cleanup completed";
+
+"可重建缓存清理已完成。实际释放空间以重新扫描和系统磁盘可用空间为准。" = "Rebuildable cache cleanup completed. Check the new scan and system free space for the actual space released.";

@@ -26,7 +26,14 @@ private final class PreviewDefaults: UserDefaults {
 private struct PreviewOverviewProvider: SystemOverviewProviding {
     func fetch() -> SystemOverview {
         SystemOverview(operatingSystem: "macOS 15.0", physicalMemory: 16_000_000_000,
-                       diskCapacity: 1_000_000_000_000, diskAvailable: 480_000_000_000)
+            volumes: [
+                StorageVolume(id: "internal", url: URL(fileURLWithPath: "/"), name: "Macintosh HD",
+                    isInternal: true, isReadOnly: false, format: "APFS",
+                    space: .init(capacity: 1_000_000_000_000, available: 480_000_000_000)),
+                StorageVolume(id: "external", url: URL(fileURLWithPath: "/Volumes/External SSD"), name: "External SSD",
+                    isInternal: false, isReadOnly: false, format: "APFS",
+                    space: .init(capacity: 2_000_000_000_000, available: 1_300_000_000_000))
+            ])
     }
 }
 

@@ -1,0 +1,54 @@
+slug,title,source,scope,page
+22-background-tasks,后台迁移任务,BackgroundMigrationTasksView,现有功能设计,05 · 磁盘与项目
+23-migration-history,记录与恢复,StorageMigrationView.history,现有功能设计,05 · 磁盘与项目
+24-project-editor,添加或修改项目,StorageMigrationView.projectEditor,现有功能设计,05 · 磁盘与项目
+25-project-policies,项目识别策略,MigrationProjectPolicyView,现有功能设计,05 · 磁盘与项目
+26-policy-import,检视策略变更,MigrationProjectPolicyView.preview,现有功能设计,05 · 磁盘与项目
+27-directory-access,磁盘与目录访问,DirectoryAccess / StorageMigrationView,现有功能设计,05 · 磁盘与项目
+28-performance,性能检测与传输策略,SystemPerformanceProbe / MigrationPerformancePolicy,现有功能设计,05 · 磁盘与项目
+29-archive-details,7z 分包 · 详细进度,MigrationArchiveTransfer / MigrationWorkflowView,现有功能设计,05 · 磁盘与项目
+30-release-original,验证工具后释放内置原件,MigrationTaskWindowController / StorageMigrationView,现有功能设计,05 · 磁盘与项目
+31-failed-cleanup,失败残留检视,StorageMigrationView.failedCleanup,现有功能设计,05 · 磁盘与项目
+32-space-plans,空间方案,SpaceReclaimView,现有功能设计,06 · 清理与日历
+33-cache-catalog,可重建缓存,RebuildableCacheView,现有功能设计,06 · 清理与日历
+34-wallpapers,macOS 视频壁纸,WallpaperCacheView,现有功能设计,06 · 清理与日历
+35-cleanup-confirm,检视清理操作,CleanupCommandViewModel / RebuildableCacheView,现有功能设计,06 · 清理与日历
+36-cleanup-result,清理结果,RebuildableCacheView / CleanupCommandViewModel,现有功能设计,06 · 清理与日历
+37-csv-invalid,CSV 配置格式错误,CleanupCSVViewModel / CleanupCSVRepository,现有功能设计,06 · 清理与日历
+38-calendar-settings,日历设置,CalendarSettingsView,现有功能设计,06 · 清理与日历
+39-event-editor,新建日程,NewCalendarEventView,现有功能设计,06 · 清理与日历
+40-day-detail,日期与日程详情,CalendarPanelView.agenda,现有功能设计,06 · 清理与日历
+41-container-projects,Compose 项目,ContainerManagementView.projectTable,现有功能设计,07 · 容器与自动化
+42-container-detail,容器详情与挂载,ContainerManagementView.detail,现有功能设计,07 · 容器与自动化
+43-container-logs,容器日志,ContainerManagementView.detail.logs,现有功能设计,07 · 容器与自动化
+44-container-space,容器空间分析,ContainerManagementView.spacePage,现有功能设计,07 · 容器与自动化
+45-container-jobs,容器操作任务,ContainerManagementView.jobsPage,现有功能设计,07 · 容器与自动化
+46-container-confirm,检视容器操作,ContainerManagementView.confirmation,现有功能设计,07 · 容器与自动化
+47-automation-editor,新增定时任务,AutomationView.creationForm,现有功能设计,07 · 容器与自动化
+48-automation-history,任务执行历史,AutomationView results / BackgroundScheduleStore,现有功能设计,07 · 容器与自动化
+49-ai-settings,DeepSeek 连接设置,AIUsageSettingsView,现有功能设计,08 · 账号与网络
+50-openai-login,登录 OpenAI,OpenAILoginWindow,现有功能设计,08 · 账号与网络
+51-browser-import,导入浏览器登录,BrowserLoginImportView,现有功能设计,08 · 账号与网络
+52-ai-errors,额度连接与缓存状态,AIUsageDashboardView / AIUsageViewModel,现有功能设计,08 · 账号与网络
+53-network-targets,监控配置,NetworkMonitoring.SettingsView targets,现有功能设计,08 · 账号与网络
+54-network-alerts,网络告警规则,NetworkMonitoring.SettingsView alertRulesSection,现有功能设计,08 · 账号与网络
+55-network-notifications,新增通知渠道,NetworkMonitoring.WebhookEditView,现有功能设计,08 · 账号与网络
+56-network-settings,网络监控设置,NetworkMonitoring.SettingsView general,现有功能设计,08 · 账号与网络
+57-apps,应用管理,Applications placeholder,规划稿 / 未实现,09 · 工具规划
+58-developer,开发者工具,Developer placeholder,规划稿 / 未实现,09 · 工具规划
+59-files,文件管理,Files placeholder,规划稿 / 未实现,09 · 工具规划
+60-system,系统工具,System placeholder,规划稿 / 未实现,09 · 工具规划
+61-web-overview,Web 工作台,WebManagementRouter HTML overview,现有功能设计,10 · Web 与适配
+62-web-tasks,Web 迁移任务,WebFileOperations / WebManagementRouter,现有功能设计,10 · Web 与适配
+63-web-skills,AI 技能与访问令牌,WebSkillDocument / WebAccessStore,现有功能设计,10 · Web 与适配
+64-token-review,检视 AI 访问权限,WebManagementRouter token creation,现有功能设计,10 · Web 与适配
+65-narrow-layout,窄窗口 · 工作台,RootView / adaptive layout,响应式设计规范,10 · Web 与适配
+66-narrow-task,窄窗口 · 迁移任务,MigrationExecutionPanel / MigrationWorkflowView,响应式设计规范,10 · Web 与适配
+67-dark-settings,深色 · 设置与表单,MacoSettingsView / MacoPalette,深色设计规范,10 · Web 与适配
+68-state-gallery,空、载入与异常状态,Shared states across implemented modules,状态设计规范,10 · Web 与适配
+70-restore-result,恢复结果与外置副本,MigrationTaskWindowController.restoreResult,现有功能设计,05 · 磁盘与项目
+71-custom-transfer,高级自定义迁移,StorageMigrationView.customMigration,现有功能设计,05 · 磁盘与项目
+72-network-profile,监控配置集,NetworkMonitoringView profile creation / rename,现有功能设计,08 · 账号与网络
+73-openai-account,OpenAI 账号连接,AIUsageSettingsView OpenAI,现有功能设计,08 · 账号与网络
+74-csv-management,维护清理 CSV,CleanupCSVViewModel / CleanupCSVRepository,现有功能设计,06 · 清理与日历
+69-design-index,设计补全索引,Design coverage inventory,设计交付导航,01 · 设计基础

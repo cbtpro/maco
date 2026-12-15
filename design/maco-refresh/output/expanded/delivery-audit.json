@@ -1,0 +1,59 @@
+{
+  "artboards": 82,
+  "pages": 10,
+  "addedArtboards": 53,
+  "originalArtboardsPreserved": 29,
+  "layerCounts": {
+    "artboard": 82,
+    "rect": 2296,
+    "text": 4262,
+    "group": 2525,
+    "path": 2377,
+    "oval": 779
+  },
+  "editableTextLayers": 4262,
+  "rasterImageLayers": 0,
+  "duplicateLayerIDs": 0,
+  "newBoardBoundsIssues": 0,
+  "prototypeTargets": "all valid",
+  "prototypeJumpCount": 1074,
+  "calendarDoneFixedAtTop": true,
+  "sketchSchemaValidation": "passed during generation; corrected button position retains schema",
+  "sha256": {
+    "Maco-Quiet-Utility-Complete.sketch": "171434f482ec7e821060e78467769f50b99cad67456a1ba79e8de1c8e3febcfd",
+    "Maco-Quiet-Utility-Complete-v2.sketch": "6cdf09b9db1d732af9a57cfe76dbf42cad11309fabeced0937fa4ddc25aab12e",
+    "Maco-Quiet-Utility-Complete.jsd": "58901417752fc430b374570975c6676db02cd23b573aaec1796e1c193d8cbec0"
+  },
+  "pngPreviews": 82,
+  "svgPreviews": 82,
+  "productionSwiftUIChangedThisTask": false,
+  "compatibilitySketch": {
+    "pages": 10,
+    "artboards": 82,
+    "contentIdenticalExceptIDs": true,
+    "archiveIntegrity": "passed"
+  },
+  "nativeExport": {
+    "method": "js.design UI: Export local file",
+    "archiveIntegrity": "passed",
+    "bytes": 3319584,
+    "proprietaryBinaryDecoded": false,
+    "nativeFontsAndPrototypeConnectionsIndividuallyVerified": false
+  },
+  "onlineVerification": {
+    "url": "https://js.design/f/6b2121966e4538455c9421bf",
+    "visiblePageCount": 10,
+    "sampledPages": [
+      "05 · 磁盘与项目",
+      "10 · Web 与适配"
+    ],
+    "sharingPermissionsChanged": false
+  },
+  "localBrowserVerification": {
+    "defaultPage": "69-design-index",
+    "indexLinkNavigatedTo": "22-background-tasks",
+    "boardSelectorNavigatedTo": "38-calendar-settings",
+    "method": "Computer Use browser UI",
+    "result": "passed"
+  }
+}

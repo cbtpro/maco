@@ -1,0 +1,421 @@
+{
+  "title": "Maco · Quiet Utility",
+  "version": 2,
+  "artboards": 82,
+  "pages": 10,
+  "nativeText": true,
+  "editableVectors": true,
+  "productionCodeChanged": false,
+  "boards": [
+    {
+      "slug": "00-foundation",
+      "title": "Maco / Quiet Utility",
+      "page": "01 · 设计基础"
+    },
+    {
+      "slug": "00-components",
+      "title": "组件与交互规范",
+      "page": "01 · 设计基础"
+    },
+    {
+      "slug": "01-overview",
+      "title": "一切井然有序",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "02-monitor",
+      "title": "系统监控",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "03-storage",
+      "title": "磁盘管理",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "07-cleanup",
+      "title": "系统清理",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "04-review",
+      "title": "检视迁移方案",
+      "page": "03 · 迁移与恢复"
+    },
+    {
+      "slug": "04-confirm",
+      "title": "确认后开始迁移",
+      "page": "03 · 迁移与恢复"
+    },
+    {
+      "slug": "05-migration",
+      "title": "批量迁移",
+      "page": "03 · 迁移与恢复"
+    },
+    {
+      "slug": "05-paused",
+      "title": "批量迁移",
+      "page": "03 · 迁移与恢复"
+    },
+    {
+      "slug": "05-failed",
+      "title": "批量迁移",
+      "page": "03 · 迁移与恢复"
+    },
+    {
+      "slug": "05-result",
+      "title": "任务结果与处理建议",
+      "page": "03 · 迁移与恢复"
+    },
+    {
+      "slug": "06-rollback-review",
+      "title": "检视恢复方案",
+      "page": "03 · 迁移与恢复"
+    },
+    {
+      "slug": "06-rollback",
+      "title": "恢复到内置磁盘",
+      "page": "03 · 迁移与恢复"
+    },
+    {
+      "slug": "08-calendar",
+      "title": "日历与计划",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "09-gantt",
+      "title": "任务甘特图",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "10-containers",
+      "title": "容器管理",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "11-automation",
+      "title": "自动化",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "12-ai",
+      "title": "AI 额度与余额",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "13-logs",
+      "title": "操作日志",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "14-settings",
+      "title": "设置",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "14-shortcuts",
+      "title": "快捷键",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "15-web",
+      "title": "Web 管理",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "19-privacy",
+      "title": "隐私与安全",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "20-network",
+      "title": "网络与连接",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "21-tools",
+      "title": "应用与开发",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "16-dark-overview",
+      "title": "一切井然有序",
+      "page": "04 · 深色与小组件"
+    },
+    {
+      "slug": "17-dark-storage",
+      "title": "磁盘管理",
+      "page": "04 · 深色与小组件"
+    },
+    {
+      "slug": "18-widgets",
+      "title": "桌面小组件",
+      "page": "04 · 深色与小组件"
+    },
+    {
+      "slug": "22-background-tasks",
+      "title": "后台迁移任务",
+      "page": "05 · 磁盘与项目"
+    },
+    {
+      "slug": "23-migration-history",
+      "title": "记录与恢复",
+      "page": "05 · 磁盘与项目"
+    },
+    {
+      "slug": "24-project-editor",
+      "title": "添加或修改项目",
+      "page": "05 · 磁盘与项目"
+    },
+    {
+      "slug": "25-project-policies",
+      "title": "项目识别策略",
+      "page": "05 · 磁盘与项目"
+    },
+    {
+      "slug": "26-policy-import",
+      "title": "检视策略变更",
+      "page": "05 · 磁盘与项目"
+    },
+    {
+      "slug": "27-directory-access",
+      "title": "磁盘与目录访问",
+      "page": "05 · 磁盘与项目"
+    },
+    {
+      "slug": "28-performance",
+      "title": "性能检测与传输策略",
+      "page": "05 · 磁盘与项目"
+    },
+    {
+      "slug": "29-archive-details",
+      "title": "7z 分包 · 详细进度",
+      "page": "05 · 磁盘与项目"
+    },
+    {
+      "slug": "30-release-original",
+      "title": "验证工具后释放内置原件",
+      "page": "05 · 磁盘与项目"
+    },
+    {
+      "slug": "31-failed-cleanup",
+      "title": "失败残留检视",
+      "page": "05 · 磁盘与项目"
+    },
+    {
+      "slug": "32-space-plans",
+      "title": "空间方案",
+      "page": "06 · 清理与日历"
+    },
+    {
+      "slug": "33-cache-catalog",
+      "title": "可重建缓存",
+      "page": "06 · 清理与日历"
+    },
+    {
+      "slug": "34-wallpapers",
+      "title": "macOS 视频壁纸",
+      "page": "06 · 清理与日历"
+    },
+    {
+      "slug": "35-cleanup-confirm",
+      "title": "检视清理操作",
+      "page": "06 · 清理与日历"
+    },
+    {
+      "slug": "36-cleanup-result",
+      "title": "清理结果",
+      "page": "06 · 清理与日历"
+    },
+    {
+      "slug": "37-csv-invalid",
+      "title": "CSV 配置格式错误",
+      "page": "06 · 清理与日历"
+    },
+    {
+      "slug": "38-calendar-settings",
+      "title": "日历设置",
+      "page": "06 · 清理与日历"
+    },
+    {
+      "slug": "39-event-editor",
+      "title": "新建日程",
+      "page": "06 · 清理与日历"
+    },
+    {
+      "slug": "40-day-detail",
+      "title": "日期与日程详情",
+      "page": "06 · 清理与日历"
+    },
+    {
+      "slug": "41-container-projects",
+      "title": "Compose 项目",
+      "page": "07 · 容器与自动化"
+    },
+    {
+      "slug": "42-container-detail",
+      "title": "容器详情与挂载",
+      "page": "07 · 容器与自动化"
+    },
+    {
+      "slug": "43-container-logs",
+      "title": "容器日志",
+      "page": "07 · 容器与自动化"
+    },
+    {
+      "slug": "44-container-space",
+      "title": "容器空间分析",
+      "page": "07 · 容器与自动化"
+    },
+    {
+      "slug": "45-container-jobs",
+      "title": "容器操作任务",
+      "page": "07 · 容器与自动化"
+    },
+    {
+      "slug": "46-container-confirm",
+      "title": "检视容器操作",
+      "page": "07 · 容器与自动化"
+    },
+    {
+      "slug": "47-automation-editor",
+      "title": "新增定时任务",
+      "page": "07 · 容器与自动化"
+    },
+    {
+      "slug": "48-automation-history",
+      "title": "任务执行历史",
+      "page": "07 · 容器与自动化"
+    },
+    {
+      "slug": "49-ai-settings",
+      "title": "DeepSeek 连接设置",
+      "page": "08 · 账号与网络"
+    },
+    {
+      "slug": "50-openai-login",
+      "title": "登录 OpenAI",
+      "page": "08 · 账号与网络"
+    },
+    {
+      "slug": "51-browser-import",
+      "title": "导入浏览器登录",
+      "page": "08 · 账号与网络"
+    },
+    {
+      "slug": "52-ai-errors",
+      "title": "额度连接与缓存状态",
+      "page": "08 · 账号与网络"
+    },
+    {
+      "slug": "53-network-targets",
+      "title": "监控配置",
+      "page": "08 · 账号与网络"
+    },
+    {
+      "slug": "54-network-alerts",
+      "title": "网络告警规则",
+      "page": "08 · 账号与网络"
+    },
+    {
+      "slug": "55-network-notifications",
+      "title": "新增通知渠道",
+      "page": "08 · 账号与网络"
+    },
+    {
+      "slug": "56-network-settings",
+      "title": "网络监控设置",
+      "page": "08 · 账号与网络"
+    },
+    {
+      "slug": "57-apps",
+      "title": "应用管理",
+      "page": "09 · 工具规划"
+    },
+    {
+      "slug": "58-developer",
+      "title": "开发者工具",
+      "page": "09 · 工具规划"
+    },
+    {
+      "slug": "59-files",
+      "title": "文件管理",
+      "page": "09 · 工具规划"
+    },
+    {
+      "slug": "60-system",
+      "title": "系统工具",
+      "page": "09 · 工具规划"
+    },
+    {
+      "slug": "61-web-overview",
+      "title": "Web 工作台",
+      "page": "10 · Web 与适配"
+    },
+    {
+      "slug": "62-web-tasks",
+      "title": "Web 迁移任务",
+      "page": "10 · Web 与适配"
+    },
+    {
+      "slug": "63-web-skills",
+      "title": "AI 技能与访问令牌",
+      "page": "10 · Web 与适配"
+    },
+    {
+      "slug": "64-token-review",
+      "title": "检视 AI 访问权限",
+      "page": "10 · Web 与适配"
+    },
+    {
+      "slug": "65-narrow-layout",
+      "title": "窄窗口 · 工作台",
+      "page": "10 · Web 与适配"
+    },
+    {
+      "slug": "66-narrow-task",
+      "title": "窄窗口 · 迁移任务",
+      "page": "10 · Web 与适配"
+    },
+    {
+      "slug": "67-dark-settings",
+      "title": "深色 · 设置与表单",
+      "page": "10 · Web 与适配"
+    },
+    {
+      "slug": "68-state-gallery",
+      "title": "空、载入与异常状态",
+      "page": "10 · Web 与适配"
+    },
+    {
+      "slug": "70-restore-result",
+      "title": "恢复结果与外置副本",
+      "page": "05 · 磁盘与项目"
+    },
+    {
+      "slug": "71-custom-transfer",
+      "title": "高级自定义迁移",
+      "page": "05 · 磁盘与项目"
+    },
+    {
+      "slug": "72-network-profile",
+      "title": "监控配置集",
+      "page": "08 · 账号与网络"
+    },
+    {
+      "slug": "73-openai-account",
+      "title": "OpenAI 账号连接",
+      "page": "08 · 账号与网络"
+    },
+    {
+      "slug": "74-csv-management",
+      "title": "维护清理 CSV",
+      "page": "06 · 清理与日历"
+    },
+    {
+      "slug": "69-design-index",
+      "title": "设计补全索引",
+      "page": "01 · 设计基础"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "design": "Maco · Quiet Utility",
+  "date": "2026-12-15",
+  "online": "https://js.design/f/6b20f9af6e4538455c915553",
+  "pages": 4,
+  "artboards": 29,
+  "groups": {
+    "01 · 设计基础": 2,
+    "02 · 产品界面": 16,
+    "03 · 迁移与恢复": 8,
+    "04 · 深色与小组件": 3
+  },
+  "sketchSchemaValidation": "passed",
+  "zipChecksums": "passed",
+  "duplicateObjectIDs": 0,
+  "layerCounts": {
+    "artboard": 29,
+    "rectangle": 913,
+    "text": 1833,
+    "group": 878,
+    "shapePath": 884,
+    "oval": 284
+  },
+  "editableTextLayers": 1833,
+  "exchangePrototypeLinks": 321,
+  "fonts": [
+    "HelveticaNeue-Medium",
+    "PingFangSC-Medium",
+    "PingFangSC-Regular",
+    "Menlo-Regular",
+    "HelveticaNeue",
+    "HelveticaNeue-Light"
+  ],
+  "nativeJSDExport": "exported through UI",
+  "nativeJSDRasterImages": 0,
+  "cloudUI": "Import completed 1/1; four pages and product artboard dimensions visually checked",
+  "fontAudit": "Chinese rendered; browser local-font warning not fully resolved; use system fonts or official font helper",
+  "nativePrototypeLinks": "not independently verified",
+  "swiftUIProductCodeChanged": false,
+  "sha256": {
+    "Maco-Quiet-Utility.sketch": "a291111893b2f66d8fbe4debce64bdc2f9efabe9f72a67d542988e3925c9d9ad",
+    "Maco-Quiet-Utility.jsd": "f50b2022587e0979cc3f1c1311b242ea79187a2bd5a03a48656039ec417aad97"
+  },
+  "pngPreviews": 29,
+  "svgPreviews": 29,
+  "localPrototypeNavigationTargets": "all valid",
+  "localPrototypeJumpCount": 321
+}

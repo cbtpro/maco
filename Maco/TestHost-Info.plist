@@ -8,5 +8,9 @@
 	<true/>
 	<key>MacoAppGroupIdentifier</key>
 	<string>$(MACO_APP_GROUP_IDENTIFIER)</string>
+	<key>MacoBackgroundGroupIdentifier</key>
+	<string>$(MACO_BACKGROUND_GROUP_IDENTIFIER)</string>
+	<key>MacoDevelopmentTeam</key>
+	<string>$(DEVELOPMENT_TEAM)</string>
 </dict>
 </plist>

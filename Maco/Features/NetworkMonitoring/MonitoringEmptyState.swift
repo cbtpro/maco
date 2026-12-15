@@ -12,12 +12,14 @@ struct MonitoringEmptyState: View {
     }
 
     var body: some View {
-        VStack(spacing: 8) {
-            Image(systemName: systemImage).font(.title2)
-            Text(title).font(.headline)
-            description.font(.caption)
+        DebugComponentBoundary("MonitoringEmptyState") {
+            VStack(spacing: 8) {
+                Image(systemName: systemImage).font(.title2)
+                Text(title).font(.headline)
+                description.font(.caption)
+            }
+            .foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .foregroundStyle(.secondary)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }

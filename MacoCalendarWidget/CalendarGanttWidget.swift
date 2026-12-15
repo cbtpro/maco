@@ -12,7 +12,7 @@ struct MacoWidgets: WidgetBundle {
 struct CalendarGanttWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: CalendarWidgetStore.ganttKind, provider: CalendarWidgetProvider()) { entry in
-            CalendarGanttWidgetView(entry: entry).containerBackground(.background, for: .widget)
+            CalendarGanttWidgetView(entry: entry).containerBackground(MacoPalette.surface, for: .widget).tint(MacoPalette.accent)
         }
         .configurationDisplayName(L10n.tr("Maco 任务甘特图"))
         .description(L10n.tr("七天任务时间线，跨天日程与提醒事项到期日。"))

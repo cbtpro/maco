@@ -69,7 +69,7 @@ struct MacoCalendarWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: CalendarWidgetStore.kind, provider: CalendarWidgetProvider()) { entry in
             CalendarWidgetView(entry: entry)
-                .containerBackground(.background, for: .widget)
+                .containerBackground(MacoPalette.surface, for: .widget).tint(MacoPalette.accent)
         }
         .configurationDisplayName(L10n.tr("Maco 日历"))
         .description(L10n.tr("查看月历、日期标记和未来七天的日程。"))

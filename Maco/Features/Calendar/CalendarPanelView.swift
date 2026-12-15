@@ -22,57 +22,85 @@ struct CalendarPanelView: View {
     }
 
     var body: some View {
-        VStack(spacing: 12) {
-            header
-            weekdayHeader
-            monthGrid
+        DebugComponentBoundary("CalendarPanelView") {
+            GeometryReader { geometry in
+                if compact {
+                    VStack(spacing: 12) {
+                        header; weekdayHeader; monthGrid; selectedDayDetails; Divider(); agenda
+                    }.padding(16)
+                } else {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 22) {
+                            MacoPageHeader("日历与计划", subtitle: "日程、跨天泳道与节假日，在同一个月视图里。")
+                            if geometry.size.width >= 880 {
+                                HStack(alignment: .top, spacing: 20) {
+                                    monthSurface.frame(maxWidth: .infinity)
+                                    daySurface.frame(width: 280)
+                                }
+                            } else {
+                                monthSurface
+                                daySurface
+                            }
+                        }.padding(24)
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .background {
+                GeometryReader { geometry in
+                    Color.clear.onAppear { panelHeight = geometry.size.height }
+                        .onChange(of: geometry.size.height) { panelHeight = $0 }
+                }
+            }
+            .onAppear { model.refresh(); updateReminderRange(); reminders.refresh() }
+            .onChange(of: model.selectedDate) { _ in updateReminderRange() }
+            .onChange(of: model.firstWeekday) { _ in updateReminderRange() }
+            .onChange(of: model.agendaDays) { _ in updateReminderRange() }
+            .sheet(isPresented: $showingGantt) {
+                VStack {
+                    CalendarGanttView(model: model, reminders: reminders, onOpenCalendar: { showingGantt = false })
+                    Button(L10n.tr("完成")) { showingGantt = false }.padding(.bottom, 12)
+                }.frame(width: 900, height: 600)
+            }
+            .sheet(isPresented: $showingSettings) { CalendarSettingsView(model: model, reminders: reminders) }
+            .sheet(isPresented: $showingNewEvent) { NewCalendarEventView(model: model) }
+            .sheet(item: $selectedEvent) { event in
+                CalendarEventDetailView(event: event) { span in
+                    model.delete(event, span: span)
+                }
+            }
+            .alert(L10n.tr("日历操作失败"), isPresented: Binding(
+                get: { model.errorMessage != nil || (!showingSettings && reminders.errorMessage != nil) },
+                set: { if !$0 { model.errorMessage = nil; reminders.errorMessage = nil } }
+            )) {
+                Button(L10n.tr("好")) { model.errorMessage = nil; reminders.errorMessage = nil }
+            } message: {
+                Text(model.errorMessage ?? reminders.errorMessage ?? "")
+            }
+            .confirmationDialog(L10n.tr("完成重复提醒？"), isPresented: Binding(
+                get: { recurringReminder != nil }, set: { if !$0 { recurringReminder = nil } }
+            ), titleVisibility: .visible) {
+                if let reminder = recurringReminder {
+                    Button(L10n.tr("标记完成")) { reminders.setCompleted(reminder, completed: true); recurringReminder = nil }
+                }
+                Button(L10n.tr("取消"), role: .cancel) { recurringReminder = nil }
+            } message: {
+                Text(L10n.tr("系统可能推进到下一次重复提醒，此操作无法在 Maco 中撤销。"))
+            }
+        }
+    }
+
+    private var monthSurface: some View {
+        VStack(spacing: 18) { header; weekdayHeader; monthGrid }.macoCard()
+    }
+    private var daySurface: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            Text(model.selectedDate, format: .dateTime.month().day().locale(L10n.locale))
+                .font(.title2.weight(.medium))
             selectedDayDetails
             Divider()
-            agenda
-        }
-        .padding(16)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .background {
-            GeometryReader { geometry in
-                Color.clear.onAppear { panelHeight = geometry.size.height }
-                    .onChange(of: geometry.size.height) { panelHeight = $0 }
-            }
-        }
-        .onAppear { model.refresh(); updateReminderRange(); reminders.refresh() }
-        .onChange(of: model.selectedDate) { _ in updateReminderRange() }
-        .onChange(of: model.firstWeekday) { _ in updateReminderRange() }
-        .onChange(of: model.agendaDays) { _ in updateReminderRange() }
-        .sheet(isPresented: $showingGantt) {
-            VStack {
-                CalendarGanttView(model: model, reminders: reminders, onOpenCalendar: { showingGantt = false })
-                Button(L10n.tr("完成")) { showingGantt = false }.padding(.bottom, 12)
-            }.frame(width: 900, height: 600)
-        }
-        .sheet(isPresented: $showingSettings) { CalendarSettingsView(model: model, reminders: reminders) }
-        .sheet(isPresented: $showingNewEvent) { NewCalendarEventView(model: model) }
-        .sheet(item: $selectedEvent) { event in
-            CalendarEventDetailView(event: event) { span in
-                model.delete(event, span: span)
-            }
-        }
-        .alert(L10n.tr("日历操作失败"), isPresented: Binding(
-            get: { model.errorMessage != nil || (!showingSettings && reminders.errorMessage != nil) },
-            set: { if !$0 { model.errorMessage = nil; reminders.errorMessage = nil } }
-        )) {
-            Button(L10n.tr("好")) { model.errorMessage = nil; reminders.errorMessage = nil }
-        } message: {
-            Text(model.errorMessage ?? reminders.errorMessage ?? "")
-        }
-        .confirmationDialog(L10n.tr("完成重复提醒？"), isPresented: Binding(
-            get: { recurringReminder != nil }, set: { if !$0 { recurringReminder = nil } }
-        ), titleVisibility: .visible) {
-            if let reminder = recurringReminder {
-                Button(L10n.tr("标记完成")) { reminders.setCompleted(reminder, completed: true); recurringReminder = nil }
-            }
-            Button(L10n.tr("取消"), role: .cancel) { recurringReminder = nil }
-        } message: {
-            Text(L10n.tr("系统可能推进到下一次重复提醒，此操作无法在 Maco 中撤销。"))
-        }
+            agenda.frame(minHeight: 250, idealHeight: 430)
+        }.macoCard()
     }
 
     private func updateReminderRange() {
@@ -82,9 +110,9 @@ struct CalendarPanelView: View {
     private var header: some View {
         HStack(spacing: 8) {
             Text(model.displayedMonth, format: .dateTime.year().month(.wide).locale(L10n.locale))
-                .font(.headline)
+                .font(compact ? .headline : .title2.weight(.medium))
                 .lineLimit(1).minimumScaleFactor(0.8)
-                .frame(width: compact ? 112 : 160, alignment: .leading)
+                .frame(width: compact ? 112 : 185, alignment: .leading)
             HStack(spacing: 4) {
                 Button { model.moveMonth(-1) } label: {
                     Image(systemName: "chevron.left").frame(width: 24, height: 24).contentShape(Rectangle())
@@ -129,7 +157,7 @@ struct CalendarPanelView: View {
         let height = (0..<6).reduce(CGFloat(0)) { total, week in
             let segments = layout.segments(in: (week * 7)..<(week * 7 + 7))
             let lanes = Set(segments.map(\.lane)).count
-            return total + 45 + CGFloat(min(lanes, maximumLanes)) * 15 + (lanes > maximumLanes ? 12 : 0)
+            return total + (compact ? 45 : 85) + CGFloat(min(lanes, maximumLanes)) * 15 + (lanes > maximumLanes ? 12 : 0)
         }
         return ScrollView(.vertical) {
             VStack(spacing: 2) {
@@ -156,7 +184,7 @@ struct CalendarPanelView: View {
             }
             }
         }
-        .frame(height: min(height, min(compact ? 300 : 450, max(180, panelHeight - 230))))
+        .frame(height: min(height, min(compact ? 300 : 640, max(180, panelHeight - (compact ? 230 : 240)))))
     }
 
     private func openGantt() {
@@ -178,7 +206,7 @@ struct CalendarPanelView: View {
                              metadata: CalendarAlmanac.metadata(for: day, calendar: model.calendar, region: model.decorations.holidayRegion),
                              settings: model.decorations, localization: L10n.current, size: .app,
                              isToday: model.calendar.isDateInToday(day), isSelected: selected, isInMonth: thisMonth,
-                             dotColors: model.showEventDots ? colors.map { Color(hex: $0) } : [])
+                             dotColors: model.showEventDots ? colors.map { Color(hex: $0) } : [], spacious: !compact)
         }
         .buttonStyle(.plain)
         .help(CalendarAlmanac.metadata(for: day, calendar: model.calendar, region: model.decorations.holidayRegion).details(settings: model.decorations, localization: L10n.current))

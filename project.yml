@@ -14,20 +14,53 @@ settings:
     MACO_BUNDLE_IDENTIFIER: com.chenbitao.maco
     MACO_PRODUCT_BUNDLE_IDENTIFIER: $(MACO_BUNDLE_IDENTIFIER)
     MACO_APP_GROUP_IDENTIFIER: $(DEVELOPMENT_TEAM).$(MACO_PRODUCT_BUNDLE_IDENTIFIER)
+    MACO_BACKGROUND_GROUP_IDENTIFIER: $(DEVELOPMENT_TEAM).$(MACO_PRODUCT_BUNDLE_IDENTIFIER).background-tasks
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "2"
     MACOSX_DEPLOYMENT_TARGET: "13.0"
   configs:
+    Release:
+      CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+      ENABLE_HARDENED_RUNTIME: YES
     Testing:
       MACO_PRODUCT_BUNDLE_IDENTIFIER: $(MACO_BUNDLE_IDENTIFIER).test-host
 targets:
   Maco:
+    postBuildScripts:
+      - name: Sign bundled 7-Zip worker
+        basedOnDependencyAnalysis: false
+        outputFiles:
+          - "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/MacoWorkerSignature.sha256"
+        script: |
+          set -e
+          if [ "$CODE_SIGNING_ALLOWED" = "YES" ] && [ -n "$EXPANDED_CODE_SIGN_IDENTITY" ]; then
+            /usr/bin/codesign --force --sign "$EXPANDED_CODE_SIGN_IDENTITY" --timestamp=none --options runtime --entitlements "$SRCROOT/Maco/Resources/Tools/7zz.entitlements" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Tools/7zz"
+            /usr/bin/shasum -a 256 "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Tools/7zz" | /usr/bin/cut -d " " -f 1 > "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/MacoWorkerSignature.sha256"
+          fi
+      - name: Embed persistent background agent
+        basedOnDependencyAnalysis: false
+        outputFiles:
+          - "$(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/Library/LaunchAgents/MacoBackgroundAgent.app"
+          - "$(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/Library/LaunchAgents/com.chenbitao.maco.background-agent.plist"
+        script: |
+          set -e
+          agent_dir="$TARGET_BUILD_DIR/$CONTENTS_FOLDER_PATH/Library/LaunchAgents"
+          mkdir -p "$agent_dir"
+          /usr/bin/ditto "$BUILT_PRODUCTS_DIR/MacoBackgroundAgent.app" "$agent_dir/MacoBackgroundAgent.app"
+          /bin/cp "$SRCROOT/MacoBackgroundAgent/LaunchAgent.plist" "$agent_dir/com.chenbitao.maco.background-agent.plist"
+          /usr/libexec/PlistBuddy -c "Set :Label $MACO_PRODUCT_BUNDLE_IDENTIFIER.background-agent" "$agent_dir/com.chenbitao.maco.background-agent.plist"
+          /usr/libexec/PlistBuddy -c "Delete :MachServices" "$agent_dir/com.chenbitao.maco.background-agent.plist"
+          /usr/libexec/PlistBuddy -c "Add :MachServices dict" "$agent_dir/com.chenbitao.maco.background-agent.plist"
+          /usr/libexec/PlistBuddy -c "Add :MachServices:$MACO_BACKGROUND_GROUP_IDENTIFIER.background-agent bool true" "$agent_dir/com.chenbitao.maco.background-agent.plist"
     type: application
     platform: macOS
     sources:
       - path: Maco
-        excludes: [TestHost-Info.plist]
+        excludes: [TestHost-Info.plist, Resources/Tools]
+      - path: Maco/Resources/Tools
+        type: folder
+        buildPhase: resources
       - path: docs/licenses/Itsycal-LICENSE.txt
         buildPhase: resources
       - path: docs/licenses/holiday-cn-LICENSE.txt
@@ -35,19 +68,33 @@ targets:
     dependencies:
       - target: MacoCalendarWidget
         embed: true
+      - target: MacoMigrationHelper
+        embed: true
+      - target: MacoAIUsageHelper
+        embed: true
+      - target: MacoContainerHelper
+        embed: true
+      - target: MacoBackgroundAgent
+        embed: false
+        link: false
     entitlements:
       path: Maco/Maco.entitlements
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.network.client: true
         com.apple.security.personal-information.calendars: true
-        com.apple.security.application-groups: [$(MACO_APP_GROUP_IDENTIFIER)]
+        com.apple.security.files.bookmarks.app-scope: true
+        com.apple.security.files.user-selected.executable: true
+        com.apple.security.files.user-selected.read-write: true
+        com.apple.security.application-groups: [$(MACO_APP_GROUP_IDENTIFIER), $(MACO_BACKGROUND_GROUP_IDENTIFIER)]
     info:
       path: Maco/Info.plist
       properties:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleShortVersionString: $(MARKETING_VERSION)
         MacoAppGroupIdentifier: $(MACO_APP_GROUP_IDENTIFIER)
+        MacoBackgroundGroupIdentifier: $(MACO_BACKGROUND_GROUP_IDENTIFIER)
+        MacoDevelopmentTeam: $(DEVELOPMENT_TEAM)
         CFBundleURLTypes:
           - CFBundleURLName: com.example.maco.calendar
             CFBundleURLSchemes: [maco]
@@ -80,6 +127,7 @@ targets:
     platform: macOS
     deploymentTarget: "14.0"
     sources:
+      - Maco/Shared/MacoPalette.swift
       - MacoCalendarWidget
       - Maco/Shared
       - path: docs/licenses/holiday-cn-LICENSE.txt
@@ -104,10 +152,224 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(MACO_PRODUCT_BUNDLE_IDENTIFIER).calendar-widget
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) MACO_WIDGET
         GENERATE_INFOPLIST_FILE: YES
         SKIP_INSTALL: YES
         APPLICATION_EXTENSION_API_ONLY: YES
         ENABLE_APP_SANDBOX: YES
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ATSBQW35E2
+        "CODE_SIGN_IDENTITY[sdk=macosx*]": Apple Development
+  MacoMigrationHelper:
+    postBuildScripts:
+      - name: Sign archive worker for migration helper
+        basedOnDependencyAnalysis: false
+        outputFiles:
+          - "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/MacoWorkerSignature.sha256"
+        script: |
+          set -e
+          if [ "$CODE_SIGNING_ALLOWED" = "YES" ] && [ -n "$EXPANDED_CODE_SIGN_IDENTITY" ]; then
+            /usr/bin/codesign --force --sign "$EXPANDED_CODE_SIGN_IDENTITY" --timestamp=none --options runtime "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Tools/7zz"
+            /usr/bin/shasum -a 256 "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Tools/7zz" | /usr/bin/cut -d " " -f 1 > "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/MacoWorkerSignature.sha256"
+          fi
+    type: xpc-service
+    platform: macOS
+    sources:
+      - Maco/Infrastructure/Security
+      - MacoMigrationHelper
+      - Maco/Infrastructure/AIUsage/CodexUsageQuery.swift
+      - Maco/Infrastructure/FileSystem
+      - Maco/Infrastructure/Logging
+      - Maco/Infrastructure/Process
+      - Maco/Features/SystemCleanup/WallpaperCacheCatalog.swift
+      - path: Maco/Infrastructure/BackgroundTasks
+        excludes: [BackgroundServiceClient.swift]
+      - Maco/Features/NetworkMonitoring/ICMPProbe.swift
+      - Maco/Features/StorageMigration/MigrationCatalog.swift
+      - Maco/Features/StorageMigration/MigrationProcessPolicy.swift
+      - Maco/Features/StorageMigration/MigrationBackgroundWorker.swift
+      - Maco/Features/StorageMigration/MigrationArchiveTransfer.swift
+      - Maco/Features/StorageMigration/MigrationManifest.swift
+      - Maco/Features/StorageMigration/MigrationManifestIndex.swift
+      - Maco/Features/StorageMigration/MigrationVerificationWorker.swift
+      - Maco/Features/StorageMigration/MigrationModels.swift
+      - Maco/Features/StorageMigration/MigrationProgress.swift
+      - Maco/Features/StorageMigration/MigrationWorkBudget.swift
+      - Maco/Features/StorageMigration/MigrationPerformancePolicy.swift
+      - Maco/Infrastructure/Performance
+      - Maco/Features/StorageMigration/MigrationFileCopier.swift
+      - Maco/Features/StorageMigration/MigrationDurability.swift
+      - Maco/Shared/Localization.swift
+      - path: Maco/Resources/Tools
+        type: folder
+        buildPhase: resources
+    info:
+      path: MacoMigrationHelper/Info.plist
+      properties:
+        MacoParentBundleIdentifier: $(MACO_PRODUCT_BUNDLE_IDENTIFIER)
+        MacoDevelopmentTeam: $(DEVELOPMENT_TEAM)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        XPCService:
+          ServiceType: Application
+          RunLoopType: NSRunLoop
+          JoinExistingSession: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(MACO_PRODUCT_BUNDLE_IDENTIFIER).migration-helper
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) MACO_MIGRATION_HELPER
+        GENERATE_INFOPLIST_FILE: YES
+        SKIP_INSTALL: YES
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ATSBQW35E2
+        "CODE_SIGN_IDENTITY[sdk=macosx*]": Apple Development
+  MacoContainerHelper:
+    type: xpc-service
+    platform: macOS
+    sources:
+      - Maco/Infrastructure/Security
+      - MacoContainerHelper
+      - path: Maco/Infrastructure/Containers
+        excludes: [ContainerHelperClient.swift]
+      - Maco/Infrastructure/FileSystem/BoundedFileProbe.swift
+      - Maco/Infrastructure/Process/BoundedProcessRunner.swift
+      - Maco/Infrastructure/Logging/OperationLog.swift
+      - Maco/Infrastructure/BackgroundTasks/BackgroundClientIdentity.swift
+    entitlements:
+      path: MacoContainerHelper/MacoContainerHelper.entitlements
+      properties:
+        com.apple.security.application-groups: [$(MACO_BACKGROUND_GROUP_IDENTIFIER)]
+    info:
+      path: MacoContainerHelper/Info.plist
+      properties:
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        MacoBackgroundGroupIdentifier: $(MACO_BACKGROUND_GROUP_IDENTIFIER)
+        MacoParentBundleIdentifier: $(MACO_PRODUCT_BUNDLE_IDENTIFIER)
+        MacoDevelopmentTeam: $(DEVELOPMENT_TEAM)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(MACO_PRODUCT_BUNDLE_IDENTIFIER).background-agent.container-helper
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) MACO_CONTAINER_HELPER
+        GENERATE_INFOPLIST_FILE: YES
+        SKIP_INSTALL: YES
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_DEBUG_DYLIB: NO
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ATSBQW35E2
+        "CODE_SIGN_IDENTITY[sdk=macosx*]": Apple Development
+  MacoAIUsageHelper:
+    postBuildScripts:
+      - name: Sign browser storage reader
+        basedOnDependencyAnalysis: false
+        outputFiles:
+          - "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/MacoBrowserReaderSignature.sha256"
+        script: |
+          set -e
+          if [ "$CODE_SIGNING_ALLOWED" = "YES" ] && [ -n "$EXPANDED_CODE_SIGN_IDENTITY" ]; then
+            /usr/bin/codesign --force --sign "$EXPANDED_CODE_SIGN_IDENTITY" --timestamp=none --options runtime "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/BrowserStorageReader"
+            /usr/bin/shasum -a 256 "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/BrowserStorageReader" | /usr/bin/cut -d " " -f 1 > "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/MacoBrowserReaderSignature.sha256"
+          fi
+    type: xpc-service
+    platform: macOS
+    sources:
+      - Maco/Infrastructure/Security
+      - path: MacoAIUsageHelper
+        excludes: [Resources]
+      - path: MacoAIUsageHelper/Resources/BrowserStorageReader
+        buildPhase: resources
+      - path: MacoAIUsageHelper/Resources/BrowserStorageReader-LICENSES.txt
+        buildPhase: resources
+      - Maco/Infrastructure/BrowserStorage
+      - path: Maco/Infrastructure/AIUsage
+        excludes: [AIUsageHelperClient.swift]
+      - Maco/Infrastructure/BackgroundTasks/AIUsageHelperProtocol.swift
+      - Maco/Infrastructure/BackgroundTasks/BackgroundClientIdentity.swift
+      - Maco/Features/AIUsage/AIUsageModels.swift
+      - Maco/Shared/Localization.swift
+    entitlements:
+      path: MacoAIUsageHelper/MacoAIUsageHelper.entitlements
+      properties:
+        com.apple.security.application-groups: [$(MACO_BACKGROUND_GROUP_IDENTIFIER)]
+    info:
+      path: MacoAIUsageHelper/Info.plist
+      properties:
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        MacoBackgroundGroupIdentifier: $(MACO_BACKGROUND_GROUP_IDENTIFIER)
+        MacoParentBundleIdentifier: $(MACO_PRODUCT_BUNDLE_IDENTIFIER)
+        MacoDevelopmentTeam: $(DEVELOPMENT_TEAM)
+        XPCService:
+          ServiceType: Application
+          RunLoopType: NSRunLoop
+          JoinExistingSession: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(MACO_PRODUCT_BUNDLE_IDENTIFIER).background-agent.ai-usage-helper
+        GENERATE_INFOPLIST_FILE: YES
+        SKIP_INSTALL: YES
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_DEBUG_DYLIB: NO
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ATSBQW35E2
+        "CODE_SIGN_IDENTITY[sdk=macosx*]": Apple Development
+  MacoBackgroundAgent:
+    dependencies:
+      - target: MacoAIUsageHelper
+        embed: true
+      - target: MacoContainerHelper
+        embed: true
+    type: application
+    platform: macOS
+    sources:
+      - Maco/Infrastructure/Security
+      - path: MacoBackgroundAgent
+        excludes: [LaunchAgent.plist, Resources]
+      - path: MacoBackgroundAgent/Resources/WebManagement
+        type: folder
+        buildPhase: resources
+      - Maco/Infrastructure/WebManagement
+      - Maco/Infrastructure/AIUsage/AIUsageCache.swift
+      - Maco/Infrastructure/Logging/OperationLogReader.swift
+      - path: Maco/Infrastructure/BackgroundTasks
+        excludes: [BackgroundServiceClient.swift]
+      - Maco/Infrastructure/Containers/ContainerModels.swift
+      - Maco/Infrastructure/Containers/ContainerHelperClient.swift
+      - Maco/Features/AIUsage/AIUsageModels.swift
+      - Maco/Infrastructure/AIUsage/AIUsageHelperClient.swift
+      - Maco/Shared/Localization.swift
+      - Maco/Infrastructure/FileSystem/DiskVolumes.swift
+      - Maco/Infrastructure/FileSystem/DiskIO.swift
+      - Maco/Infrastructure/Logging/OperationLog.swift
+      - Maco/Features/NetworkMonitoring/ICMPProbe.swift
+    entitlements:
+      path: MacoBackgroundAgent/MacoBackgroundAgent.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.network.server: true
+        com.apple.security.application-groups: [$(MACO_BACKGROUND_GROUP_IDENTIFIER)]
+    info:
+      path: MacoBackgroundAgent/Info.plist
+      properties:
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        LSBackgroundOnly: true
+        MacoBackgroundGroupIdentifier: $(MACO_BACKGROUND_GROUP_IDENTIFIER)
+        MacoParentBundleIdentifier: $(MACO_PRODUCT_BUNDLE_IDENTIFIER)
+        MacoDevelopmentTeam: $(DEVELOPMENT_TEAM)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(MACO_PRODUCT_BUNDLE_IDENTIFIER).background-agent
+        ENABLE_DEBUG_DYLIB: NO
+        ENABLE_APP_SANDBOX: YES
+        ENABLE_HARDENED_RUNTIME: YES
+        GENERATE_INFOPLIST_FILE: YES
+        SKIP_INSTALL: YES
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: ATSBQW35E2
         "CODE_SIGN_IDENTITY[sdk=macosx*]": Apple Development

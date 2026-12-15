@@ -17,60 +17,70 @@ struct CalendarSettingsView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: spacing) {
-            HStack {
-                Text(L10n.tr("日历设置")).font(.title2.bold())
-                Spacer()
-                Button(L10n.tr("完成")) { dismiss() }.keyboardShortcut(.defaultAction)
-            }
-            .background {
-                GeometryReader { geometry in
-                    Color.clear.preference(key: CalendarSettingsHeightKey.self, value: [.header: geometry.size.height])
+        DebugComponentBoundary("CalendarSettingsView") {
+            VStack(alignment: .leading, spacing: spacing) {
+                HStack {
+                    Text(L10n.tr("日历设置")).font(.system(size: 23, weight: .medium))
+                    Spacer()
+                    Button(L10n.tr("完成")) { dismiss() }.keyboardShortcut(.defaultAction).buttonStyle(MacoButtonStyle(prominent: true))
                 }
-            }
-            ScrollView {
-                settingsContent
-                    .fixedSize(horizontal: false, vertical: true)
-                    .background {
-                        GeometryReader { geometry in
-                            Color.clear.preference(key: CalendarSettingsHeightKey.self, value: [.content: geometry.size.height])
-                        }
+                .background {
+                    GeometryReader { geometry in
+                        Color.clear.preference(key: CalendarSettingsHeightKey.self, value: [.header: geometry.size.height])
                     }
+                }
+                ScrollView {
+                    settingsContent
+                        .fixedSize(horizontal: false, vertical: true)
+                        .background {
+                            GeometryReader { geometry in
+                                Color.clear.preference(key: CalendarSettingsHeightKey.self, value: [.content: geometry.size.height])
+                            }
+                        }
+                }
+                .frame(height: contentHeight)
             }
-            .frame(height: contentHeight)
-        }
-        .padding(padding)
-        .frame(width: 430)
-        .onPreferenceChange(CalendarSettingsHeightKey.self) { sectionHeights = $0 }
-        .alert(L10n.tr("提醒事项操作失败"), isPresented: Binding(
-            get: { reminders.errorMessage != nil },
-            set: { if !$0 { reminders.errorMessage = nil } }
-        )) {
-            Button(L10n.tr("好")) { reminders.errorMessage = nil }
-        } message: {
-            Text(reminders.errorMessage ?? "")
+            .padding(padding)
+            .frame(width: 540)
+            .macoTheme()
+            .onPreferenceChange(CalendarSettingsHeightKey.self) { sectionHeights = $0 }
+            .alert(L10n.tr("提醒事项操作失败"), isPresented: Binding(
+                get: { reminders.errorMessage != nil },
+                set: { if !$0 { reminders.errorMessage = nil } }
+            )) {
+                Button(L10n.tr("好")) { reminders.errorMessage = nil }
+            } message: {
+                Text(reminders.errorMessage ?? "")
+            }
         }
     }
 
     private var settingsContent: some View {
         VStack(alignment: .leading, spacing: spacing) {
-            Form {
+            VStack(alignment: .leading, spacing: 14) {
+                MacoInspectorRow(title: "每周开始") {
                 Picker(L10n.tr("每周开始"), selection: $model.firstWeekday) {
                     Text(L10n.tr("跟随系统")).tag(0)
                     ForEach(1...7, id: \.self) { weekday in
                         Text(model.calendar.standaloneWeekdaySymbols[weekday - 1]).tag(weekday)
                     }
+                }.labelsHidden().frame(width: 210)
                 }
+                MacoInspectorRow(title: "日程显示天数") {
                 Picker(L10n.tr("日程显示天数"), selection: $model.agendaDays) {
                     ForEach([1, 3, 7, 14, 31], id: \.self) { days in
                         Text(L10n.days(days)).tag(days)
                     }
+                }.labelsHidden().frame(width: 210)
                 }
+                MacoInspectorRow(title: "节假日地区") {
                 Picker(L10n.tr("节假日地区"), selection: $model.decorations.holidayRegion) {
                     ForEach(CalendarHolidayRegion.allCases) { region in
                         Text(region.title).tag(region)
                     }
+                }.labelsHidden().frame(width: 210)
                 }
+                Divider()
                 Toggle(L10n.tr("高亮周末"), isOn: $model.decorations.highlightWeekends)
                 Toggle(L10n.tr(model.decorations.holidayRegion == .hongKong ? "显示公众假期与补假" : "显示节假日与补班"), isOn: $model.decorations.showHolidays)
                 Toggle(L10n.tr("显示农历"), isOn: $model.decorations.showLunarDates)
@@ -87,6 +97,8 @@ struct CalendarSettingsView: View {
                     Toggle(L10n.tr("显示已完成的提醒事项"), isOn: $reminders.showCompleted)
                 }
             }
+            .toggleStyle(.checkbox)
+            .macoCard(padding: 16)
             Text(L10n.format("%@假期数据：%@；未收录年份不推算。", model.decorations.holidayRegion.title,
                              CalendarAlmanac.holidayYears(for: model.decorations.holidayRegion).map(String.init).joined(separator: "、")))
                 .font(.caption).foregroundStyle(.secondary)
@@ -101,22 +113,18 @@ struct CalendarSettingsView: View {
             } else if model.sources.isEmpty {
                 Text(L10n.tr("没有可用的日历。")).foregroundStyle(.secondary)
             } else {
-                VStack(alignment: .leading) {
+                Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 12) {
+                    selectionHeader
                     ForEach(model.sources) { calendar in
-                        HStack {
-                            Toggle("\(calendar.title) · \(calendar.source)", isOn: Binding(
-                                get: { model.selectedCalendarIDs.contains(calendar.id) },
-                                set: { model.setCalendar(calendar.id, selected: $0) }
-                            ))
-                            Toggle(L10n.tr("标记"), isOn: Binding(
-                                get: { model.dotCalendarIDs.contains(calendar.id) },
-                                set: { model.setCalendarDot(calendar.id, visible: $0) }
-                            ))
-                            .disabled(!model.selectedCalendarIDs.contains(calendar.id))
-                        }
+                        selectionRow("\(calendar.title) · \(calendar.source)", visible: Binding(
+                            get: { model.selectedCalendarIDs.contains(calendar.id) },
+                            set: { model.setCalendar(calendar.id, selected: $0) }
+                        ), marked: Binding(
+                            get: { model.dotCalendarIDs.contains(calendar.id) },
+                            set: { model.setCalendarDot(calendar.id, visible: $0) }
+                        ))
                     }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
+                }.padding(12).macoCard(padding: 0)
             }
             if reminders.enabled {
                 Divider()
@@ -125,22 +133,18 @@ struct CalendarSettingsView: View {
                     if reminders.lists.isEmpty {
                         Text(L10n.tr("没有可用的提醒事项列表。")).foregroundStyle(.secondary)
                     } else {
-                        VStack(alignment: .leading) {
+                        Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 12) {
+                            selectionHeader
                             ForEach(reminders.lists) { list in
-                                HStack {
-                                    Toggle("\(list.title) · \(list.source)", isOn: Binding(
-                                        get: { reminders.selectedListIDs.contains(list.id) },
-                                        set: { reminders.setList(list.id, selected: $0) }
-                                    ))
-                                    Toggle(L10n.tr("标记"), isOn: Binding(
-                                        get: { reminders.dotListIDs.contains(list.id) },
-                                        set: { reminders.setListDot(list.id, visible: $0) }
-                                    ))
-                                    .disabled(!reminders.selectedListIDs.contains(list.id))
-                                }
+                                selectionRow("\(list.title) · \(list.source)", visible: Binding(
+                                    get: { reminders.selectedListIDs.contains(list.id) },
+                                    set: { reminders.setList(list.id, selected: $0) }
+                                ), marked: Binding(
+                                    get: { reminders.dotListIDs.contains(list.id) },
+                                    set: { reminders.setListDot(list.id, visible: $0) }
+                                ))
                             }
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                        }.padding(12).macoCard(padding: 0)
                     }
                 } else {
                     Text(L10n.tr("提醒事项权限未授予；它与日历权限相互独立。"))
@@ -159,6 +163,22 @@ struct CalendarSettingsView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
+    private var selectionHeader: some View {
+        GridRow {
+            Text(L10n.tr("来源")).frame(maxWidth: .infinity, alignment: .leading)
+            Text(L10n.tr("显示")).frame(width: 44)
+            Text(L10n.tr("标记")).frame(width: 44)
+        }.font(.caption).foregroundStyle(MacoPalette.secondary)
+    }
+    private func selectionRow(_ title: String, visible: Binding<Bool>, marked: Binding<Bool>) -> some View {
+        GridRow {
+            Text(title).font(.callout).lineLimit(2).frame(maxWidth: .infinity, alignment: .leading)
+            Toggle(title, isOn: visible).labelsHidden().toggleStyle(.checkbox).frame(width: 44)
+            Toggle(L10n.tr("标记") + " · " + title, isOn: marked).labelsHidden().toggleStyle(.checkbox)
+                .frame(width: 44).disabled(!visible.wrappedValue)
+        }
+    }
+
 }
 
 private enum CalendarSettingsSection: Hashable {

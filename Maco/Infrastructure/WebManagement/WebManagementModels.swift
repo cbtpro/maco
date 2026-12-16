@@ -12,11 +12,15 @@ struct WebAccessGrant: Codable, Identifiable {
     var expiresAt: Date
 }
 struct WebAccessSummary: Codable, Identifiable {
+    let containerOperationsAvailable: Bool?
+    let containerUnavailableReason: String?
     let id: UUID
     let name: String
     let permissions: Set<WebPermission>
     let expiresAt: Date
     init(_ grant: WebAccessGrant) {
+        containerOperationsAvailable = DistributionCapabilities.containersAvailable
+        containerUnavailableReason = nil
         id = grant.id; name = grant.name; permissions = grant.permissions; expiresAt = grant.expiresAt
     }
 }

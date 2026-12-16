@@ -89,7 +89,7 @@ struct MigrationReviewWizardView: View {
                 Text(L10n.tr("请先完成本步检查，再继续。")) .font(.caption).foregroundStyle(.secondary)
             }
             if checkingPlan { MigrationProgressTile(state: progress, fallback: nil, showCancel: false, canCancel: false) {} }
-            Label(L10n.tr("开始迁移时，Maco 会先尝试正常结束占用应用和相关开发任务，再重新检查。无法安全结束的进程会显示名称、PID 和原因，不会强制杀死系统服务。"), systemImage: "info.circle")
+            Label(L10n.tr(DistributionCapabilities.controlsOtherApplications ? "开始迁移时，Maco 会先尝试正常结束占用应用和相关开发任务，再重新检查。无法安全结束的进程会显示名称、PID 和原因，不会强制杀死系统服务。" : DistributionCapabilities.manualProcessPreparation), systemImage: "info.circle")
                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
 
         }

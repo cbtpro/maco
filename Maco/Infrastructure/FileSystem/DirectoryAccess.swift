@@ -5,6 +5,7 @@ import Foundation
 struct DirectoryLocation: Codable, Equatable {
     let path: String
     let bookmark: Data?
+    var readOnly: Bool? = nil
     var url: URL { URL(fileURLWithPath: path, isDirectory: true) }
 }
 
@@ -15,10 +16,11 @@ protocol DirectoryAccessProviding {
 enum DirectoryAccessError: Error { case missingBookmark, changedBookmark, unavailableInTestHost }
 
 struct SecurityScopedDirectoryAccess: DirectoryAccessProviding {
-    static func location(_ url: URL) throws -> DirectoryLocation {
+    static func location(_ url: URL, readOnly: Bool = false) throws -> DirectoryLocation {
         guard url.isFileURL else { throw POSIXError(.EINVAL) }
-        let data = try url.bookmarkData(options: .withSecurityScope, includingResourceValuesForKeys: nil, relativeTo: nil)
-        return .init(path: url.standardizedFileURL.path, bookmark: data)
+        let options: URL.BookmarkCreationOptions = readOnly ? [.withSecurityScope, .securityScopeAllowOnlyReadAccess] : [.withSecurityScope]
+        let data = try url.bookmarkData(options: options, includingResourceValuesForKeys: nil, relativeTo: nil)
+        return .init(path: url.standardizedFileURL.path, bookmark: data, readOnly: readOnly ? true : nil)
     }
     func access(_ location: DirectoryLocation) throws -> () -> Void {
         #if MACO_TEST_HOST

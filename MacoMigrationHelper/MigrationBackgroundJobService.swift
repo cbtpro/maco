@@ -19,9 +19,11 @@ final class MigrationBackgroundJobService {
         lock.lock(); defer { lock.unlock() }
         guard !started, data.count < 1024 * 1024 else { throw MigrationFailure("后台任务参数无效。") }
         let job = try JSONDecoder().decode(MigrationBackgroundJob.self, from: data)
+        let directoryLease = try SandboxDirectoryGrants.acquire()
         try validate(job)
         started = true
         DispatchQueue.global(qos: .utility).async { [self] in
+            defer { withExtendedLifetime(directoryLease) {} }
             do {
                 let lease = job.operation == .measureCandidate ? nil : try MigrationOperationLease.acquire()
                 defer { withExtendedLifetime(lease) {} }
@@ -46,6 +48,7 @@ final class MigrationBackgroundJobService {
                     try MigrationArchiveTransfer.checkComponent(target: job.target, budget: budget, check: cancellation.check)
                     result = 0
                 case .stopSDKADB:
+                    guard DistributionCapabilities.controlsOtherApplications else { throw MigrationFailure(L10n.tr(DistributionCapabilities.manualProcessPreparation)) }
                     let tool = job.record!.externalSDK!.url.appendingPathComponent("platform-tools/adb")
                     guard tool.resolvingSymlinksInPath().path == tool.path, FileManager.default.isExecutableFile(atPath: tool.path) else { throw MigrationFailure("SDK 的 adb 程序不可用。") }
                     let process = Process()

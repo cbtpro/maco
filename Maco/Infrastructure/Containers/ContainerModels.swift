@@ -1,5 +1,32 @@
 import Foundation
 
+enum ContainerConnectionState: String, Codable, Equatable {
+    case unknown, checking, ready, notRunning, permissionRequired, sandboxDenied, clientMissing, unavailable, remoteOnly
+    var titleKey: String {
+        switch self {
+        case .unknown: return "尚未检测容器引擎"
+        case .checking: return "正在检测容器引擎"
+        case .ready: return "容器引擎已连接"
+        case .notRunning: return "容器引擎尚未就绪"
+        case .permissionRequired: return "容器目录访问未获授权"
+        case .sandboxDenied: return "系统拒绝连接本地套接字"
+        case .clientMissing: return "未找到容器客户端"
+        case .unavailable: return "容器引擎暂不可达"
+        case .remoteOnly: return "远程连接仅供识别"
+        }
+    }
+    static func classify(_ message: String) -> Self {
+        let value = message.lowercased()
+        if (value.contains("operation not permitted") || value.contains("permission denied")) &&
+            (value.contains("dial unix") || value.contains("connect:") || value.contains("connect fail") || value.contains("unix socket")) { return .sandboxDenied }
+        if value.contains("permission denied") || value.contains("operation not permitted") || value.contains("授权") || value.contains("权限不足") || value.contains("不允许") { return .permissionRequired }
+        if value.contains("未找到 docker 客户端") || value.contains("command not found") { return .clientMissing }
+        if value.contains("cannot connect to the docker daemon") || value.contains("is the docker daemon running") ||
+            value.contains("connection refused") || value.contains("no such file or directory") { return .notRunning }
+        return .unavailable
+    }
+}
+
 struct ContainerEnvironment: Codable, Identifiable, Equatable {
     let id: String
     let name: String
@@ -147,7 +174,7 @@ protocol ContainerProviding {
     func request(_ request: ContainerRequest) async throws -> ContainerResponse
 }
 
-@objc protocol MacoContainerXPC {
+@objc protocol MacoContainerXPC: MacoDirectoryGrantXPC {
     func containerRequest(_ data: Data, reply: @escaping (Data?, String?) -> Void)
 }
 

@@ -81,6 +81,7 @@ enum MigrationBackgroundWorker {
         connection.remoteObjectInterface = NSXPCInterface(with: MacoHelperXPC.self)
         connection.resume()
         defer { connection.invalidate() }
+        try await SandboxDirectoryGrantClient.authorize(connection, additional: [target] + (record.map { [$0.request.sourceParent, $0.request.targetRoot] + ($0.externalSDK.map { [$0] } ?? []) } ?? []) + (candidate?.authorizedParent.map { [$0] } ?? []))
         let data = try JSONEncoder().encode(MigrationBackgroundJob(operation: operation, target: target, record: record, candidate: candidate))
         let error: String? = try await rpc(connection) { $0.startBackgroundJob(data, reply: $1) }
         if let error { throw MigrationFailure(message: error) }

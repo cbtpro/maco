@@ -1,4 +1,5 @@
 import Foundation
+import AppKit
 import SwiftUI
 
 protocol BrowserLoginImportServing {
@@ -37,6 +38,13 @@ final class BrowserLoginImportViewModel: ObservableObject {
             if !profiles.contains(where: { $0.id == selection }) { selection = profiles.count == 1 ? profiles.first?.id : nil }
             error = profiles.isEmpty ? "未找到支持的浏览器资料；当前支持 Chrome、Edge、Brave、Arc、Chromium 和 Vivaldi。" : nil
         } catch { self.error = mapped(error).localizedDescription }
+    }
+    func authorizeBrowserDirectory() async {
+        do {
+            let authorized = try DirectoryPermissionPicker.authorize(UserDirectories.home.appendingPathComponent("Library/Application Support", isDirectory: true),
+                message: "允许只读访问此目录以自动识别浏览器资料，并导入 OpenAI 平台本地存储。不会导入密码库、Cookie 或其他网站数据。", prompt: "授权浏览器资料目录")
+            if authorized { await reload() }
+        } catch { self.error = error.localizedDescription }
     }
     private func mapped(_ error: Error) -> BrowserStorageError {
         if let error = error as? BrowserStorageError { return error }
@@ -81,6 +89,9 @@ struct BrowserLoginImportView: View {
             if model.selected?.running == true { Text(L10n.tr(BrowserStorageError.running.localizedDescription)).font(.caption).foregroundStyle(.orange) }
             if let error = model.error { Text(L10n.tr(error)).font(.caption).foregroundStyle(.orange).textSelection(.enabled) }
             HStack {
+                #if MACO_APP_STORE
+                Button(L10n.tr("授权浏览器资料目录")) { Task { await model.authorizeBrowserDirectory() } }.disabled(model.busy)
+                #endif
                 Button(L10n.tr("重新检测")) { Task { await model.reload() } }.disabled(model.busy)
                 if model.busy { ProgressView().controlSize(.small) }
                 Spacer()

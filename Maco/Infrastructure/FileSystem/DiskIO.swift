@@ -38,12 +38,25 @@ protocol DiskIOProviding {
 
 /// Reads public kernel counters, without launching tools or opening volume contents.
 struct LocalDiskIOReader: DiskIOProviding {
+    #if MACO_APP_STORE
+    // Public Web snapshots expose intervals since this process started, never system boot time.
+    private static let samplingOrigin = ProcessInfo.processInfo.systemUptime
+    #endif
     func counters(for volumes: [StorageVolume]) -> [String: DiskIOCounter] {
         var result: [String: DiskIOCounter] = [:]
         for volume in volumes {
             if let value = counter(at: volume.url) { result[volume.id] = value }
         }
         return result
+    }
+
+    private var sampleTime: TimeInterval {
+        #if MACO_APP_STORE
+        let origin = Self.samplingOrigin
+        return max(0, ProcessInfo.processInfo.systemUptime - origin)
+        #else
+        return ProcessInfo.processInfo.systemUptime
+        #endif
     }
 
     private func counter(at url: URL) -> DiskIOCounter? {
@@ -74,7 +87,7 @@ struct LocalDiskIOReader: DiskIOProviding {
                     let write = statistics[kIOBlockStorageDriverStatisticsBytesWrittenKey] as? NSNumber else { return nil }
                 var identifier: UInt64 = 0
                 guard IORegistryEntryGetRegistryEntryID(entry, &identifier) == KERN_SUCCESS else { return nil }
-                return .init(deviceID: identifier, deviceName: deviceName, uptime: ProcessInfo.processInfo.systemUptime,
+                return .init(deviceID: identifier, deviceName: deviceName, uptime: sampleTime,
                              bytesRead: read.uint64Value, bytesWritten: write.uint64Value)
             }
             if let name = IORegistryEntryCreateCFProperty(entry, kIOBSDNameKey as CFString,

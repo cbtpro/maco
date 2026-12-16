@@ -7,6 +7,7 @@ struct RootView: View {
     @State private var showingSearch = false
     @Environment(\.openWindow) private var openWindow
     var overviewProvider: SystemOverviewProviding = LocalSystemOverviewProvider()
+    var overviewMonitor: SystemMonitorViewModel?
     var networkStore: MonitorStore?
     var calendarModel: CalendarViewModel?
     var reminderModel: ReminderViewModel?
@@ -105,7 +106,7 @@ struct RootView: View {
     }
     @ViewBuilder private var workspace: some View {
         switch coordinator.selection {
-        case .overview: OverviewView(provider: overviewProvider, navigate: { coordinator.selection = $0 })
+        case .overview: OverviewView(provider: overviewProvider, monitor: overviewMonitor, navigate: { coordinator.selection = $0 })
         case .monitoring: SystemMonitoringView()
         case .automation: AutomationView()
         case .containers: ContainerManagementView()

@@ -14,12 +14,13 @@ struct ContainerHelperClient: ContainerProviding {
         defer { connection.invalidate() }
         let data = try ContainerWire.encode(request)
         guard data.count <= 8192 else { throw ContainerFailure("容器请求超过上限。") }
+        connection.remoteObjectInterface = NSXPCInterface(with: MacoContainerXPC.self)
+        connection.resume()
+        try await SandboxDirectoryGrantClient.authorize(connection)
         let reply: Data = try await withCheckedThrowingContinuation { continuation in
             let once = ContainerReply(continuation)
-            connection.remoteObjectInterface = NSXPCInterface(with: MacoContainerXPC.self)
             connection.invalidationHandler = { once.finish(.failure(ContainerFailure("容器辅助程序连接已断开，请重试。"))) }
             connection.interruptionHandler = connection.invalidationHandler
-            connection.resume()
             guard let proxy = connection.remoteObjectProxyWithErrorHandler({ _ in once.finish(.failure(ContainerFailure("容器辅助程序不可用。"))) }) as? MacoContainerXPC else { return }
             proxy.containerRequest(data) { data, error in
                 if let error { once.finish(.failure(ContainerFailure(error))) }

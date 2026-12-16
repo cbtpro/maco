@@ -31,12 +31,13 @@ enum AIUsageHelperClient {
               let parent = Bundle.main.object(forInfoDictionaryKey: "MacoParentBundleIdentifier") as? String ?? Bundle.main.bundleIdentifier else { throw AIUsageError.cliUnavailable }
         let connection = NSXPCConnection(serviceName: parent + ".background-agent.ai-usage-helper")
         defer { connection.invalidate() }
+        connection.remoteObjectInterface = NSXPCInterface(with: interface)
+        connection.resume()
+        try await SandboxDirectoryGrantClient.authorize(connection)
         return try await withCheckedThrowingContinuation { continuation in
             let once = AIUsageReply(continuation)
-            connection.remoteObjectInterface = NSXPCInterface(with: interface)
             connection.interruptionHandler = { once.finish(.failure(AIUsageError.cliUnavailable)) }
             connection.invalidationHandler = { once.finish(.failure(AIUsageError.cliUnavailable)) }
-            connection.resume()
             let proxy = connection.remoteObjectProxyWithErrorHandler { _ in once.finish(.failure(AIUsageError.cliUnavailable)) }
             invoke(proxy) { once.finish(.success($0)) }
             DispatchQueue.global().asyncAfter(deadline: .now() + 15) { once.finish(.failure(AIUsageError.timeout)) }

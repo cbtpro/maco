@@ -8,6 +8,7 @@ options:
 configs:
   Debug: debug
   Release: release
+  AppStore: release
   Testing: debug
 settings:
   base:
@@ -23,7 +24,13 @@ settings:
     Release:
       CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
       ENABLE_HARDENED_RUNTIME: YES
+    AppStore:
+      CURRENT_PROJECT_VERSION: "2026.12.18"
+      CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+      ENABLE_HARDENED_RUNTIME: YES
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) MACO_APP_STORE
     Testing:
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) DEBUG $(MACO_TEST_DISTRIBUTION)
       MACO_PRODUCT_BUNDLE_IDENTIFIER: $(MACO_BUNDLE_IDENTIFIER).test-host
 targets:
   Maco:
@@ -134,7 +141,7 @@ targets:
       - path: docs/licenses/holiday-cn-LICENSE.txt
         buildPhase: resources
       - path: Maco/Resources
-        excludes: ["**/InfoPlist.strings"]
+        excludes: ["**/InfoPlist.strings", PrivacyInfo.xcprivacy]
     entitlements:
       path: MacoCalendarWidget/MacoCalendarWidget.entitlements
       properties:
@@ -170,7 +177,9 @@ targets:
         script: |
           set -e
           if [ "$CODE_SIGNING_ALLOWED" = "YES" ] && [ -n "$EXPANDED_CODE_SIGN_IDENTITY" ]; then
-            /usr/bin/codesign --force --sign "$EXPANDED_CODE_SIGN_IDENTITY" --timestamp=none --options runtime "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Tools/7zz"
+            sandbox_args=()
+            if [ "$CONFIGURATION" = "AppStore" ]; then sandbox_args=(--entitlements "$SRCROOT/Maco/Resources/Tools/7zz.entitlements"); fi
+            /usr/bin/codesign --force --sign "$EXPANDED_CODE_SIGN_IDENTITY" --timestamp=none --options runtime "${sandbox_args[@]}" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Tools/7zz"
             /usr/bin/shasum -a 256 "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Tools/7zz" | /usr/bin/cut -d " " -f 1 > "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/MacoWorkerSignature.sha256"
           fi
     type: xpc-service
@@ -217,6 +226,10 @@ targets:
           RunLoopType: NSRunLoop
           JoinExistingSession: true
     settings:
+      configs:
+        AppStore:
+          ENABLE_APP_SANDBOX: YES
+          CODE_SIGN_ENTITLEMENTS: MacoMigrationHelper/MacoMigrationHelper-AppStore.entitlements
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(MACO_PRODUCT_BUNDLE_IDENTIFIER).migration-helper
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) MACO_MIGRATION_HELPER
@@ -232,6 +245,9 @@ targets:
     platform: macOS
     sources:
       - Maco/Infrastructure/Security
+      - Maco/Shared/Localization.swift
+      - Maco/Infrastructure/FileSystem/DirectoryAccess.swift
+      - Maco/Infrastructure/FileSystem/SandboxDirectoryGrants.swift
       - MacoContainerHelper
       - path: Maco/Infrastructure/Containers
         excludes: [ContainerHelperClient.swift]
@@ -256,6 +272,10 @@ targets:
           RunLoopType: NSRunLoop
           JoinExistingSession: true
     settings:
+      configs:
+        AppStore:
+          ENABLE_APP_SANDBOX: YES
+          CODE_SIGN_ENTITLEMENTS: MacoContainerHelper/MacoContainerHelper-AppStore.entitlements
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(MACO_PRODUCT_BUNDLE_IDENTIFIER).background-agent.container-helper
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) MACO_CONTAINER_HELPER
@@ -276,13 +296,17 @@ targets:
         script: |
           set -e
           if [ "$CODE_SIGNING_ALLOWED" = "YES" ] && [ -n "$EXPANDED_CODE_SIGN_IDENTITY" ]; then
-            /usr/bin/codesign --force --sign "$EXPANDED_CODE_SIGN_IDENTITY" --timestamp=none --options runtime "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/BrowserStorageReader"
+            sandbox_args=()
+            if [ "$CONFIGURATION" = "AppStore" ]; then sandbox_args=(--entitlements "$SRCROOT/Maco/Resources/Tools/7zz.entitlements"); fi
+            /usr/bin/codesign --force --sign "$EXPANDED_CODE_SIGN_IDENTITY" --timestamp=none --options runtime "${sandbox_args[@]}" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/BrowserStorageReader"
             /usr/bin/shasum -a 256 "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/BrowserStorageReader" | /usr/bin/cut -d " " -f 1 > "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/MacoBrowserReaderSignature.sha256"
           fi
     type: xpc-service
     platform: macOS
     sources:
       - Maco/Infrastructure/Security
+      - Maco/Infrastructure/FileSystem/DirectoryAccess.swift
+      - Maco/Infrastructure/FileSystem/SandboxDirectoryGrants.swift
       - path: MacoAIUsageHelper
         excludes: [Resources]
       - path: MacoAIUsageHelper/Resources/BrowserStorageReader
@@ -313,6 +337,10 @@ targets:
           RunLoopType: NSRunLoop
           JoinExistingSession: true
     settings:
+      configs:
+        AppStore:
+          ENABLE_APP_SANDBOX: YES
+          CODE_SIGN_ENTITLEMENTS: MacoAIUsageHelper/MacoAIUsageHelper-AppStore.entitlements
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(MACO_PRODUCT_BUNDLE_IDENTIFIER).background-agent.ai-usage-helper
         GENERATE_INFOPLIST_FILE: YES
@@ -348,6 +376,8 @@ targets:
       - Maco/Features/AIUsage/AIUsageModels.swift
       - Maco/Infrastructure/AIUsage/AIUsageHelperClient.swift
       - Maco/Shared/Localization.swift
+      - Maco/Infrastructure/FileSystem/DirectoryAccess.swift
+      - Maco/Infrastructure/FileSystem/SandboxDirectoryGrants.swift
       - Maco/Infrastructure/FileSystem/DiskVolumes.swift
       - Maco/Infrastructure/FileSystem/DiskIO.swift
       - Maco/Infrastructure/Logging/OperationLog.swift
@@ -413,3 +443,13 @@ schemes:
       config: Testing
       targets:
         - MacoTests
+  MacoAppStore:
+    build:
+      targets:
+        Maco: all
+    archive:
+      config: AppStore
+    run:
+      config: Debug
+    profile:
+      config: AppStore

@@ -92,6 +92,10 @@ final class MigrationApplicationController: MigrationApplicationControlling, Mig
     func quit(_ application: MigrationApplication) async throws { try await quit(application, profile: .generic) }
 
     func prepareForMigration(_ request: MigrationRequest) async throws {
+        if !DistributionCapabilities.controlsOtherApplications {
+            try await checkProcesses(request, originalPath: nil)
+            return
+        }
         if request.profile == .developerData, !request.application.path.isEmpty {
             // This handles Xcode, Simulator and recognized developer daemons together.
             // A background ibtoold can belong to Xcode's bundle without being a GUI app.
@@ -104,6 +108,11 @@ final class MigrationApplicationController: MigrationApplicationControlling, Mig
     }
 
     func prepareForCacheCleanup(_ request: MigrationRequest) async throws {
+        if !DistributionCapabilities.controlsOtherApplications {
+            guard request.profile.rebuildableCachePaths != nil else { throw MigrationFailure("此项目不支持删除后重新生成。") }
+            try await checkProcesses(request, originalPath: nil, forCacheCleanup: true)
+            return
+        }
         guard request.profile.rebuildableCachePaths != nil else { throw MigrationFailure("此项目不支持删除后重新生成。") }
         if !(request.profile.allowsMissingApplication && request.application.path.isEmpty) {
             try await quit(request.application, profile: request.profile)
@@ -137,7 +146,7 @@ final class MigrationApplicationController: MigrationApplicationControlling, Mig
     /// Pure inspection: never calls the application quit path or moves data.
     func inspectProcesses(_ request: MigrationRequest, originalPath: String? = nil, forCacheCleanup: Bool = false, stoppingConflicts: Bool = false) async throws -> MigrationProcessCheckReport {
         let report: MigrationProcessCheckReport = try await call { proxy, finish in
-            proxy.checkMigrationProcesses(profile: request.profile.rawValue, applicationPath: request.application.path, sourcePath: request.source.path, originalPath: originalPath, forCacheCleanup: forCacheCleanup, stopConflicts: stoppingConflicts) { response in
+            proxy.checkMigrationProcesses(profile: request.profile.rawValue, applicationPath: request.application.path, sourcePath: request.source.path, originalPath: originalPath, forCacheCleanup: forCacheCleanup, stopConflicts: stoppingConflicts && DistributionCapabilities.controlsOtherApplications) { response in
                 Task { @MainActor in
                     do { finish(.success(try MigrationProcessCheckReport.decodeResponse(response))) }
                     catch { finish(.failure(error)) }
@@ -183,6 +192,9 @@ final class MigrationApplicationController: MigrationApplicationControlling, Mig
         guard let identifier = Bundle.main.bundleIdentifier else { throw MigrationFailure("无法确定应用身份。") }
         let connection = NSXPCConnection(serviceName: identifier + ".migration-helper")
         connection.remoteObjectInterface = NSXPCInterface(with: MacoHelperXPC.self)
+        connection.resume()
+        do { try await SandboxDirectoryGrantClient.authorize(connection) }
+        catch { connection.invalidate(); throw error }
         return try await withCheckedThrowingContinuation { continuation in
             var finished = false
             var timeout: Task<Void, Never>?
@@ -195,7 +207,6 @@ final class MigrationApplicationController: MigrationApplicationControlling, Mig
             }
             connection.interruptionHandler = { Task { @MainActor in finish(.failure(MigrationFailure("退出应用辅助进程中断，请确认应用已退出后重试。"))) } }
             connection.invalidationHandler = { Task { @MainActor in finish(.failure(MigrationFailure("无法连接退出应用辅助进程，请使用完整签名版本。"))) } }
-            connection.resume()
             timeout = Task { @MainActor in
                 do { try await Task.sleep(nanoseconds: timeoutSeconds * 1_000_000_000) }
                 catch { return }

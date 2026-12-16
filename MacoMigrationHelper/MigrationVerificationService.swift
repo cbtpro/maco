@@ -17,6 +17,7 @@ final class MigrationVerificationService {
     func start(_ data: Data) throws {
         guard data.count <= 1024 * 1024 else { throw MigrationFailure("后台任务参数无效。") }
         let job = try JSONDecoder().decode(MigrationVerificationJob.self, from: data)
+        let directoryLease = try SandboxDirectoryGrants.acquire()
         try MigrationVerificationAuthorization.validate(job)
         lock.lock(); defer { lock.unlock() }
         guard !busy else { throw MigrationFailure("已有迁移任务正在运行。") }
@@ -29,6 +30,7 @@ final class MigrationVerificationService {
         }
         status = .init(); busy = true
         DispatchQueue.global(qos: .utility).async { [self] in
+            defer { withExtendedLifetime(directoryLease) {} }
             do {
                 let lease = try MigrationOperationLease.acquire(); defer { withExtendedLifetime(lease) {} }
                 let budget = MigrationWorkBudget(limits: job.record.request.performancePolicy?.limits ?? .balanced, sample: { try MigrationWorkBudget.systemSample(including: self.clientPID) }, cancel: cancellation.check)

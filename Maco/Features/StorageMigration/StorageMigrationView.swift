@@ -29,6 +29,10 @@ struct StorageMigrationView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
                         pageHeader
+                        #if MACO_APP_STORE
+                        Text(L10n.tr("首次扫描请先通过“磁盘授权…”授权内置磁盘；迁移到外置盘前也需授权目标磁盘。授权后点击刷新识别项目，不会自动移动或删除数据。"))
+                            .font(.caption).foregroundStyle(.secondary)
+                        #endif
                         volumeSummary
                         MacoFlowLayout(spacing: 12) {
                             Picker(L10n.tr("磁盘管理功能"), selection: $showingHistory) {

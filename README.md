@@ -138,3 +138,7 @@ Docker 采用「自动备份 + Docker 官方设置迁移」流程，备份完成
 磁盘容量/卷属性读取、同盘原子移动、目录书签授权、符号链接和落盘同步集中在 `Maco/Infrastructure/FileSystem`，供概览、迁移、清理及辅助进程复用。新功能通过协议注入服务，业务层保留授权交互、清理范围及迁移事务规则。接口与接入示例见 [文件系统基础层](docs/architecture/file-system.md)。
 
 操作日志可在侧边栏内查看，支持自动刷新、事件/级别筛选、搜索和复制。通用写入及读取接口见 [操作日志说明](docs/architecture/operation-logging.md)。真实迁移/清理运行期间，调试构建应使用独立 DerivedData，不覆盖正在执行的签名应用及辅助进程。
+
+## Mac App Store 构建
+
+商店版使用 `MacoAppStore` scheme / `AppStore` configuration，独立安装版使用 `Release`。商店辅助进程均启用沙盒，跨进程目录访问使用用户授权书签；迁移前需要用户手动停止相关应用及开发任务。容器管理保留并展示客户端、引擎和权限状态，连接成功后才开放操作；沙盒拒绝会明确提示。见 [发布与验证记录](docs/releases/app-store-2026-12-16.md) 与 [隐私政策](docs/privacy-policy.md)。

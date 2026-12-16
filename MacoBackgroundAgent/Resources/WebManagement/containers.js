@@ -1,39 +1,43 @@
 'use strict';
-const containerState={id:'',environments:[],snapshot:null,selection:new Set(),tab:'containers',jobs:[],space:null,preview:null,log:null,logID:null,search:'',logSearch:'',timer:null,inflight:false,generation:0,autoRefresh:true};
+const containerState={id:'',environments:[],snapshot:null,selection:new Set(),tab:'containers',jobs:[],space:null,preview:null,log:null,logID:null,search:'',logSearch:'',timer:null,inflight:false,generation:0,autoRefresh:true,connectionState:"unknown"};
 const containerNames={start:'启动',stop:'停止',restart:'重启'};
 const containerCategory={Images:'镜像',Containers:'容器可写层','Local Volumes':'数据卷','Build Cache':'构建缓存'};
 const cq=(action,values={})=>api('containers/query',{action,...values});
-const canManageContainers=()=>session?.permissions.some(p=>['administrator','containersManage'].includes(p));
+const canManageContainers=()=>containerState.connectionState==='ready' && session?.permissions.some(p=>['administrator','containersManage'].includes(p));
 function containerIssues(c){const a=[];if(c.oomKilled)a.push('内存不足被终止');if(c.health==='unhealthy')a.push('健康检查失败');if(c.state==='restarting')a.push('反复重启');if(c.state==='exited'&&c.exitCode)a.push('退出码 '+c.exitCode);if(c.restartCount>3)a.push('累计重启 '+c.restartCount+' 次');return a;}
 function containerUUID(){const a=new Uint8Array(16);crypto.getRandomValues(a);a[6]=(a[6]&15)|64;a[8]=(a[8]&63)|128;const h=Array.from(a,x=>x.toString(16).padStart(2,'0')).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);}
 async function containerPage(){
   clearTimeout(containerState.timer);
+  if(session?.containerOperationsAvailable===false){const info=card('App Store 版本说明');add(info,el('p',session.containerUnavailableReason));$('content').replaceChildren(info);return;}
   if(!session.permissions.some(p=>['administrator','containersRead','containersManage'].includes(p)))throw new Error('当前令牌未获容器读取权限。');
-  const response=await cq('environments');if(page!=='containers')return;
+  containerState.connectionState='checking';
+  let response;try{response=await cq('environments');}catch(e){containerState.connectionState=e.connectionState||'unavailable';const info=card('容器连接状态');add(info,el('p',containerConnectionTitle()),el('p',e.message,'danger'),button('重新检测',containerPage));$('content').replaceChildren(info);return;}if(page!=='containers')return;
   containerState.environments=response.environments||[];
   if(!containerState.environments.some(e=>e.id===containerState.id))containerState.id=(containerState.environments.find(e=>e.isLocal&&e.isCurrent)||containerState.environments.find(e=>e.isLocal)||containerState.environments[0])?.id||'';
   drawContainers();await refreshContainers();
 }
+function containerConnectionTitle(){return ({unknown:'尚未检测容器引擎',checking:'正在检测容器引擎',ready:'容器引擎已连接',notRunning:'容器引擎尚未就绪，请打开 Docker Desktop / OrbStack 后重试',permissionRequired:'容器目录访问未获授权',sandboxDenied:'系统拒绝连接本地套接字：与引擎未启动不同，目录授权不一定能解除沙盒限制',clientMissing:'未找到容器客户端',remoteOnly:'远程连接仅供识别',unavailable:'容器引擎暂不可达'})[containerState.connectionState]||'容器引擎暂不可达';}
 function containerEnvironment(){return containerState.environments.find(e=>e.id===containerState.id);}
 async function refreshContainers(){
   clearTimeout(containerState.timer);if(page!=='containers'||containerState.inflight)return;containerState.inflight=true;
   const generation=containerState.generation,id=containerState.id;
   try{
     const result=await cq('jobs');if(page!=='containers'||generation!==containerState.generation)return;containerState.jobs=result.jobs||[];
-    if(['containers','projects'].includes(containerState.tab)&&containerEnvironment()?.isLocal){const result=await cq('snapshot',{environmentID:id,includeMetrics:true});if(page!=='containers'||generation!==containerState.generation)return;containerState.snapshot=result.snapshot;}
+    if(['containers','projects'].includes(containerState.tab)&&containerEnvironment()?.isLocal){const result=await cq('snapshot',{environmentID:id,includeMetrics:true});if(page!=='containers'||generation!==containerState.generation)return;containerState.snapshot=result.snapshot;containerState.connectionState=result.snapshot?"ready":"unavailable";}
     if(containerState.tab==='logs'&&containerState.logID){const result=await cq('logs',{environmentID:id,containerID:containerState.logID});if(page!=='containers'||generation!==containerState.generation)return;containerState.log=result.log;}
     if(!document.activeElement?.matches('input,select,textarea')&&!document.querySelector('dialog[open]'))drawContainerBody();
-  }catch(e){if(generation===containerState.generation){notice(e.message);drawContainerBody();}}
-  finally{containerState.inflight=false;if(page==='containers'&&containerState.autoRefresh)containerState.timer=setTimeout(()=>safe(refreshContainers),containerState.tab==='jobs'?2000:5000);}
+  }catch(e){if(generation===containerState.generation){containerState.connectionState=e.connectionState||"unavailable";notice(e.message);drawContainers();}}
+  finally{const status=$('container-connection-state');if(status)status.textContent=containerConnectionTitle();containerState.inflight=false;if(page==='containers'&&containerState.autoRefresh)containerState.timer=setTimeout(()=>safe(refreshContainers),containerState.tab==='jobs'?2000:5000);}
 }
 function drawContainers(){
   const header=card('容器环境'), picker=select(containerState.environments.map(e=>[e.id,e.kind+' · '+e.name]));picker.value=containerState.id;
   picker.addEventListener('change',()=>safe(async()=>{
-    containerState.generation++;containerState.id=picker.value;containerState.snapshot=null;containerState.space=null;containerState.preview=null;containerState.log=null;containerState.logID=null;containerState.selection.clear();
+    containerState.generation++;containerState.connectionState='checking';containerState.id=picker.value;containerState.snapshot=null;containerState.space=null;containerState.preview=null;containerState.log=null;containerState.logID=null;containerState.selection.clear();
     drawContainers();if(containerState.inflight){containerState.timer=setTimeout(()=>safe(refreshContainers),500);}else await refreshContainers();
   }));
   const auto=checkbox('自动刷新',containerState.autoRefresh);auto.input.addEventListener('change',()=>{containerState.autoRefresh=auto.input.checked;if(containerState.autoRefresh)safe(refreshContainers);else clearTimeout(containerState.timer);});
   const environment=containerEnvironment();add(header,row(field('所选连接',picker),auto.label,el('span',environment?.isLocal?'本地':'远程 · 仅识别','badge'),button('重新识别',containerPage)),el('p',environment?.endpoint||'未发现连接','meta'),environment?.message?el('p',environment.message,'muted'):null);
+  const status=el('p',containerConnectionTitle(),'meta');status.id='container-connection-state';add(header,status);
   const tabs=row(...[['containers','容器'],['projects','项目'],['space','空间分析'],['jobs','操作任务']].map(([id,name])=>button(name,async()=>{containerState.tab=id;drawContainerBody();if(id==='space'&&!containerState.space)await containerSpace(false);},containerState.tab===id?'primary':'')));
   const body=el('div');body.id='container-body';$('content').replaceChildren(header,tabs,body);drawContainerBody();
 }

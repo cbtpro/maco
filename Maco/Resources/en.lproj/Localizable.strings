@@ -2514,3 +2514,34 @@
 "切换卡片宽度" = "Toggle card width";
 "隐藏卡片" = "Hide card";
 "资源概况" = "Resource summary";
+
+/* App Store distribution capabilities */
+"App Store 版本说明" = "App Store edition";
+"App Store 版暂不提供容器管理：系统沙盒不允许连接 Docker 的 Unix 套接字。独立安装版保留此功能；现有容器与数据不受影响。" = "Container management is not available in the App Store edition because the system sandbox prevents Docker Unix socket connections. The standalone edition retains this feature. Existing containers and data are unaffected.";
+"App Store 版不会关闭其他应用或终止其后台进程。请先保存工作，手动退出相关应用并停止下载、构建及调试任务；Maco 仍会检查实际占用，有冲突时停止操作并显示原因。" = "The App Store edition cannot quit other apps or stop their background processes. Save your work and manually stop related apps, downloads, builds, and debugging tasks first. Maco still checks actual data use and stops with details when a conflict is found.";
+
+"隐私政策" = "Privacy Policy";
+
+/* Sandbox directory authorization */
+"允许只读访问此目录以自动识别浏览器资料，并导入 OpenAI 平台本地存储。不会导入密码库、Cookie 或其他网站数据。" = "Allow read-only access to this folder to discover browser profiles and import OpenAI platform local storage. Password stores, cookies, and other websites are not imported.";
+"授权浏览器资料目录" = "Authorize browser profiles";
+"请选择当前用户的 Library/Application Support 目录。" = "Select your user Library/Application Support folder.";
+"首次扫描请先通过“磁盘授权…”授权内置磁盘；迁移到外置盘前也需授权目标磁盘。授权后点击刷新识别项目，不会自动移动或删除数据。" = "Before your first scan, authorize the internal disk using Disk access. Also authorize the destination before migrating. Refresh after authorization to discover projects; this does not move or delete data.";
+
+/* Container connectivity diagnostics */
+"尚未检测容器引擎" = "Container engine not checked";
+"正在检测容器引擎" = "Checking container engine";
+"容器引擎已连接" = "Container engine connected";
+"容器引擎尚未就绪" = "Container engine not ready";
+"容器目录访问未获授权" = "Container directory access required";
+"系统拒绝连接本地套接字" = "System denied local socket connection";
+"未找到容器客户端" = "Container client not found";
+"容器引擎暂不可达" = "Container engine unreachable";
+"远程连接仅供识别" = "Remote connection: discovery only";
+"检测状态" = "Check status";
+"请先打开 Docker Desktop 或 OrbStack，等待引擎就绪后重新检测。Maco 不会自动启动引擎。" = "Open Docker Desktop or OrbStack, wait for the engine to be ready, then check again. Maco does not start the engine automatically.";
+"本地套接字连接被 macOS 拒绝。这与引擎是否启动是两种情况；目录授权不一定能解除沙盒连接限制。" = "macOS denied the local socket connection. This differs from an engine that is not running; directory authorization may not resolve a sandbox connection restriction.";
+"请选择界面指定的目录。" = "Select the directory specified in this window.";
+"允许读取 Docker 配置以识别本机连接。此授权不修改配置、不启动引擎，也不会解除系统对套接字连接的限制。" = "Allow reading Docker configuration to discover local connections. This does not change configuration, start the engine, or bypass system socket restrictions.";
+"授权容器配置目录" = "Authorize container configuration";
+"外置盘上的客户端可在磁盘管理中授权其所在磁盘。" = "For a client on an external disk, authorize that disk in Disk Management.";

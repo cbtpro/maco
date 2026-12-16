@@ -16,7 +16,7 @@ async function safe(fn) { try { await fn(); } catch (e) { notice(e.message || '�
 async function api(path, body, method) {
   const response = await fetch('/api/v1/' + path, { method: method || (body === undefined ? 'GET' : 'POST'), headers: { Authorization:'Bearer ' + token, ...(body === undefined ? {} : {'Content-Type':'application/json'}) }, body: body === undefined ? undefined : JSON.stringify(body), cache:'no-store', credentials:'omit', redirect:'error', signal:AbortSignal.timeout(16000) });
   const value = await response.json();
-  if (!response.ok) { if (response.status === 401) { $('login').hidden = false; $('content').replaceChildren(); $('connection').textContent = '会话已失效'; } throw new Error(value.error || `HTTP ${response.status}`); }
+  if (!response.ok) { if (response.status === 401) { $('login').hidden = false; $('content').replaceChildren(); $('connection').textContent = '会话已失效'; } const failure=new Error(value.error || `HTTP ${response.status}`);failure.connectionState=value.connectionState;throw failure; }
   return value;
 }
 function card(title) { const n = el('article', null, 'card'); n.append(el('h2', title)); return n; }
@@ -141,6 +141,7 @@ async function skills() {
   $('content').replaceChildren(intro);
   if(!session.permissions.includes('administrator')) {add(intro,el('p','当前是分享会话，无法签发或撤销其他令牌。请从 Maco 原生界面重新打开 Web 管理。','muted'));return;}
   const server=await api('server'), addresses=server.addresses||[location.origin],base=select(addresses.map(a=>[a,a])),name=input('text','我的 AI 工具'),lifetime=select([['3600','1 小时'],['86400','24 小时'],['604800','7 天']]),automation=checkbox('管理自动化任务',false),files=checkbox('执行迁移、恢复和缓存清理',false),containersRead=checkbox('读取容器状态与日志',false),containersManage=checkbox('启动、停止和重启容器',false);
+  if(session?.containerOperationsAvailable===false){containersRead.label.hidden=true;containersManage.label.hidden=true;}
   containersManage.input.addEventListener('change',()=>{if(containersManage.input.checked)containersRead.input.checked=true;});
   containersRead.input.addEventListener('change',()=>{if(!containersRead.input.checked)containersManage.input.checked=false;});
   name.maxLength=120;

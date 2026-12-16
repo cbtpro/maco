@@ -3,11 +3,12 @@ import Charts
 
 struct OverviewView: View {
     @StateObject private var viewModel: OverviewViewModel
-    @StateObject private var monitor = SystemMonitorViewModel()
+    @StateObject private var monitor: SystemMonitorViewModel
     @StateObject private var layout = DashboardLayoutModel(page: "overview")
     private let navigate: (AppSection) -> Void
 
-    init(provider: SystemOverviewProviding = LocalSystemOverviewProvider(), navigate: @escaping (AppSection) -> Void = { _ in }) {
+    init(provider: SystemOverviewProviding = LocalSystemOverviewProvider(), monitor: SystemMonitorViewModel? = nil, navigate: @escaping (AppSection) -> Void = { _ in }) {
+        _monitor = StateObject(wrappedValue: monitor ?? SystemMonitorViewModel())
         _viewModel = StateObject(wrappedValue: OverviewViewModel(provider: provider, historyDirectory: OverviewCapacityHistory.defaultDirectory))
         self.navigate = navigate
     }

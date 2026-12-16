@@ -23,7 +23,9 @@ struct ContainerProjectRow: Identifiable {
 @MainActor
 final class ContainerViewModel: ObservableObject {
     @Published private(set) var environments: [ContainerEnvironment] = []
-    @Published var environmentID = "" { didSet { if oldValue != environmentID { generation += 1; snapshot = nil; log = nil; space = nil; preview = nil; selection = []; error = nil } } }
+    @Published var environmentID = "" { didSet { if oldValue != environmentID { generation += 1; snapshot = nil; log = nil; space = nil; preview = nil; selection = []; error = nil; connectionState = .unknown; connectionCheckedAt = nil } } }
+    @Published private(set) var connectionState: ContainerConnectionState = .unknown
+    @Published private(set) var connectionCheckedAt: Date?
     @Published private(set) var snapshot: ContainerSnapshot?
     @Published private(set) var log: ContainerLog?
     @Published private(set) var space: ContainerSpaceReport?
@@ -64,32 +66,35 @@ final class ContainerViewModel: ObservableObject {
         if logQuery.isEmpty { return log.text }
         return log.text.components(separatedBy: .newlines).filter { $0.localizedStandardContains(logQuery) }.joined(separator: "\n")
     }
-    var canAct: Bool { environment?.isLocal == true && !busy && !jobs.contains { ["queued","running"].contains($0.state) } }
+    var canAct: Bool { connectionState == .ready && snapshot != nil && environment?.isLocal == true && !busy && !jobs.contains { ["queued","running"].contains($0.state) } }
     func metric(_ id: String) -> ContainerMetric? { snapshot?.metrics.first { $0.id == id } }
     func discover() async {
         guard !busy else { return }; busy = true; defer { busy = false }
+        connectionState = .checking
         do {
             let values = try await service.request(.init(action: .environments)).environments ?? []
             environments = values
             if !values.contains(where: { $0.id == environmentID }) { environmentID = values.first(where: { $0.isCurrent && $0.isLocal })?.id ?? values.first(where: \.isLocal)?.id ?? values.first?.id ?? "" }
+            connectionState = environment.map { $0.isLocal ? .checking : .remoteOnly } ?? .clientMissing
+            connectionCheckedAt = Date()
             error = values.isEmpty ? L10n.tr("未识别到容器连接。请安装或打开 Docker Desktop / OrbStack。") : nil
-        } catch { self.error = error.localizedDescription }
+        } catch { environments = []; environmentID = ""; self.error = error.localizedDescription; connectionState = .classify(error.localizedDescription); connectionCheckedAt = Date() }
     }
-    func refresh() async {
+    func refresh(detectConnection: Bool = false) async {
         guard !busy else { return }
         busy = true; defer { busy = false }
         var jobsFailure: String?
         do { jobs = try await service.request(.init(action: .jobs)).jobs ?? [] } catch { jobsFailure = error.localizedDescription; self.error = jobsFailure }
-        if page == "jobs" { error = jobsFailure; return }
-        if page == "space" { return }
+        if page == "jobs" && !detectConnection { error = jobsFailure; return }
+        if page == "space" && !detectConnection { return }
         guard !spaceBusy, let environment, environment.isLocal else { return }
         let stamp = generation
         do {
             let response = try await service.request(.init(action: .snapshot, environmentID: environment.id))
             guard stamp == generation else { return }
-            snapshot = response.snapshot; selection.formIntersection(Set(rows.map(\.id))); error = jobsFailure
+            snapshot = response.snapshot; connectionState = snapshot == nil ? .unavailable : .ready; connectionCheckedAt = Date(); selection.formIntersection(Set(rows.map(\.id))); error = jobsFailure
             if detailTab == "logs", focused != nil { await loadLogs() }
-        } catch { if stamp == generation { self.error = error.localizedDescription } }
+        } catch { if stamp == generation { self.error = error.localizedDescription; connectionState = .classify(error.localizedDescription); connectionCheckedAt = Date() } }
     }
     func loadLogs() async {
         guard !logBusy, let row = focused else { return }
@@ -136,8 +141,16 @@ final class ContainerViewModel: ObservableObject {
         let identifier = environment?.kind == "OrbStack" ? "dev.kdrag0n.OrbStack" : "com.docker.docker"
         if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: identifier) { NSWorkspace.shared.openApplication(at: url, configuration: .init()) }
     }
+    func authorizeConfigurationDirectory() async {
+        do {
+            let authorized = try DirectoryPermissionPicker.authorize(UserDirectories.home.appendingPathComponent(".docker", isDirectory: true),
+                message: "允许读取 Docker 配置以识别本机连接。此授权不修改配置、不启动引擎，也不会解除系统对套接字连接的限制。", prompt: "授权容器配置目录")
+            if authorized { await discover(); await refresh(detectConnection: true) }
+        } catch { self.error = error.localizedDescription }
+    }
     func observe() async {
         await discover()
+        await refresh(detectConnection: true)
         while !Task.isCancelled {
             if autoRefresh { await refresh() }
             do { try await Task.sleep(nanoseconds: page == "jobs" ? 2_000_000_000 : 5_000_000_000) } catch { return }

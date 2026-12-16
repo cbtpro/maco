@@ -235,7 +235,7 @@ final class StorageMigrationViewModel: ObservableObject {
 
     func authorizeDisk(_ url: URL) {
         guard !isBusy else { return }
-        do { _ = try authorization.authorizeVolumeRoot(url) }
+        do { _ = try authorization.authorizeVolumeRoot(url); scan(forceCapacityRefresh: false) }
         catch is CancellationError { }
         catch { errorMessage = error.localizedDescription }
     }

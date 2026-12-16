@@ -18,9 +18,17 @@ private final class MigrationHelperDelegate: NSObject, NSXPCListenerDelegate {
 }
 
 private final class MigrationApplicationControlService: NSObject, MacoHelperXPC {
+    private var directoryGrantLease: SandboxDirectoryLease?
+    func authorizeDirectories(_ data: Data, reply: @escaping (String?) -> Void) {
+        do { directoryGrantLease = try SandboxDirectoryGrants.install(data); reply(nil) } catch { reply(error.localizedDescription) }
+    }
     func readSubscriptionUsage(reply: @escaping (Data?, String?) -> Void) {
         Task.detached(priority: .utility) {
-            do { reply(try CodexUsageQuery.read(), nil) }
+            do {
+                let directoryLease = try SandboxDirectoryGrants.acquire()
+                defer { withExtendedLifetime(directoryLease) {} }
+                reply(try CodexUsageQuery.read(), nil)
+            }
             catch CodexUsageQueryError.missing { reply(nil, "codexMissing") }
             catch CodexUsageQueryError.timeout { reply(nil, "codexTimeout") }
             catch { reply(nil, "codexUnavailable") }
@@ -60,6 +68,7 @@ private final class MigrationApplicationControlService: NSObject, MacoHelperXPC 
     init(parentIdentifier: String, clientPID: Int32) { self.parentIdentifier = parentIdentifier; jobs = MigrationBackgroundJobService(clientPID: clientPID); verification = MigrationVerificationService(clientPID: clientPID) }
 
     func quitApplication(bundleIdentifier: String, applicationPath: String, profile: String, reply: @escaping (String?) -> Void) {
+        guard DistributionCapabilities.controlsOtherApplications else { reply(L10n.tr(DistributionCapabilities.manualProcessPreparation)); return }
         Task { @MainActor in
             let url = URL(fileURLWithPath: applicationPath).resolvingSymlinksInPath()
             guard let migrationProfile = MigrationProfile(rawValue: profile),
@@ -97,6 +106,7 @@ private final class MigrationApplicationControlService: NSObject, MacoHelperXPC 
     }
     /// Explicit user action only. No SIGKILL, no service unload, no simulator erase.
     func stopDeveloperTasks(applicationPath: String, reply: @escaping (String?) -> Void) {
+        guard DistributionCapabilities.controlsOtherApplications else { reply(L10n.tr(DistributionCapabilities.manualProcessPreparation)); return }
         Task { @MainActor in
             let xcode = URL(fileURLWithPath: applicationPath).resolvingSymlinksInPath()
             guard await Task.detached(priority: .utility, operation: { MigrationApplicationSignature.isTrustedXcode(at: xcode) }).value else {
@@ -163,7 +173,11 @@ private final class MigrationApplicationControlService: NSObject, MacoHelperXPC 
     func inspectWallpaperCaches(reply: @escaping (Data?, String?) -> Void) {
         // No path/command arguments: only this account's fixed wallpaper locations can be read.
         Task.detached(priority: .utility) {
-            do { reply(try JSONEncoder().encode(WallpaperCacheCatalog.scan()), nil) }
+            do {
+                let directoryLease = try SandboxDirectoryGrants.acquire()
+                defer { withExtendedLifetime(directoryLease) {} }
+                reply(try JSONEncoder().encode(WallpaperCacheCatalog.scan()), nil)
+            }
             catch { reply(nil, error.localizedDescription) }
         }
     }
@@ -177,8 +191,14 @@ private final class MigrationApplicationControlService: NSObject, MacoHelperXPC 
                     ?? (bundle.object(forInfoDictionaryKey: "CFBundleName") as? String) ?? url.deletingPathExtension().lastPathComponent,
                                                bundleIdentifier: id, path: url.resolvingSymlinksInPath().path)
             }
-            let candidates = await Task.detached { MigrationCatalog.discover(applications: apps, estimateBudget: 0) }.value
-            do { reply(try JSONEncoder().encode(candidates), nil) }
+            do {
+                let candidates = try await Task.detached {
+                    let directoryLease = try SandboxDirectoryGrants.acquire()
+                    defer { withExtendedLifetime(directoryLease) {} }
+                    return MigrationCatalog.discover(applications: apps, estimateBudget: 0)
+                }.value
+                reply(try JSONEncoder().encode(candidates), nil)
+            }
             catch { reply(nil, "自动识别未返回有效数据。") }
         }
     }
@@ -294,7 +314,7 @@ private final class MigrationApplicationControlService: NSObject, MacoHelperXPC 
                 }
                 var seen = Set<String>()
                 report.conflicts = report.conflicts.filter { seen.insert(String($0.pid) + ":" + $0.reason).inserted }
-                if stopConflicts && !forCacheCleanup && !report.conflicts.isEmpty {
+                if DistributionCapabilities.controlsOtherApplications && stopConflicts && !forCacheCleanup && !report.conflicts.isEmpty {
                     var stopped = false
                     var attempted = Set<Int32>()
                     for conflict in report.conflicts {

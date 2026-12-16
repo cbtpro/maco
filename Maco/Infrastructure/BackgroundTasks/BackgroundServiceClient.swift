@@ -17,15 +17,16 @@ private final class BackgroundReply<Value>: @unchecked Sendable {
 }
 
 enum BackgroundServiceClient {
-    static func call<Value>(_ connection: NSXPCConnection, interface: Protocol,
+    static func call<Value>(_ connection: NSXPCConnection, interface: Protocol, directoryGrants: Bool = false,
                             _ invoke: @escaping (Any, @escaping (Value) -> Void) -> Void) async throws -> Value {
         defer { connection.invalidate() }
+        connection.remoteObjectInterface = NSXPCInterface(with: interface)
+        connection.resume()
+        if directoryGrants { try await SandboxDirectoryGrantClient.authorize(connection) }
         return try await withCheckedThrowingContinuation { continuation in
             let once = BackgroundReply(continuation)
-            connection.remoteObjectInterface = NSXPCInterface(with: interface)
             connection.interruptionHandler = { once.finish(.failure(BackgroundServiceError(message: "后台服务连接中断。"))) }
             connection.invalidationHandler = { once.finish(.failure(BackgroundServiceError(message: "后台服务未连接，请检查服务状态。"))) }
-            connection.resume()
             let proxy = connection.remoteObjectProxyWithErrorHandler { once.finish(.failure($0)) }
             invoke(proxy) { once.finish(.success($0)) }
             DispatchQueue.global().asyncAfter(deadline: .now() + 15) {
@@ -35,7 +36,7 @@ enum BackgroundServiceClient {
     }
     static func helper<Value>(_ invoke: @escaping (MacoHelperXPC, @escaping (Value) -> Void) -> Void) async throws -> Value {
         guard let identifier = Bundle.main.bundleIdentifier else { throw BackgroundTaskError.invalidConfiguration }
-        return try await call(NSXPCConnection(serviceName: identifier + ".migration-helper"), interface: MacoHelperXPC.self) { proxy, finish in
+        return try await call(NSXPCConnection(serviceName: identifier + ".migration-helper"), interface: MacoHelperXPC.self, directoryGrants: true) { proxy, finish in
             guard let proxy = proxy as? MacoHelperXPC else { return }
             invoke(proxy, finish)
         }

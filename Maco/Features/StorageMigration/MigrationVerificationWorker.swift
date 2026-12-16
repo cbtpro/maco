@@ -146,6 +146,7 @@ final class MigrationVerificationSession {
     #if !MACO_TEST_HOST
     private func run(_ operation: MigrationVerificationJob.Operation, role: MigrationVerificationRole,
                      progress: @escaping (Int64, Int) -> Void) async throws -> MigrationVerificationStatus {
+        try await SandboxDirectoryGrantClient.authorize(connection, additional: [record.request.sourceParent, record.request.targetRoot] + (record.externalSDK.map { [$0] } ?? []))
         let data = try JSONEncoder().encode(MigrationVerificationJob(operation: operation, record: record, role: role))
         let error: String? = try await rpc { $0.startVerification(data, reply: $1) }
         if let error { throw MigrationFailure(message: error) }

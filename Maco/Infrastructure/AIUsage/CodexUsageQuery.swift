@@ -50,7 +50,7 @@ enum CodexUsageQuery {
     }
 
     private static func executable() -> URL? {
-        let fm = FileManager.default, home = FileManager.default.homeDirectoryForCurrentUser
+        let fm = FileManager.default, home = UserDirectories.home
         var candidates = ["/opt/homebrew/bin/codex", "/usr/local/bin/codex",
                           "/Applications/Codex.app/Contents/Resources/codex"].map { URL(fileURLWithPath: $0) }
         candidates += [home.appendingPathComponent(".local/bin/codex"), home.appendingPathComponent(".npm-global/bin/codex")]

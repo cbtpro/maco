@@ -113,6 +113,8 @@ struct GeneralSettingsView: View {
                         Text(L10n.tr("在组件右上角显示名称，方便定位界面问题。")).font(.caption).foregroundStyle(MacoPalette.secondary)
                     }.macoCard()
                     #endif
+                    Link(L10n.tr("隐私政策"), destination: URL(string: "https://github.com/cbtpro/maco/blob/main/docs/privacy-policy.md")!)
+                        .font(.callout)
                     Text("Maco " + (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "") +
                          " · " + (Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""))
                         .font(.caption).foregroundStyle(MacoPalette.secondary)

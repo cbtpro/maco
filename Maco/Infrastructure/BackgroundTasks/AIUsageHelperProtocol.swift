@@ -1,7 +1,7 @@
 import Foundation
 
 /// The login agent's helper exposes only querying. Credential changes are restricted to the main app.
-@objc protocol MacoAIUsageReadingXPC {
+@objc protocol MacoAIUsageReadingXPC: MacoDirectoryGrantXPC {
     func refreshAIUsage(_ kind: String, reply: @escaping (Data?, String?) -> Void)
     func aiUsageCredentialStatus(reply: @escaping (Data?, String?) -> Void)
 }

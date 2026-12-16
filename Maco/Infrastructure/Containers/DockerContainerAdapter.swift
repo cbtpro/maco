@@ -16,18 +16,21 @@ struct DockerContainerAdapter: ContainerEngineAdapting {
     private static let configurationProbe = BoundedFileProbe<Data>()
     var runner: BoundedProcessRunning = BoundedProcessRunner()
     var executable: @Sendable () throws -> URL = DockerContainerAdapter.locateCLI
-    var home = FileManager.default.homeDirectoryForCurrentUser
+    var home = UserDirectories.home
     static func locateCLI() throws -> URL {
-        var roots = [URL(fileURLWithPath: "/Applications"), FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Applications")]
+        var roots = [URL(fileURLWithPath: "/Applications"), UserDirectories.home.appendingPathComponent("Applications")]
         roots += (FileManager.default.mountedVolumeURLs(includingResourceValuesForKeys: nil, options: [.skipHiddenVolumes]) ?? []).map { $0.appendingPathComponent("Applications") }
         let candidates = [URL(fileURLWithPath: "/usr/local/bin/docker"), URL(fileURLWithPath: "/opt/homebrew/bin/docker")]
             + roots.flatMap { [$0.appendingPathComponent("Docker.app/Contents/Resources/bin/docker"), $0.appendingPathComponent("OrbStack.app/Contents/MacOS/xbin/docker")] }
+        var permissionDenied = false
         for value in candidates {
             let path = value.resolvingSymlinksInPath()
-            guard FileManager.default.isExecutableFile(atPath: path.path), let handle = try? FileHandle(forReadingFrom: path) else { continue }
+            guard FileManager.default.isExecutableFile(atPath: path.path) else { continue }
+            guard let handle = try? FileHandle(forReadingFrom: path) else { permissionDenied = true; continue }
             let magic = try? handle.read(upToCount: 4); try? handle.close()
             if let magic, [[0xcf,0xfa,0xed,0xfe],[0xca,0xfe,0xba,0xbe],[0xca,0xfe,0xba,0xbf],[0xfe,0xed,0xfa,0xcf]].contains(Array(magic)) { return path }
         }
+        if permissionDenied { throw ContainerFailure("已发现 Docker 客户端，但读取权限不足，请授权客户端所在目录后重试。") }
         throw ContainerFailure("未找到 Docker 客户端，请安装或打开 Docker Desktop / OrbStack 后重试。")
     }
     private func call(_ arguments: [String], timeout: TimeInterval = 6, tail: Bool = false, limit: Int = 2 * 1024 * 1024) async throws -> BoundedProcessOutput {

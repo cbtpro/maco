@@ -109,6 +109,9 @@ actor WebManagementRouter {
                 audit("files." + command.action.rawValue, grant); return .init(status: 202, body: result)
             }
             return .error(404, "接口不存在。")
+        } catch let error as ContainerFailure {
+            return (try? .json(["error": SecurityAudit.text(error.localizedDescription, maximumBytes: 1024),
+                                "connectionState": ContainerConnectionState.classify(error.localizedDescription).rawValue], status: 503)) ?? .error(503, "容器服务不可用。")
         } catch let error as WebManagementFailure { return .error(error.status, error.message) }
         catch is SecurityValidationFailure { return .error(400, "请求 JSON 包含无效、重复、过深或不支持的字段。") }
         catch is DecodingError { return .error(400, "请求 JSON 格式或字段无效。") }

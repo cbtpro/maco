@@ -51,7 +51,7 @@ struct MigrationProcessInspectionView: View {
                     }
                     if let error = model.error { Text(error).foregroundStyle(.orange).textSelection(.enabled) }
                     if let timestamp = model.timestamp { Text(L10n.format("检查时间：%@", L10n.date(timestamp))).foregroundStyle(.secondary) }
-                    Text(L10n.tr("这是当前进程状态的快照，不代表迁移已获准。开始前仍会请求相关应用正常退出并重新检查，失败时不会移动原件。"))
+                    Text(L10n.tr(DistributionCapabilities.controlsOtherApplications ? "这是当前进程状态的快照，不代表迁移已获准。开始前仍会请求相关应用正常退出并重新检查，失败时不会移动原件。" : DistributionCapabilities.manualProcessPreparation))
                         .foregroundStyle(.secondary)
                 }.font(.caption).frame(maxWidth: .infinity, alignment: .leading).padding(6)
             }

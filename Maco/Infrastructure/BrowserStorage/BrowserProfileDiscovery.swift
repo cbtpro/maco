@@ -2,7 +2,7 @@ import AppKit
 import Foundation
 
 enum BrowserProfileDiscovery {
-    static func profiles(home: URL = FileManager.default.homeDirectoryForCurrentUser, running: Set<String>? = nil) -> [BrowserStorageProfile] {
+    static func profiles(home: URL = UserDirectories.home, running: Set<String>? = nil) -> [BrowserStorageProfile] {
         let running = running ?? Set(NSWorkspace.shared.runningApplications.compactMap(\.bundleIdentifier))
         let base = home.appendingPathComponent("Library/Application Support", isDirectory: true)
         var profiles: [BrowserStorageProfile] = []
@@ -22,7 +22,7 @@ enum BrowserProfileDiscovery {
     static func validDirectory(_ value: String) -> Bool {
         value == "Default" || value.range(of: #"^Profile [0-9]{1,6}$"#, options: .regularExpression) != nil
     }
-    static func source(_ id: String, home: URL = FileManager.default.homeDirectoryForCurrentUser, running: Set<String>? = nil) throws -> URL {
+    static func source(_ id: String, home: URL = UserDirectories.home, running: Set<String>? = nil) throws -> URL {
         guard let profile = profiles(home: home, running: running).first(where: { $0.id == id }) else { throw BrowserStorageError.unavailable }
         guard !profile.running else { throw BrowserStorageError.running }
         return home.appendingPathComponent("Library/Application Support/" + profile.browser.relativeDirectory)

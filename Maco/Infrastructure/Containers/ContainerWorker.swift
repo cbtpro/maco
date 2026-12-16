@@ -72,6 +72,8 @@ actor ContainerWorker: ContainerProviding {
         defer { withExtendedLifetime(lease) {} }
         var value = job; value.state = "running"
         do {
+            let directoryLease = try SandboxDirectoryGrants.acquire()
+            defer { withExtendedLifetime(directoryLease) {} }
             try persist(value)
             for id in job.containerIDs {
                 do {

@@ -2,7 +2,7 @@ import Foundation
 
 enum WebSkillDocument {
     static func render(host: String, token: String, grant: WebAccessGrant) -> String {
-        """
+        let document = """
         ---
         name: maco-management
         description: Manage this Mac through Maco's authenticated local API.
@@ -42,6 +42,7 @@ enum WebSkillDocument {
         File work runs in the native Maco engine. Keep Maco open while using these operations; other Web monitoring and scheduled tasks continue after closing Maco. Existing durable migration journals retain interruption recovery. Web preflight approvals expire after an app restart; inspect existing history before creating another migration.
 
         ## Containers
+        First inspect engine connectivity. Not running, missing directory authorization, and macOS refusing a Unix socket connection are distinct states. Never change daemon network exposure or filesystem permissions to bypass a failure. A successful snapshot is required before offering a lifecycle operation.
         POST /containers/query with JSON. Requires containersRead (or administrator) for reads, containersManage (or administrator) for lifecycle changes. Existing read/files/automation permissions do not grant container access. Logs may contain business-sensitive information; share them only as requested.
         - {"action":"environments"} discovers Docker Desktop / OrbStack connections. Remote contexts are identified but not connected in this version. This never changes the terminal's current context.
         - {"action":"snapshot","environmentID":"<id>","includeMetrics":true} returns containers, Compose project/service names, ports, health, exit codes, mounts, CPU and memory. Poll no faster than once per 5 seconds. A truncated snapshot must not be used to approve a whole-project operation.
@@ -51,5 +52,6 @@ enum WebSkillDocument {
         - {"action":"lifecycle","environmentID":"<id>","containerIDs":["<full id>"],"lifecycle":"start|stop|restart","operationID":"<new UUID>","confirmed":true} starts a durable asynchronous job. First explain the exact engine and containers to the user. Stop/restart interrupts those services. Use the SAME operationID only when retrying the same request after uncertainty; conflicting reuse is rejected. A project operation additionally supplies project and the complete reviewed containerIDs; changed membership requires a new review. Maximum 50 containers. No arbitrary commands, Docker API proxy, shell, image pulls, deletion, or volume deletion is exposed.
         - {"action":"jobs"} returns up to 20 recent jobs and per-container results. Completed jobs remain visible. Interrupted work is not automatically replayed; inspect real container states before issuing another action. Container services remain available through the background agent after quitting Maco.
         """
+        return document
     }
 }

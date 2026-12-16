@@ -1,6 +1,6 @@
 import Foundation
 
-@objc protocol MacoHelperXPC {
+@objc protocol MacoHelperXPC: MacoDirectoryGrantXPC {
     func startVerification(_ data: Data, reply: @escaping (String?) -> Void)
     func verificationStatus(reply: @escaping (Data?) -> Void)
     func verificationManifestChunk(_ offset: Int, reply: @escaping (Data?) -> Void)

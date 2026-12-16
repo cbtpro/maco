@@ -13,6 +13,28 @@ struct ContainerManagementView: View {
                             HStack(spacing: 22) { environmentSummary }
                             VStack(alignment: .leading, spacing: 10) { environmentSummary }
                         }.font(.callout).macoCard(padding: 14)
+                        HStack(spacing: 10) {
+                            Label(L10n.tr(model.connectionState.titleKey), systemImage: model.connectionState == .ready ? "checkmark.circle.fill" : "network")
+                                .foregroundStyle(model.connectionState == .ready ? Color.green : Color.secondary)
+                            Spacer()
+                            if let checked = model.connectionCheckedAt { Text(checked.formatted(date: .omitted, time: .standard)).foregroundStyle(.secondary) }
+                            Button(L10n.tr("检测状态")) { Task { await model.discover(); await model.refresh(detectConnection: true) } }.disabled(model.busy)
+                        }.font(.callout).macoCard(padding: 14)
+                        #if MACO_APP_STORE
+                        HStack {
+                            Button(L10n.tr("授权容器配置目录")) { Task { await model.authorizeConfigurationDirectory() } }.disabled(model.busy)
+                            Text(L10n.tr("外置盘上的客户端可在磁盘管理中授权其所在磁盘。"))
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                        #endif
+                        if model.connectionState == .unavailable || model.connectionState == .notRunning {
+                            Text(L10n.tr("请先打开 Docker Desktop 或 OrbStack，等待引擎就绪后重新检测。Maco 不会自动启动引擎。"))
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                        if model.connectionState == .sandboxDenied {
+                            Text(L10n.tr("本地套接字连接被 macOS 拒绝。这与引擎是否启动是两种情况；目录授权不一定能解除沙盒连接限制。"))
+                                .font(.caption).foregroundStyle(.orange)
+                        }
                         if let error = model.error { Label(error, systemImage: "exclamationmark.triangle").font(.callout).foregroundStyle(.orange).textSelection(.enabled) }
                         if let message = model.environment?.message { Text(message).font(.caption).foregroundStyle(.secondary) }
                         Picker(L10n.tr("容器管理页面"), selection: $model.page) {

@@ -129,7 +129,8 @@ targets:
     sources:
       - Maco/Shared/MacoPalette.swift
       - MacoCalendarWidget
-      - Maco/Shared
+      - path: Maco/Shared
+        excludes: [DiskIOChart.swift, StorageVolumeCard.swift, TaskProgressBar.swift, MacoDesignSystem.swift, MacoWindowLayout.swift]
       - path: docs/licenses/holiday-cn-LICENSE.txt
         buildPhase: resources
       - path: Maco/Resources
@@ -178,6 +179,7 @@ targets:
       - Maco/Infrastructure/Security
       - MacoMigrationHelper
       - Maco/Infrastructure/AIUsage/CodexUsageQuery.swift
+      - Maco/Features/AIUsage/AIUsageModels.swift
       - Maco/Infrastructure/FileSystem
       - Maco/Infrastructure/Logging
       - Maco/Infrastructure/Process
@@ -249,6 +251,10 @@ targets:
         MacoBackgroundGroupIdentifier: $(MACO_BACKGROUND_GROUP_IDENTIFIER)
         MacoParentBundleIdentifier: $(MACO_PRODUCT_BUNDLE_IDENTIFIER)
         MacoDevelopmentTeam: $(DEVELOPMENT_TEAM)
+        XPCService:
+          ServiceType: Application
+          RunLoopType: NSRunLoop
+          JoinExistingSession: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(MACO_PRODUCT_BUNDLE_IDENTIFIER).background-agent.container-helper
@@ -385,7 +391,11 @@ targets:
     type: bundle.unit-test
     platform: macOS
     sources:
-      - MacoTests
+      - path: MacoTests
+        excludes: [Fixtures/OpenAIBrowserLevelDB]
+      - path: MacoTests/Fixtures/OpenAIBrowserLevelDB
+        type: folder
+        buildPhase: resources
     dependencies:
       - target: Maco
     settings:

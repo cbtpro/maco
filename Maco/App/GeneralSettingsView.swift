@@ -1,5 +1,17 @@
 import SwiftUI
 
+struct MacoSettingsCommands: Commands {
+    @Environment(\.openWindow) private var openWindow
+    var body: some Commands {
+        CommandGroup(replacing: .appSettings) {
+            Button(L10n.tr("设置…")) {
+                openWindow(id: "settings")
+                NSApp.activate(ignoringOtherApps: true)
+            }.keyboardShortcut(",", modifiers: .command)
+        }
+    }
+}
+
 private enum MacoSettingsSection: String, CaseIterable, Identifiable {
     case general, shortcuts, web, privacy
     var id: String { rawValue }
@@ -14,32 +26,52 @@ private enum MacoSettingsSection: String, CaseIterable, Identifiable {
 struct MacoSettingsView: View {
     @SceneStorage("maco.settings.section") private var selection = MacoSettingsSection.general.rawValue
     var body: some View {
-        HStack(alignment: .top, spacing: 0) {
-            VStack(alignment: .leading, spacing: 8) {
-                Text(L10n.tr("设置")).font(.title2.weight(.medium)).padding(.bottom, 18)
-                ForEach(MacoSettingsSection.allCases) { item in
-                    Button { selection = item.rawValue } label: {
-                        Label(item.title, systemImage: item.symbol)
-                            .font(.callout.weight(selection == item.rawValue ? .medium : .regular))
-                            .frame(maxWidth: .infinity, alignment: .leading).padding(12)
-                            .foregroundStyle(selection == item.rawValue ? MacoPalette.accent : MacoPalette.ink)
-                            .background(selection == item.rawValue ? MacoPalette.accent.opacity(0.09) : .clear,
-                                        in: RoundedRectangle(cornerRadius: 10))
-                    }.buttonStyle(.plain)
+        GeometryReader { geometry in
+            VStack(alignment: .leading, spacing: 0) {
+                if geometry.size.width < 820 {
+                    MacoFlowLayout(spacing: 8) {
+                        ForEach(MacoSettingsSection.allCases) { item in sectionButton(item) }
+                    }.padding(16)
+                    Divider()
                 }
-                Spacer()
-            }.padding(20).frame(width: 205)
-            Divider()
-            Group {
-                switch MacoSettingsSection(rawValue: selection) ?? .general {
-                case .general: GeneralSettingsView()
-                case .shortcuts: ShortcutSettingsView()
-                case .web: WebManagementView()
-                case .privacy: MacoPrivacyWorkspace()
+                HStack(alignment: .top, spacing: 0) {
+                    if geometry.size.width >= 820 {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(L10n.tr("设置")).font(.title2.weight(.medium)).padding(.bottom, 18)
+                            ForEach(MacoSettingsSection.allCases) { item in sectionButton(item) }
+                            Spacer()
+                        }.padding(20).frame(width: 188)
+                        Divider()
+                    }
+                    selectedContent
                 }
-            }.frame(maxWidth: .infinity, maxHeight: .infinity)
-        }.frame(width: 870, height: 650).macoTheme()
+            }
+        }
+        .frame(minWidth: 640, idealWidth: 900, maxWidth: .infinity, minHeight: 480, idealHeight: 680, maxHeight: .infinity)
+        .macoManagedWindow("MacoSettingsWorkspace", minimumSize: NSSize(width: 640, height: 480))
+        .macoTheme()
     }
+    private func sectionButton(_ item: MacoSettingsSection) -> some View {
+        Button { selection = item.rawValue } label: {
+            Label(item.title, systemImage: item.symbol)
+                .font(.callout.weight(selection == item.rawValue ? .medium : .regular))
+                .padding(12)
+                .foregroundStyle(selection == item.rawValue ? MacoPalette.accent : MacoPalette.ink)
+                .background(selection == item.rawValue ? MacoPalette.accent.opacity(0.09) : .clear,
+                            in: RoundedRectangle(cornerRadius: 10))
+        }.buttonStyle(.plain)
+    }
+    private var selectedContent: some View {
+        Group {
+            switch MacoSettingsSection(rawValue: selection) ?? .general {
+            case .general: GeneralSettingsView()
+            case .shortcuts: ShortcutSettingsView()
+            case .web: WebManagementView()
+            case .privacy: MacoPrivacyWorkspace()
+            }
+        }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
 }
 
 struct GeneralSettingsView: View {

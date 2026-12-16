@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct SystemCleanupView: View {
+    @Environment(\.macoViewport) private var viewport
     @StateObject private var model = CleanupCommandViewModel(commands: [])
     @StateObject private var plans = SpaceReclaimViewModel(plans: [])
     @StateObject private var csv = CleanupCSVViewModel()
@@ -19,6 +20,7 @@ struct SystemCleanupView: View {
 
     var body: some View {
         DebugComponentBoundary("SystemCleanupView") {
+            ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 VStack(alignment: .leading, spacing: 8) {
                     MacoPageHeader(title: "系统清理", subtitle: "按数据类型选择空间方案、缓存清理或工具命令。") {
@@ -35,12 +37,11 @@ struct SystemCleanupView: View {
                     }.labelsHidden().pickerStyle(.segmented).frame(maxWidth: 440)
                 }
                 if section == "commands" {
-                HStack {
+                MacoFlowLayout(spacing: 12) {
                     Picker(L10n.tr("分类"), selection: $model.category) {
                         Text(L10n.tr("全部分类")).tag(CleanupCommandCategory?.none)
                         ForEach(CleanupCommandCategory.allCases) { Text($0.title).tag(Optional($0)) }
                     }.frame(width: 220)
-                    Spacer()
                     TextField(L10n.tr("搜索工具、命令或范围"), text: $model.query)
                         .textFieldStyle(.roundedBorder).frame(width: 220)
                 }
@@ -61,6 +62,7 @@ struct SystemCleanupView: View {
                     }.width(50)
                 }
                 .tableStyle(.inset(alternatesRowBackgrounds: true)).macoTable()
+                .frame(height: max(180, min(460, viewport.height * 0.42)))
                 .contextMenu(forSelectionType: String.self) { ids in
                     if ids.count == 1, let id = ids.first {
                         Button(L10n.tr("复制清理命令")) { model.copy(id) }
@@ -158,6 +160,7 @@ struct SystemCleanupView: View {
                 Button(L10n.tr("好")) { migration.errorMessage = nil }
             } message: { Text(migration.errorMessage ?? "") }
             .padding(24).navigationTitle(L10n.tr("系统清理"))
+            }
         }
     }
     private func reloadCSV() {

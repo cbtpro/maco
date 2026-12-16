@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct SpaceReclaimView: View {
+    @Environment(\.macoViewport) private var viewport
     @ObservedObject private var model: SpaceReclaimViewModel
     private let onRoute: (SpaceReclaimRoute) -> Void
     init(model: SpaceReclaimViewModel? = nil, onRoute: @escaping (SpaceReclaimRoute) -> Void) {
@@ -10,12 +11,11 @@ struct SpaceReclaimView: View {
     var body: some View {
         DebugComponentBoundary("SpaceReclaimView") {
             VStack(alignment: .leading, spacing: 12) {
-                HStack {
+                MacoFlowLayout(spacing: 12) {
                     Picker(L10n.tr("分类"), selection: $model.category) {
                         Text(L10n.tr("全部分类")).tag(SpaceReclaimCategory?.none)
                         ForEach(SpaceReclaimCategory.allCases) { Text($0.title).tag(Optional($0)) }
                     }.frame(width: 220)
-                    Spacer()
                     TextField(L10n.tr("搜索空间方案或数据类型"), text: $model.query)
                         .textFieldStyle(.roundedBorder).frame(width: 220)
                 }
@@ -26,6 +26,7 @@ struct SpaceReclaimView: View {
                     TableColumn(L10n.tr("处理方式")) { row in Text(row.method).lineLimit(1).help(row.method) }.width(110)
                 }
                 .tableStyle(.inset(alternatesRowBackgrounds: true)).macoTable()
+                .frame(height: max(180, min(460, viewport.height * 0.42)))
                 .overlay { if model.rows.isEmpty { Text(L10n.tr("没有匹配的空间方案")).foregroundStyle(.secondary) } }
                 Text(L10n.format("%d 个空间方案", model.rows.count)).font(.caption).foregroundStyle(.secondary)
                 if let row = model.selected {

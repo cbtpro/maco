@@ -1,0 +1,45 @@
+{
+  "title": "Maco · Quiet Utility",
+  "version": 1,
+  "artboards": 6,
+  "pages": 2,
+  "nativeText": true,
+  "editableVectors": true,
+  "productionCodeChanged": true,
+  "boards": [
+    {
+      "slug": "01-overview",
+      "title": "一切井然有序",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "02-monitor",
+      "title": "系统监控",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "overview-edit",
+      "title": "编辑布局",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "monitor-edit",
+      "title": "编辑布局",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "16-dark-overview",
+      "title": "一切井然有序",
+      "page": "04 · 深色与小组件"
+    },
+    {
+      "slug": "dark-monitor",
+      "title": "系统监控",
+      "page": "04 · 深色与小组件"
+    }
+  ],
+  "revision": "2026-12-16",
+  "scope": "Shared editable dashboard grid",
+  "priorNativeJSDUnchanged": true,
+  "prototypeScope": "Board navigation only; sample data, no live operations"
+}

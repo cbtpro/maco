@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct WallpaperCacheView: View {
+    @Environment(\.macoViewport) private var viewport
     @StateObject private var model: WallpaperCacheViewModel
     @State private var selection: String?
     init(model: WallpaperCacheViewModel? = nil) { _model = StateObject(wrappedValue: model ?? WallpaperCacheViewModel()) }
@@ -36,6 +37,7 @@ struct WallpaperCacheView: View {
                     }.width(50)
                 }
                 .tableStyle(.inset(alternatesRowBackgrounds: true)).macoTable()
+                .frame(height: max(180, min(460, viewport.height * 0.42)))
                 .contextMenu(forSelectionType: String.self) { ids in
                     if let id = ids.first, let row = model.rows.first(where: { $0.id == id }) {
                         Button(L10n.tr("复制清理命令")) { model.copy(row) }

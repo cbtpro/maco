@@ -5,6 +5,7 @@ struct StorageVolumeCard: View {
     let volume: StorageVolume
     var diskActivity: DiskIOActivity? = nil
     var diskTrend: DiskIOTrend? = nil
+    var minimumContentHeight: CGFloat = 0
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
@@ -62,6 +63,7 @@ struct StorageVolumeCard: View {
                 .lineLimit(2)
                 .help(volume.url.path)
         }
+        .frame(minHeight: minimumContentHeight, maxHeight: .infinity, alignment: .top)
         .macoCard()
     }
 

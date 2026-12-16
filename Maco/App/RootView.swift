@@ -20,7 +20,10 @@ struct RootView: View {
             NavigationSplitView {
                 sidebar.navigationSplitViewColumnWidth(min: 200, ideal: 224, max: 252)
             } detail: {
-                workspace.frame(maxWidth: .infinity, maxHeight: .infinity).background(MacoPalette.canvas)
+                GeometryReader { geometry in
+                    workspace.environment(\.macoViewport, geometry.size)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity).background(MacoPalette.canvas)
+                }
             }
             .navigationTitle(coordinator.selection?.workspaceTitle ?? "Maco")
             .toolbar {
@@ -75,13 +78,12 @@ struct RootView: View {
             VStack(spacing: 3) {
                 navigationRow(.assistant)
                 navigationRow(.logs)
-                if #available(macOS 14, *) {
-                    SettingsLink { sidebarLabel("设置", symbol: "gearshape", selected: false) }.buttonStyle(.plain)
-                } else {
-                    Button { NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil) } label: {
-                        sidebarLabel("设置", symbol: "gearshape", selected: false)
-                    }.buttonStyle(.plain)
-                }
+                Button {
+                    openWindow(id: "settings")
+                    NSApp.activate(ignoringOtherApps: true)
+                } label: {
+                    sidebarLabel("设置", symbol: "gearshape", selected: false)
+                }.buttonStyle(.plain)
             }.padding(.horizontal, 10).padding(.bottom, 12)
         }.background(MacoPalette.canvas)
     }

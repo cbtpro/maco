@@ -74,7 +74,7 @@ struct MacoPageHeader<Actions: View>: View {
     @ViewBuilder var actions: () -> Actions
     var body: some View {
         ViewThatFits(in: .horizontal) {
-            HStack(alignment: .top, spacing: 20) { heading.frame(minWidth: 240); Spacer(minLength: 12); actions() }
+            HStack(alignment: .top, spacing: 20) { heading.frame(minWidth: 240); Spacer(minLength: 12); actions().fixedSize(horizontal: true, vertical: false) }
             VStack(alignment: .leading, spacing: 12) { heading; actions() }
         }.padding(.bottom, 4)
     }
@@ -210,10 +210,64 @@ struct MacoInspectorRow<Content: View>: View {
     }
 }
 
+/// Preserve each control's readable size and wrap whole controls when the window narrows.
+struct MacoFlowLayout: Layout {
+    var spacing: CGFloat = 8
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        arrangement(width: proposal.width, subviews: subviews).size
+    }
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let layout = arrangement(width: bounds.width, subviews: subviews)
+        for (index, frame) in layout.frames.enumerated() {
+            subviews[index].place(at: CGPoint(x: bounds.minX + frame.minX, y: bounds.minY + frame.minY),
+                anchor: .topLeading, proposal: ProposedViewSize(frame.size))
+        }
+    }
+    private func arrangement(width: CGFloat?, subviews: Subviews) -> (size: CGSize, frames: [CGRect]) {
+        let limit = width.flatMap { $0.isFinite ? max(1, $0) : nil } ?? .greatestFiniteMagnitude
+        var x: CGFloat = 0, y: CGFloat = 0, rowHeight: CGFloat = 0, usedWidth: CGFloat = 0
+        var frames: [CGRect] = []
+        for view in subviews {
+            let ideal = view.sizeThatFits(.unspecified)
+            let size = view.sizeThatFits(ProposedViewSize(width: min(ideal.width, limit), height: nil))
+            if x > 0 && x + size.width > limit { x = 0; y += rowHeight + spacing; rowHeight = 0 }
+            frames.append(CGRect(origin: CGPoint(x: x, y: y), size: size))
+            usedWidth = max(usedWidth, x + size.width)
+            x += size.width + spacing
+            rowHeight = max(rowHeight, size.height)
+        }
+        return (CGSize(width: usedWidth, height: y + rowHeight), frames)
+    }
+}
+
+struct MacoAdaptiveToolbar<Leading: View, Trailing: View>: View {
+    @ViewBuilder var leading: () -> Leading
+    @ViewBuilder var trailing: () -> Trailing
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) { leading().fixedSize(); Spacer(minLength: 12); trailing().fixedSize() }
+            VStack(alignment: .leading, spacing: 10) {
+                leading()
+                trailing()
+            }.frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+}
+
 extension View {
     func macoSheet() -> some View { padding(24).macoTheme() }
     func macoInspectorFooter() -> some View {
         padding(.top, 14).frame(maxWidth: .infinity, alignment: .leading)
             .overlay(alignment: .top) { Rectangle().fill(MacoPalette.border).frame(height: 1) }
+    }
+}
+
+private struct MacoViewportKey: EnvironmentKey {
+    static let defaultValue = CGSize(width: 1024, height: 740)
+}
+extension EnvironmentValues {
+    var macoViewport: CGSize {
+        get { self[MacoViewportKey.self] }
+        set { self[MacoViewportKey.self] = newValue }
     }
 }

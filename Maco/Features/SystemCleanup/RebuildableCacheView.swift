@@ -2,6 +2,7 @@ import SwiftUI
 
 /// User-confirmed cleanup lives here; disk management contains migration and recovery only.
 struct RebuildableCacheView: View {
+    @Environment(\.macoViewport) private var viewport
     @ObservedObject var model: StorageMigrationViewModel
     @State private var selection: String?
     private var rows: [MigrationCandidateRowViewModel] { model.cleanableCandidateRows }
@@ -31,6 +32,7 @@ struct RebuildableCacheView: View {
                     }.width(65)
                 }
                 .tableStyle(.inset(alternatesRowBackgrounds: true)).macoTable()
+                .frame(height: max(180, min(460, viewport.height * 0.42)))
                 .contextMenu(forSelectionType: String.self) { ids in
                     if ids.count == 1, let id = ids.first {
                         Button(L10n.tr("复制清理命令")) { model.copyCacheCleanupCommand(id) }

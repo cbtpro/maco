@@ -30,12 +30,11 @@ struct StorageMigrationView: View {
                     VStack(alignment: .leading, spacing: 16) {
                         pageHeader
                         volumeSummary
-                        HStack(spacing: 12) {
+                        MacoFlowLayout(spacing: 12) {
                             Picker(L10n.tr("磁盘管理功能"), selection: $showingHistory) {
                                 Text(L10n.tr("数据迁移")).tag(false)
                                 Text(L10n.tr("记录与恢复")).tag(true)
                             }.labelsHidden().pickerStyle(.segmented).frame(width: 260).disabled(model.isBusy)
-                            Spacer()
                             if model.batchQueue.count > 1 && !model.isBusy {
                                 Button(L10n.tr("查看批量迁移结果")) { taskWindow.showOperation() }
                             }
@@ -116,9 +115,10 @@ struct StorageMigrationView: View {
     }
 
     private var migrationEntry: some View {
-        HStack {
+        MacoAdaptiveToolbar {
             selectionSummary
-            Spacer()
+        } trailing: {
+            MacoFlowLayout(spacing: 8) {
             Button(L10n.tr("高级自定义迁移（未适配应用）")) { beginMigration(advanced: true) }
             if let sdk = externalSDKSelection {
                 Button(L10n.tr("迁回内置磁盘…")) { model.prepareExternalSDKRestore(sdk) }
@@ -126,6 +126,7 @@ struct StorageMigrationView: View {
             } else {
                 Button(model.selectedCandidates.count > 1 ? L10n.format("批量迁移 %d 项…", model.selectedCandidates.count) : L10n.tr("迁移…")) { beginMigration(advanced: false) }
                     .buttonStyle(MacoButtonStyle(prominent: true)).disabled(model.selectedCandidates.isEmpty)
+            }
             }
         }.disabled(model.isBusy)
     }
@@ -220,7 +221,7 @@ struct StorageMigrationView: View {
     private var pageHeader: some View {
         MacoPageHeader(title: showingHistory ? "迁移记录与恢复" : "磁盘管理",
                        subtitle: showingHistory ? "查看任务状态、继续中断的迁移或恢复数据。" : "选择项目后点击“迁移…”，在独立窗口中设置并检视方案。") {
-            HStack(spacing: 8) {
+            MacoFlowLayout(spacing: 8) {
             Button(L10n.tr("磁盘授权…")) { showingDiskAccess.toggle() }.disabled(model.isBusy)
                 .sheet(isPresented: $showingDiskAccess) {
                     VStack(alignment: .leading, spacing: 12) {

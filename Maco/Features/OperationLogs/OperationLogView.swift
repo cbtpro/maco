@@ -9,7 +9,7 @@ struct OperationLogView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 12) {
                         MacoPageHeader(title: "操作日志", subtitle: "按任务与事件筛选，查看和复制的日志均脱敏。") {
-                            HStack(spacing: 8) {
+                            MacoFlowLayout(spacing: 8) {
                             Toggle(L10n.tr("自动刷新"), isOn: $model.automatic).toggleStyle(.checkbox)
                             Button(L10n.tr("刷新")) { Task { await model.refresh() } }.disabled(model.isLoading)
                             Button(L10n.tr("打开原始日志")) { model.revealFile() }

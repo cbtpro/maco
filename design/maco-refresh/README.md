@@ -1,6 +1,12 @@
 # Maco · Quiet Utility
 
-依据用户提供的 Margin 仪表盘参考图，为 Maco 重新设计的可编辑界面稿。设计数据全部为示例，没有读取真实账号凭据，也没有运行迁移或清理操作。本轮没有修改 SwiftUI 产品界面。
+最新：2026-12-16 可定制仪表盘修订，[概览预览](output/custom-dashboards/png/01-overview.png) · [系统监控预览](output/custom-dashboards/png/02-monitor.png) · [编辑状态](output/custom-dashboards/png/monitor-edit.png) · [可编辑 Sketch](output/custom-dashboards/Maco-Custom-Dashboards.sketch) · [六张画板演示](output/custom-dashboards/index.html)。两页共享卡片网格和编辑工具，支持排序、显示状态、普通／整行宽度、列数和间距；产品中自动持久保存。资源概况与 AI 额度分别作为一个区块参与布局，磁盘逐卷定制。运行 `python3 design/maco-refresh/update_dashboard_design.py` 生成，PNG 通过现有 renderer 输出。原在线 JSD 保持不变。
+
+2026-12-16 概览修订：[浅色预览](output/overview-storage/png/01-overview.png) · [深色预览](output/overview-storage/png/16-dark-overview.png) · [可编辑 Sketch](output/overview-storage/Maco-Overview-Unified-Storage.sketch) · [本地设计稿](output/overview-storage/index.html)。内置与外置存储卷合并到顶部区域，磁盘卡片等宽、同一最小高度；下方负载与建议成对排列，空间变化与关注事项保持同一行高。窄窗口纵向排列。容量按存储卷分别展示，不把可能共享 APFS 容器的容量相加。
+
+修订使用原有设计源，运行 `python3 design/maco-refresh/update_overview_design.py` 生成两张静态画板；按钮表示功能入口，不执行操作。PNG 使用同目录的 `render_previews.cjs`，设置 `MACO_DESIGN_OUT` 为修订目录。旧版在线文件与原生 `.jsd` 保留，尚未覆盖为本次修订。
+
+依据用户提供的 Margin 仪表盘参考图，为 Maco 重新设计的可编辑界面稿。设计数据全部为示例，没有读取真实账号凭据，也没有运行迁移或清理操作。首轮设计交付未修改 SwiftUI 产品界面；后续实现与修订分别记录。
 
 ## 完整版补充设计
 

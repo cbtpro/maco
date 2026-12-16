@@ -2490,3 +2490,27 @@
 "清理完成" = "Cleanup completed";
 
 "可重建缓存清理已完成。实际释放空间以重新扫描和系统磁盘可用空间为准。" = "Rebuildable cache cleanup completed. Check the new scan and system free space for the actual space released.";
+
+/* Custom dashboard layouts */
+"编辑布局" = "Edit layout";
+"完成布局" = "Done editing";
+"布局设置无法读取，原设置已保留。恢复默认布局后可重新保存。" = "Layout settings could not be read. The original settings are preserved. Restore the default layout to save again.";
+"恢复默认布局" = "Restore default layout";
+"没有显示的卡片" = "No visible cards";
+"进入编辑布局，选择要显示的卡片。" = "Edit the layout to choose which cards to show.";
+"拖动卡片标题调整顺序，也可使用前后移动按钮。布局自动保存在本机。" = "Drag a card title to reorder, or use the move buttons. Layouts are saved automatically on this Mac.";
+"布局列数" = "Layout columns";
+"单列" = "One column";
+"双列" = "Two columns";
+"三列" = "Three columns";
+"紧凑间距" = "Compact spacing";
+"已隐藏的卡片" = "Hidden cards";
+"显示卡片" = "Show card";
+"拖动调整顺序" = "Drag to reorder";
+"前移卡片" = "Move card earlier";
+"后移卡片" = "Move card later";
+"普通宽度" = "Standard width";
+"整行宽度" = "Full width";
+"切换卡片宽度" = "Toggle card width";
+"隐藏卡片" = "Hide card";
+"资源概况" = "Resource summary";

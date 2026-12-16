@@ -20,20 +20,19 @@ struct ContainerManagementView: View {
                             Text(L10n.tr("项目")).tag("projects")
                             Text(L10n.tr("空间分析")).tag("space")
                             Text(L10n.tr("操作任务")).tag("jobs")
-                        }.pickerStyle(.segmented).frame(maxWidth: 420)
+                        }.labelsHidden().pickerStyle(.segmented).frame(maxWidth: 420)
                         if model.page == "space" { spacePage.frame(height: max(300, geometry.size.height - 320)) }
                         else if model.page == "jobs" { jobsPage.frame(height: max(300, geometry.size.height - 320)) }
                         else {
-                            HStack {
-                                TextField(L10n.tr("搜索名称、项目、镜像或端口"), text: $model.query).textFieldStyle(.roundedBorder).frame(maxWidth: 320)
+                            MacoFlowLayout(spacing: 10) {
+                                TextField(L10n.tr("搜索名称、项目、镜像或端口"), text: $model.query).textFieldStyle(.roundedBorder).frame(width: 260)
                                 Toggle(L10n.tr("仅显示异常"), isOn: $model.onlyIssues).toggleStyle(.checkbox)
-                                Spacer()
                                 if model.page == "containers" { actionButtons(project: nil) }
                             }
                             if model.page == "projects" { projectTable.frame(height: max(220, geometry.size.height - 360)) }
                             else {
                                 containerTable.frame(height: max(220, geometry.size.height - (model.focused == nil ? 360 : 670)))
-                                if let row = model.focused { detail(row).macoCard(padding: 16).frame(height: 300) }
+                                if let row = model.focused { detail(row).macoCard(padding: 16).frame(height: max(180, min(300, geometry.size.height * 0.35))) }
                             }
                             if let snapshot = model.snapshot {
                                 Text(L10n.format("%@ 个容器 · 更新时间 %@", String(snapshot.containers.count), snapshot.updatedAt.formatted(date: .omitted, time: .standard))).font(.caption).foregroundStyle(.secondary)
@@ -56,13 +55,7 @@ struct ContainerManagementView: View {
     }
     private var header: some View {
         MacoPageHeader(title: "容器管理", subtitle: "按项目管理容器，查看运行状态、日志和空间分析。") {
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 10) { engineSelector; automaticRefresh; refreshControls }
-                VStack(alignment: .leading, spacing: 10) {
-                    HStack { engineSelector; automaticRefresh }
-                    refreshControls
-                }
-            }
+            MacoFlowLayout(spacing: 10) { engineSelector; automaticRefresh; refreshControls }
         }
     }
     private var engineSelector: some View {
@@ -113,12 +106,11 @@ struct ContainerManagementView: View {
     }
     private func detail(_ row: ContainerInstance) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Text(row.name).font(.headline)
+            MacoFlowLayout(spacing: 8) {
+                Text(row.name).font(.headline).lineLimit(1).frame(maxWidth: 220, alignment: .leading)
                 Picker(L10n.tr("容器详情"), selection: $model.detailTab) {
                     Text(L10n.tr("详情与挂载")).tag("info"); Text(L10n.tr("日志")).tag("logs")
-                }.pickerStyle(.segmented).frame(width: 230)
-                Spacer()
+                }.labelsHidden().pickerStyle(.segmented).frame(width: 230)
                 if model.detailTab == "logs" {
                     TextField(L10n.tr("搜索日志"), text: $model.logQuery).textFieldStyle(.roundedBorder).frame(width: 180)
                     Button(L10n.tr("复制")) { model.copyLogs() }.disabled(model.log == nil)

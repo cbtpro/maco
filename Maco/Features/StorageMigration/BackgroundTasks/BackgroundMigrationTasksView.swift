@@ -10,6 +10,7 @@ struct BackgroundMigrationTasksView: View {
     var body: some View {
         DebugComponentBoundary("BackgroundMigrationTasksView") {
             GeometryReader { geometry in
+                ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     MacoPageHeader(title: "后台迁移任务", subtitle: "每 2 秒自动更新；仅查看，不会暂停、取消、重试或修改迁移任务。") {
                         HStack(spacing: 8) {
@@ -43,8 +44,9 @@ struct BackgroundMigrationTasksView: View {
                         .overlay { if model.rows.isEmpty { MacoEmptyState(title: "暂无后台迁移任务", symbol: "tray") } }
                     ScrollView {
                         if let task = model.selected { details(task).macoCard() }
-                    }.frame(maxHeight: .infinity)
-                }.padding(24).background(MacoPalette.canvas)
+                    }.frame(height: max(180, geometry.size.height * 0.36))
+                }.padding(24).frame(maxWidth: .infinity, alignment: .topLeading).background(MacoPalette.canvas)
+                }
             }
         }.task { await model.observe() }
             .onChange(of: model.onlyUnfinished) { _ in model.selectVisibleRow() }

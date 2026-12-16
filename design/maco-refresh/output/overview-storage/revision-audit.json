@@ -1,0 +1,10 @@
+{
+  "artboards": 2,
+  "storageCards": 4,
+  "equalStorageCardSizes": true,
+  "uniqueLayerIDs": true,
+  "sketchIntegrity": "passed",
+  "schemaValidation": "passed during generation",
+  "productionSwiftUIUpdated": true,
+  "priorNativeJSDUnchanged": true
+}

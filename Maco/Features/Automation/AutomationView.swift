@@ -18,7 +18,7 @@ struct AutomationView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 14) {
                         MacoPageHeader(title: "自动化", subtitle: "定时任务由后台服务执行，退出 Maco 后仍可继续。") {
-                            HStack(spacing: 8) {
+                            MacoFlowLayout(spacing: 8) {
                             Button(L10n.tr("后台任务日志")) { showsLogs = true }
                             Button(L10n.tr(model.serviceStatus == .enabled ? "关闭后台服务" : "开启后台服务")) {
                                 Task { await model.setServiceEnabled(model.serviceStatus != .enabled) }

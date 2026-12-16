@@ -164,38 +164,43 @@ def kpi(b,x,y,w,label,value,sub,kind='blue',chart=None):
 
 def overview(slug='01-overview',dark=False):
     b=Board(slug,'一切井然有序',dark=dark,subtitle='MacBook Pro  /  工作台概览                                  最近更新 16:08')
-    with b.card('Internal storage',260,142,358,394):
-        b.text(24,22,'内置磁盘',18,weight='medium',w=260);b.tag(257,24,'APFS','green',76)
-        b.text(22,68,'102.1',66,w=282);b.text(244,105,'GB 可用',13,b.c['sub'],100)
-        b.tag(24,165,'↑  释放 28.4 GB','green',151);b.text(24,209,'Macintosh HD',14,w=280)
-        b.progress(24,246,310,.794)
-        b.text(24,265,'392.3 GB 已用',11,b.c['sub'],180);b.text(225,265,'共 494.4 GB',11,b.c['sub'],110)
-        b.line(24,307,334,307);b.text(24,326,'外置 WD_BLACK',12,w=190);b.text(214,326,'1.42 TB 可用',12,w=120)
-        b.button(24,351,'管理存储',w=310,action='03-storage')
-    with b.card('Resource activity',638,142,366,394):
-        b.text(24,22,'当前负载',18,weight='medium',w=230);b.tag(258,24,'运行平稳','green',86)
-        for i,(label,value,detail,vals,kind) in enumerate([('CPU','18%','8 核 · 43°C',[9,16,11,20,12,19,14,18,16],'blue'),('内存','14.2 GB','可用 9.8 GB',[15,15,17,16,18,18,20,19,20],'green'),('磁盘 I/O','42 MB/s','WD_BLACK · 写入',[5,8,7,14,9,20,14,27,21],'rose')]):
-            yy=82+i*100;b.text(24,yy,label,12,b.c['sub'],120);b.text(24,yy+22,value,27,w=210);b.text(24,yy+59,detail,10,b.c['sub'],220);b.spark(237,yy+5,103,50,vals,b.c[kind])
-    with b.card('Storage insight',1024,142,372,394,True):
-        b.rect(24,24,110,27,'#294663',13);b.text(36,28,'✧  空间建议',11,'#FFFFFF',105)
-        b.text(24,88,'28.4 GB',58,'#FFFFFF',330);b.text(26,165,'让内置磁盘轻一点',24,'#FFFFFF',330,weight='medium')
-        b.text(26,213,'3 个可重建缓存可以安全释放',13,'#EEF4F5',322);b.text(26,240,'先检视目录与命令，再决定是否执行。',12,'#EDF1EE',322)
-        b.circle(218,246,134,'none','#F2D7B6',name='Decorative storage outline');b.circle(260,280,82,'none','#F2D7B6')
-        b.button(26,325,'检视清理建议',w=200,action='07-cleanup')
-    with b.card('Storage trend',260,556,744,390):
-        b.text(24,22,'空间变化',18,weight='medium',w=350);b.text(520,28,'内置可用空间 · 近 7 天',11,b.c['sub'],200)
-        for i,label in enumerate(['150 GB','100 GB','50 GB']):b.text(24,87+i*68,label,10,b.c['sub'],70);b.line(90,98+i*68,710,98+i*68)
+    b.text(260,137,'磁盘与存储卷',16,weight='medium',w=400)
+    b.text(914,141,'接入、弹出或重命名磁盘后自动更新',11,b.c['sub'],480,align='right')
+    for i,(name,kind,free,used,total,path,fraction) in enumerate([
+        ('Macintosh HD','内置 · APFS','102.1 GB','392.3 GB','494.4 GB','/',.794),
+        ('WD_BLACK','外置 · APFS','1.42 TB','580 GB','2 TB','/Volumes/WD_BLACK',.29)]):
+        with b.card('Storage volume / '+name,260+i*578,178,558,236):
+            b.icon('drive',24,22,22);b.text(61,20,name,18,weight='medium',w=330)
+            b.text(24,54,kind,12,b.c['sub'],480)
+            b.text(24,82,free,39,w=480);b.text(24,132,'可用空间',11,b.c['sub'],480)
+            b.progress(24,158,510,fraction)
+            b.text(24,180,'总容量  '+total+'     已用空间  '+used,12,b.c['sub'],510)
+            b.text(24,208,path,11,b.c['sub'],510)
+    with b.card('Resource activity',260,434,558,220):
+        b.text(24,20,'当前负载',18,weight='medium',w=440)
+        for i,(label,value,fraction,kind) in enumerate([('CPU','18%',.18,'blue'),('活跃与已占用内存','14.2 GB',.59,'green')]):
+            xx=24+i*267;b.text(xx,59,label,11,b.c['sub'],235);b.text(xx,81,value,27,w=235);b.progress(xx,124,243,fraction,b.c[kind])
+        b.text(24,169,'系统负载（1 分钟）  2.18',11,b.c['sub'],290)
+        b.button(355,160,'查看系统监控',w=179,action='02-monitor')
+    with b.card('Storage insight',838,434,558,220,True):
+        b.text(24,20,'✧  空间建议',12,'#FFFFFF',500)
+        b.text(24,57,'让内置磁盘轻一点',24,'#FFFFFF',500,weight='medium')
+        b.text(24,102,'外置磁盘已连接。先检视应用目录、磁盘格式与方案，',12,'#EEF4F5',510)
+        b.text(24,124,'再决定迁移。',12,'#EEF4F5',510)
+        b.button(24,160,'检视迁移项目',w=194,action='03-storage')
+    with b.card('Storage trend',260,674,744,272):
+        b.text(24,20,'空间变化',18,weight='medium',w=350);b.text(520,25,'内置可用空间 · 近 7 天',11,b.c['sub'],200)
+        for i,label in enumerate(['150 GB','100 GB','50 GB']):b.text(24,70+i*48,label,10,b.c['sub'],70);b.line(90,81+i*48,710,81+i*48)
         vals=[44,48,50,47,55,61,57,66,72,74,71,77,83,92,96,99,94,98,101,100,102.1]
         for i,v in enumerate(vals):
-            xx=94+i*28;b.rect(xx,300-v*1.36,17,v*1.36,b.c['blue'] if i==20 else '#A5BED4',3,name='Daily capacity bar')
-        b.text(90,318,'12月9日',10,b.c['sub'],120);b.text(598,318,'今天 · 102.1 GB',10,b.c['sub'],140)
-        b.text(24,356,'迁移与清理后，已释放空间会持续记录在这里。',11,b.c['sub'],660)
-    with b.card('Attention list',1024,556,372,390):
-        b.text(24,22,'需要你关注',18,weight='medium',w=300)
-        for i,(title,sub,key,kind) in enumerate([('2 个后台迁移任务','可查看队列、进度与执行结果','tasks','blue'),('WD_BLACK 已连接','迁移目录与原路径链接可用','storage','green'),('本机 Web 服务运行中','管理员会话仅限本机连接','lock','amber')]):
-            yy=83+i*90;b.circle(24,yy,34,b.c[kind+'Soft']);b.icon(key,32,yy+8,18,b.c[kind]);b.text(72,yy,title,13,w=270,weight='medium');b.text(72,yy+27,sub,10,b.c['sub'],270)
-            if i<2:b.line(24,yy+70,347,yy+70)
-        b.text(24,355,'查看全部活动  →',12,b.c['blue'],300)
+            xx=94+i*28;b.rect(xx,210-v*1.1,17,v*1.1,b.c['blue'] if i==20 else '#A5BED4',3,name='Daily capacity bar')
+        b.text(90,219,'12月9日',10,b.c['sub'],120);b.text(598,219,'今天 · 102.1 GB',10,b.c['sub'],140)
+        b.text(24,247,'每小时保留实际容量记录，最多保存近 7 天。',11,b.c['sub'],660)
+    with b.card('Attention list',1024,674,372,272):
+        b.text(24,20,'需要你关注',18,weight='medium',w=300)
+        for i,(title,sub,key,kind) in enumerate([('后台迁移任务','查看队列、进度与执行结果','tasks','blue'),('磁盘与存储卷','已连接 1 个外置存储卷','storage','green'),('AI 额度与余额','订阅额度与 API 余额分开查看','lock','amber')]):
+            yy=67+i*66;b.circle(24,yy,30,b.c[kind+'Soft']);b.icon(key,30,yy+6,18,b.c[kind]);b.text(67,yy,title,13,w=275,weight='medium');b.text(67,yy+25,sub,10,b.c['sub'],275)
+            if i<2:b.line(24,yy+53,347,yy+53)
     return b
 
 def storage(slug='03-storage',dark=False):
@@ -214,18 +219,27 @@ def storage(slug='03-storage',dark=False):
     b.rect(260,920,1136,60,b.c['card'],14,b.c['line']);b.text(282,941,'已选 3 项 · 预计迁移 48.6 GB',13,w=640,weight='medium');b.button(1191,932,'检视迁移方案',True,184,'04-review')
     return b
 
-def monitor():
-    b=Board('02-monitor','系统监控','monitor',subtitle='内置与外置磁盘分开呈现，实时观察资源与读写趋势。')
-    for x,label,value,sub,kind,chart in [(260,'CPU','18%','8 核 · 用户 11% / 系统 7%','blue',[7,11,18,8,12,16,11]),(648,'内存','14.2 GB','压力正常 · 可用 9.8 GB','green',[10,12,11,13,14,14,13]),(1036,'网络','2.4 MB/s','下载 2.4 / 上传 0.3 MB/s','rose',[2,4,7,3,5,9,6])]:kpi(b,x,142,360,label,value,sub,kind,chart)
-    for i,(title,sub,free,read,write,values) in enumerate([('Macintosh HD','内置 · APFS · 494.4 GB','102.1 GB','18.4 MB/s','5.2 MB/s',[7,12,9,20,11,13,8,14,20,11,9,16,10,17]),('WD_BLACK','外置 · APFS · 2 TB','1.42 TB','128.6 MB/s','42.1 MB/s',[5,10,19,12,24,18,31,20,34,27,41,29,38,33])]):
-        with b.card(title,260+i*578,312,558,386):
-            b.icon('drive',24,24,22);b.text(61,23,title,18,w=360,weight='medium');b.text(25,61,sub,11,b.c['sub'],480)
-            b.text(24,101,read,29,w=260);b.text(287,101,write,29,w=260);b.text(25,143,'读取 / 秒',11,b.c['blue'],230);b.text(288,143,'写入 / 秒',11,b.c['rose'],230)
-            b.spark(25,203,508,105,values);b.poly([[25+j*508/13,294-v*1.4] for j,v in enumerate(values[::-1])],b.c['rose'],1.5)
-            b.text(25,332,'60 秒前',10,b.c['sub'],250);b.text(481,332,'现在',10,b.c['sub'],60);b.text(25,359,'可用 '+free,11,b.c['sub'],400)
-    with b.card('Top processes',260,718,1136,228):
-        b.text(24,20,'资源占用',17,weight='medium',w=300)
-        table(b,24,62,1088,[('进程',400),('CPU',170),('内存',200),('磁盘写入',300)],[['Xcode','6.2%','2.1 GB','1.2 MB/s'],['Maco','1.1%','186 MB','0.1 MB/s']],54)
+def monitor(slug='02-monitor',dark=False):
+    b=Board(slug,'系统监控','monitor',dark=dark,subtitle='内置与外置磁盘分别展示，实时观察负载和读写趋势。')
+    with b.card('Resource summary',260,142,1136,180):
+        b.text(24,20,'资源概况',18,weight='medium',w=1000)
+        for i,(label,value,detail,fraction) in enumerate([('CPU 使用率','18%','',.18),('活跃与已占用内存','14.2 GB','物理内存 24 GB',.59),('系统负载（1 分钟）','2.18','',None)]):
+            xx=24+i*370;b.text(xx,60,label,12,b.c['sub'],335);b.text(xx,84,value,30,w=335)
+            if fraction is not None:b.progress(xx,132,326,fraction)
+            if detail:b.text(xx,148,detail,10,b.c['sub'],335)
+    for i,(title,sub,free,used,total,read,write,values) in enumerate([('Macintosh HD','内置 · APFS','102.1 GB','392.3 GB','494.4 GB','18.4 MB/s','5.2 MB/s',[7,12,9,20,11,13,8,14,20,11,9,16,10,17]),('WD_BLACK','外置 · APFS','1.42 TB','580 GB','2 TB','128.6 MB/s','42.1 MB/s',[5,10,19,12,24,18,31,20,34,27,41,29,38,33])]):
+        with b.card('Disk / '+title,260+i*578,342,558,550):
+            b.icon('drive',24,24,22);b.text(61,23,title,18,w=450,weight='medium');b.text(25,61,sub,11,b.c['sub'],480)
+            b.progress(24,98,510,.794 if i==0 else .29)
+            b.text(24,124,'总容量  '+total+'   已用空间  '+used,12,b.c['sub'],510)
+            b.text(24,150,'可用空间  '+free,12,b.c['sub'],510);b.line(24,187,534,187)
+            b.text(24,212,read,27,w=245);b.text(287,212,write,27,w=245);b.text(25,252,'读取速度',11,b.c['blue'],230);b.text(288,252,'写入速度',11,b.c['rose'],230)
+            b.text(25,294,'最近 5 分钟',11,b.c['sub'],480)
+            b.spark(25,326,508,105,values);b.poly([[25+j*508/13,422-v*1.4] for j,v in enumerate(values[::-1])],b.c['rose'],1.5)
+            b.text(25,445,'5 分钟前',10,b.c['sub'],250);b.text(481,445,'现在',10,b.c['sub'],60)
+            b.text(25,477,'整盘读写速度，包含该磁盘上的所有卷。',11,b.c['sub'],500)
+            b.text(25,515,'/' if i==0 else '/Volumes/WD_BLACK',11,b.c['sub'],500)
+    b.text(260,920,'由辅助进程采样，离开页面后停止界面刷新。定时采样可在自动化中设置。',12,b.c['sub'],1120)
     return b
 
 def cleanup():

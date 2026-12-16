@@ -73,6 +73,7 @@ final class MigrationTaskWindowController: NSObject, ObservableObject, NSWindowD
     @objc func showCurrent() {
         guard hasSession else { return }
         if window?.isMiniaturized == true { window?.deminiaturize(nil) }
+        if let window { MacoWindowLayout.recoverIfNeeded(window) }
         window?.makeKeyAndOrderFront(nil)
         if manageDock { NSApp.activate(ignoringOtherApps: true) }
         updateDock()
@@ -89,11 +90,9 @@ final class MigrationTaskWindowController: NSObject, ObservableObject, NSWindowD
             window.title = L10n.tr("迁移与恢复任务")
             window.identifier = NSUserInterfaceItemIdentifier("maco.migration.task")
             window.isReleasedWhenClosed = false
-            window.minSize = NSSize(width: 760, height: 620)
             window.delegate = self
             window.contentView = NSHostingView(rootView: MigrationTaskWindowView(controller: self).environment(\.locale, L10n.locale).macoTheme())
-            window.setFrameAutosaveName("MacoMigrationTaskWindow")
-            window.center()
+            MacoWindowLayout.configure(window, autosaveName: "MacoMigrationTaskWindow", minimumContentSize: NSSize(width: 760, height: 590))
             self.window = window
         }
         if manageDock {

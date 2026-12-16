@@ -60,13 +60,9 @@ struct MenuBarView: View {
             }
             Divider()
 
-            if #available(macOS 14.0, *) {
-                SettingsLink { Text(L10n.tr("设置…")) }
-            } else {
-                Button(L10n.tr("设置…")) {
-                    NSApp.activate(ignoringOtherApps: true)
-                    NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
-                }
+            Button(L10n.tr("设置…")) {
+                openWindow(id: "settings")
+                NSApp.activate(ignoringOtherApps: true)
             }
 
             Button(L10n.tr("退出 Maco")) {

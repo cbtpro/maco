@@ -30,17 +30,18 @@ final class OpenAILoginWindowCoordinator: NSObject, NSWindowDelegate {
     private var model: OpenAILoginViewModel?
 
     func show(account: AIUsageViewModel, switchAccount: Bool = false) {
-        if let window { window.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true); return }
+        if let window { MacoWindowLayout.recoverIfNeeded(window); window.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true); return }
         let model = OpenAILoginViewModel { credential in try await account.connectOpenAI(credential) }
         let browser = OpenAILoginBrowser(model: model)
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 920, height: 720),
                               styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
         window.title = L10n.tr("登录 OpenAI 并连接 API 余额")
-        window.isReleasedWhenClosed = false; window.minSize = NSSize(width: 680, height: 520)
+        window.isReleasedWhenClosed = false
         window.contentView = NSHostingView(rootView: OpenAILoginView(model: model, browser: browser, close: { [weak self] in self?.window?.close() }))
         window.delegate = self; self.window = window; self.browser = browser; self.model = model
         model.onConnected = { [weak self] in self?.window?.close() }
-        window.center(); window.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true)
+        MacoWindowLayout.configure(window, autosaveName: "MacoOpenAILogin", minimumContentSize: NSSize(width: 680, height: 520))
+        window.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true)
         if switchAccount {
             Task { [weak self, weak window] in
                 await OpenAIWebsiteSessionStore.clear()

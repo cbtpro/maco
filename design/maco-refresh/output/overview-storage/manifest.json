@@ -1,0 +1,25 @@
+{
+  "title": "Maco · Quiet Utility",
+  "version": 1,
+  "artboards": 2,
+  "pages": 2,
+  "nativeText": true,
+  "editableVectors": true,
+  "productionCodeChanged": true,
+  "boards": [
+    {
+      "slug": "01-overview",
+      "title": "一切井然有序",
+      "page": "02 · 产品界面"
+    },
+    {
+      "slug": "16-dark-overview",
+      "title": "一切井然有序",
+      "page": "04 · 深色与小组件"
+    }
+  ],
+  "revision": "2026-12-16",
+  "scope": "Unified internal and external storage; aligned overview cards",
+  "priorNativeJSDUnchanged": true,
+  "staticHandoff": true
+}

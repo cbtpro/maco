@@ -1,0 +1,6558 @@
+[
+  {
+    "type": "artboard",
+    "name": "一切井然有序",
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 1000,
+    "children": [
+      {
+        "type": "rect",
+        "name": "Window background",
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 1000,
+        "id": "0FB58953-30F2-5C5B-BF62-29303C68F7BC",
+        "fill": "#F3F4F1",
+        "r": 24,
+        "stroke": null,
+        "gradient": null
+      },
+      {
+        "type": "oval",
+        "name": "Indicator",
+        "x": 22,
+        "y": 20,
+        "w": 10,
+        "h": 10,
+        "id": "B893FAA0-7B3D-57F8-8FA1-085557719A42",
+        "fill": "#E99891",
+        "stroke": null
+      },
+      {
+        "type": "oval",
+        "name": "Indicator",
+        "x": 42,
+        "y": 20,
+        "w": 10,
+        "h": 10,
+        "id": "0D19314F-9B11-5343-B0ED-8C520FFA1D52",
+        "fill": "#E6C781",
+        "stroke": null
+      },
+      {
+        "type": "oval",
+        "name": "Indicator",
+        "x": 62,
+        "y": 20,
+        "w": 10,
+        "h": 10,
+        "id": "D3F06825-DD1C-5438-9BC1-01EDD398B3ED",
+        "fill": "#9DC398",
+        "stroke": null
+      },
+      {
+        "type": "rect",
+        "name": "Maco mark",
+        "x": 20,
+        "y": 62,
+        "w": 32,
+        "h": 32,
+        "id": "0ECF2874-BF5A-55F6-A7B2-7E929344D0E4",
+        "fill": "#E9A55B",
+        "r": 10,
+        "stroke": null,
+        "gradient": null
+      },
+      {
+        "type": "text",
+        "name": "M",
+        "x": 26,
+        "y": 65,
+        "w": 30,
+        "h": 33,
+        "id": "D4435B1A-35DB-5D6D-9262-409C0038AD07",
+        "text": "M",
+        "size": 20,
+        "color": "#FFFFFF",
+        "weight": "medium",
+        "align": "left"
+      },
+      {
+        "type": "text",
+        "name": "maco",
+        "x": 62,
+        "y": 60,
+        "w": 130,
+        "h": 40,
+        "id": "596E1D76-3C80-5EBC-9C0B-56E7BB1AF246",
+        "text": "maco",
+        "size": 24,
+        "color": "#171B19",
+        "weight": "medium",
+        "align": "left"
+      },
+      {
+        "type": "rect",
+        "name": "Global search",
+        "x": 18,
+        "y": 118,
+        "w": 200,
+        "h": 36,
+        "id": "A541F20A-BB32-5787-A0C6-97DCF616A866",
+        "fill": "#FCFCFA",
+        "r": 10,
+        "stroke": "#E0E4DC",
+        "gradient": null
+      },
+      {
+        "type": "group",
+        "name": "Icon/search",
+        "x": 30,
+        "y": 126,
+        "w": 18,
+        "h": 18,
+        "id": "D6548EC9-2128-514C-BFFA-A92834D96396",
+        "children": [
+          {
+            "type": "oval",
+            "name": "Indicator",
+            "x": 2.25,
+            "y": 2.25,
+            "w": 9.0,
+            "h": 9.0,
+            "id": "8038E7F8-807E-5213-A916-A56DFAF56235",
+            "fill": "none",
+            "stroke": "#737970"
+          },
+          {
+            "type": "path",
+            "name": "Rule",
+            "x": 10.5,
+            "y": 10.5,
+            "w": 5.25,
+            "h": 5.25,
+            "id": "7DF120A7-AA04-5579-A538-40CE7968B567",
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                5.25,
+                5.25
+              ]
+            ],
+            "color": "#737970",
+            "thickness": 1.5
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "name": "搜索功能",
+        "x": 57,
+        "y": 125,
+        "w": 105,
+        "h": 20,
+        "id": "0F617E61-6429-5C96-B7E6-C18717BC8056",
+        "text": "搜索功能",
+        "size": 12,
+        "color": "#737970",
+        "weight": "regular",
+        "align": "left"
+      },
+      {
+        "type": "text",
+        "name": "⌘ K",
+        "x": 172,
+        "y": 125,
+        "w": 40,
+        "h": 19,
+        "id": "F78538ED-F09A-52EE-B9CC-AC8D681BAA7D",
+        "text": "⌘ K",
+        "size": 11,
+        "color": "#737970",
+        "weight": "regular",
+        "align": "left"
+      },
+      {
+        "type": "text",
+        "name": "工作台",
+        "x": 30,
+        "y": 187,
+        "w": 170,
+        "h": 17,
+        "id": "09E8862F-DE39-5F1C-9C9F-AEBD728CC787",
+        "text": "工作台",
+        "size": 10,
+        "color": "#737970",
+        "weight": "medium",
+        "align": "left"
+      },
+      {
+        "type": "group",
+        "name": "Navigation/概览",
+        "x": 18,
+        "y": 214,
+        "w": 200,
+        "h": 40,
+        "id": "F6C99EBE-E09D-5116-9299-D6B970CA40C1",
+        "children": [
+          {
+            "type": "rect",
+            "name": "Surface",
+            "x": 0,
+            "y": 0,
+            "w": 200,
+            "h": 40,
+            "id": "EE5133CA-C0F2-5410-8374-50CBF76F425C",
+            "fill": "#242925",
+            "r": 11,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "group",
+            "name": "Icon/overview",
+            "x": 12,
+            "y": 10,
+            "w": 19,
+            "h": 19,
+            "id": "87C1FB70-5F0A-56F2-99B0-8A3FE120716B",
+            "children": [
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 2.375,
+                "y": 2.375,
+                "w": 5.541666666666666,
+                "h": 5.541666666666666,
+                "id": "23692B50-F693-553D-A27E-E3596D2F8102",
+                "fill": "none",
+                "r": 1.5833333333333333,
+                "stroke": "#F3F4F1",
+                "gradient": null
+              },
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 11.083333333333332,
+                "y": 2.375,
+                "w": 5.541666666666666,
+                "h": 5.541666666666666,
+                "id": "1BC936E1-796B-5274-A158-A7F39E7717A0",
+                "fill": "none",
+                "r": 1.5833333333333333,
+                "stroke": "#F3F4F1",
+                "gradient": null
+              },
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 2.375,
+                "y": 11.083333333333332,
+                "w": 5.541666666666666,
+                "h": 5.541666666666666,
+                "id": "CF9F4B67-3E76-5ECD-ABC9-A128B37E98A4",
+                "fill": "none",
+                "r": 1.5833333333333333,
+                "stroke": "#F3F4F1",
+                "gradient": null
+              },
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 11.083333333333332,
+                "y": 11.083333333333332,
+                "w": 5.541666666666666,
+                "h": 5.541666666666666,
+                "id": "C6D887C4-0797-53FD-AEB6-9EB26CA343D6",
+                "fill": "none",
+                "r": 1.5833333333333333,
+                "stroke": "#F3F4F1",
+                "gradient": null
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "概览",
+            "x": 44,
+            "y": 9,
+            "w": 130,
+            "h": 22,
+            "id": "1B5E093D-2CAC-5A8B-989A-328E91234423",
+            "text": "概览",
+            "size": 13,
+            "color": "#F3F4F1",
+            "weight": "medium",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Navigation/系统监控",
+        "x": 18,
+        "y": 258,
+        "w": 200,
+        "h": 40,
+        "id": "887C2F1C-EA36-54D6-8AD0-AC24AD77DF2E",
+        "children": [
+          {
+            "type": "group",
+            "name": "Icon/monitor",
+            "x": 12,
+            "y": 10,
+            "w": 19,
+            "h": 19,
+            "id": "56E81248-8461-59AC-B01F-44F2B2A80FCF",
+            "children": [
+              {
+                "type": "path",
+                "name": "Trend",
+                "x": 0.7916666666666666,
+                "y": 3.958333333333333,
+                "w": 17.416666666666664,
+                "h": 11.875,
+                "id": "257F85CC-D16E-53F4-8174-541B8F246295",
+                "points": [
+                  [
+                    0.0,
+                    6.333333333333333
+                  ],
+                  [
+                    3.9583333333333335,
+                    6.333333333333333
+                  ],
+                  [
+                    6.333333333333333,
+                    0.0
+                  ],
+                  [
+                    10.291666666666666,
+                    11.875
+                  ],
+                  [
+                    12.666666666666666,
+                    4.749999999999999
+                  ],
+                  [
+                    17.416666666666664,
+                    4.749999999999999
+                  ]
+                ],
+                "color": "#171B19",
+                "thickness": 1.7
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "系统监控",
+            "x": 44,
+            "y": 9,
+            "w": 130,
+            "h": 22,
+            "id": "3CC7586D-59B4-50D1-8A57-1468C62DEB5D",
+            "text": "系统监控",
+            "size": 13,
+            "color": "#171B19",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Navigation/磁盘管理",
+        "x": 18,
+        "y": 302,
+        "w": 200,
+        "h": 40,
+        "id": "1C7E83FA-BC17-5BD9-A036-900CD09CE447",
+        "children": [
+          {
+            "type": "group",
+            "name": "Icon/storage",
+            "x": 12,
+            "y": 10,
+            "w": 19,
+            "h": 19,
+            "id": "2EF8556A-9622-5292-94C6-A42800256D55",
+            "children": [
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 2.375,
+                "y": 3.1666666666666665,
+                "w": 14.25,
+                "h": 12.666666666666666,
+                "id": "CBA51301-6139-508C-A1C6-C718B1421030",
+                "fill": "none",
+                "r": 1.5833333333333333,
+                "stroke": "#171B19",
+                "gradient": null
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 2.375,
+                "y": 11.083333333333332,
+                "w": 14.25,
+                "h": 0.01,
+                "id": "6DD0B825-3782-5108-A280-4D26D53803D6",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    14.25,
+                    0.0
+                  ]
+                ],
+                "color": "#171B19",
+                "thickness": 1.5
+              },
+              {
+                "type": "oval",
+                "name": "Indicator",
+                "x": 12.666666666666666,
+                "y": 12.666666666666666,
+                "w": 1.1875,
+                "h": 1.1875,
+                "id": "A63A8046-FFAA-5715-890A-98BF6F34EC33",
+                "fill": "none",
+                "stroke": "#171B19"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "磁盘管理",
+            "x": 44,
+            "y": 9,
+            "w": 130,
+            "h": 22,
+            "id": "781C5B66-E673-5FCE-86C1-CBA4F89A4688",
+            "text": "磁盘管理",
+            "size": 13,
+            "color": "#171B19",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Navigation/系统清理",
+        "x": 18,
+        "y": 346,
+        "w": 200,
+        "h": 40,
+        "id": "9D9DE4F1-03A2-5994-B2F1-B0F397D3F099",
+        "children": [
+          {
+            "type": "group",
+            "name": "Icon/cleanup",
+            "x": 12,
+            "y": 10,
+            "w": 19,
+            "h": 19,
+            "id": "49E4218C-48F1-5EA4-907E-83C1D8907E11",
+            "children": [
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 9.5,
+                "y": 1.5833333333333333,
+                "w": 0.01,
+                "h": 14.249999999999998,
+                "id": "1D3D43C0-0565-512B-B439-A94FF17D63B3",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    14.249999999999998
+                  ]
+                ],
+                "color": "#171B19",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 2.375,
+                "y": 8.708333333333332,
+                "w": 14.25,
+                "h": 0.01,
+                "id": "1E0931BD-3E4D-5B17-A93D-D4B7B1A3526C",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    14.25,
+                    0.0
+                  ]
+                ],
+                "color": "#171B19",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 4.75,
+                "y": 3.958333333333333,
+                "w": 9.5,
+                "h": 9.5,
+                "id": "E56712DE-8374-5475-88D7-2DDA69243109",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    9.5,
+                    9.5
+                  ]
+                ],
+                "color": "#171B19",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 4.75,
+                "y": 3.958333333333333,
+                "w": 9.5,
+                "h": 9.5,
+                "id": "2AE40D31-7654-5B74-B2F8-9C19993B943D",
+                "points": [
+                  [
+                    0.0,
+                    9.5
+                  ],
+                  [
+                    9.5,
+                    0.0
+                  ]
+                ],
+                "color": "#171B19",
+                "thickness": 1.5
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "系统清理",
+            "x": 44,
+            "y": 9,
+            "w": 130,
+            "h": 22,
+            "id": "364D2E18-D157-5AC8-B5E6-7FCA173F812C",
+            "text": "系统清理",
+            "size": 13,
+            "color": "#171B19",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Navigation/后台任务",
+        "x": 18,
+        "y": 390,
+        "w": 200,
+        "h": 40,
+        "id": "FBE442A2-EC7C-5D2E-B4A3-96EC2F0AF06E",
+        "children": [
+          {
+            "type": "group",
+            "name": "Icon/tasks",
+            "x": 12,
+            "y": 10,
+            "w": 19,
+            "h": 19,
+            "id": "0CAADF43-BB29-51FA-8F01-F14F3817D6D1",
+            "children": [
+              {
+                "type": "oval",
+                "name": "Indicator",
+                "x": 2.375,
+                "y": 2.375,
+                "w": 14.25,
+                "h": 14.25,
+                "id": "B84ED46D-8786-56CE-9C6D-F49961615275",
+                "fill": "none",
+                "stroke": "#171B19"
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 9.5,
+                "y": 5.541666666666666,
+                "w": 0.01,
+                "h": 3.958333333333334,
+                "id": "50EA316C-4214-5D71-8FF2-0CA889BF1DA4",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    3.958333333333334
+                  ]
+                ],
+                "color": "#171B19",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 9.5,
+                "y": 9.5,
+                "w": 3.166666666666666,
+                "h": 1.5833333333333321,
+                "id": "7EB2E56B-4877-5F5C-B9A1-F7889F7C18A9",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    3.166666666666666,
+                    1.5833333333333321
+                  ]
+                ],
+                "color": "#171B19",
+                "thickness": 1.5
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "后台任务",
+            "x": 44,
+            "y": 9,
+            "w": 130,
+            "h": 22,
+            "id": "20CED804-D033-5782-900C-5FD59B798755",
+            "text": "后台任务",
+            "size": 13,
+            "color": "#171B19",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "2",
+            "x": 168,
+            "y": 10,
+            "w": 20,
+            "h": 20,
+            "id": "4C311632-E87A-5DF6-81E3-0B7948E54CA2",
+            "text": "2",
+            "size": 12,
+            "color": "#171B19",
+            "weight": "regular",
+            "align": "center"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "name": "工作空间",
+        "x": 30,
+        "y": 441,
+        "w": 170,
+        "h": 17,
+        "id": "984E6ACA-4184-5A74-AEFD-152D77B943E1",
+        "text": "工作空间",
+        "size": 10,
+        "color": "#737970",
+        "weight": "medium",
+        "align": "left"
+      },
+      {
+        "type": "group",
+        "name": "Navigation/日历与计划",
+        "x": 18,
+        "y": 468,
+        "w": 200,
+        "h": 40,
+        "id": "9F28DB7E-BF18-535E-8FE6-AF48525CD704",
+        "children": [
+          {
+            "type": "group",
+            "name": "Icon/calendar",
+            "x": 12,
+            "y": 10,
+            "w": 19,
+            "h": 19,
+            "id": "14E95A80-5BEE-57F3-B74A-F67C3B1C1E63",
+            "children": [
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 2.375,
+                "y": 3.958333333333333,
+                "w": 14.25,
+                "h": 12.666666666666666,
+                "id": "911D7F18-E763-5B71-A141-A46EB32461D0",
+                "fill": "none",
+                "r": 1.5833333333333333,
+                "stroke": "#171B19",
+                "gradient": null
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 2.375,
+                "y": 7.916666666666666,
+                "w": 14.25,
+                "h": 0.01,
+                "id": "640BF86D-C0F8-5C01-A1CA-C09BB0C713D7",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    14.25,
+                    0.0
+                  ]
+                ],
+                "color": "#171B19",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 6.333333333333333,
+                "y": 1.5833333333333333,
+                "w": 0.01,
+                "h": 3.958333333333333,
+                "id": "C053683F-0E53-52FB-B1DC-880B38FAD5D4",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    3.958333333333333
+                  ]
+                ],
+                "color": "#171B19",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 12.666666666666666,
+                "y": 1.5833333333333333,
+                "w": 0.01,
+                "h": 3.958333333333333,
+                "id": "62BD4C3C-2A2C-5A69-95FF-3149CBFD760D",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    3.958333333333333
+                  ]
+                ],
+                "color": "#171B19",
+                "thickness": 1.5
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "日历与计划",
+            "x": 44,
+            "y": 9,
+            "w": 130,
+            "h": 22,
+            "id": "6D98B090-2491-5CB4-86E5-5AFA4F619F50",
+            "text": "日历与计划",
+            "size": 13,
+            "color": "#171B19",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Navigation/容器管理",
+        "x": 18,
+        "y": 512,
+        "w": 200,
+        "h": 40,
+        "id": "3C910984-5E1D-5B94-AA68-FA86FD946387",
+        "children": [
+          {
+            "type": "group",
+            "name": "Icon/containers",
+            "x": 12,
+            "y": 10,
+            "w": 19,
+            "h": 19,
+            "id": "C2B99C1C-3A85-5AB3-9EE4-7EE02F271079",
+            "children": [
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 2.375,
+                "y": 3.958333333333333,
+                "w": 14.25,
+                "h": 11.875,
+                "id": "42ECE2F2-41E6-5979-B9FF-073BC9F3E71D",
+                "fill": "none",
+                "r": 1.5833333333333333,
+                "stroke": "#171B19",
+                "gradient": null
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 2.375,
+                "y": 7.916666666666666,
+                "w": 14.25,
+                "h": 0.01,
+                "id": "595249E9-C953-5839-9526-FA9F25E4E1FC",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    14.25,
+                    0.0
+                  ]
+                ],
+                "color": "#171B19",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 7.125,
+                "y": 3.958333333333333,
+                "w": 0.01,
+                "h": 11.875,
+                "id": "39694A5C-C802-58A6-8C0C-2FD920418BC2",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    11.875
+                  ]
+                ],
+                "color": "#171B19",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 11.875,
+                "y": 3.958333333333333,
+                "w": 0.01,
+                "h": 11.875,
+                "id": "0FA356A9-61BB-5D9D-99F5-72F05D30B83D",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    11.875
+                  ]
+                ],
+                "color": "#171B19",
+                "thickness": 1.5
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "容器管理",
+            "x": 44,
+            "y": 9,
+            "w": 130,
+            "h": 22,
+            "id": "E3028FE8-654F-5667-8009-0050C06735EB",
+            "text": "容器管理",
+            "size": 13,
+            "color": "#171B19",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Navigation/自动化",
+        "x": 18,
+        "y": 556,
+        "w": 200,
+        "h": 40,
+        "id": "5B7A55F4-BBDF-5147-85CB-1EE96D55F78B",
+        "children": [
+          {
+            "type": "group",
+            "name": "Icon/automation",
+            "x": 12,
+            "y": 10,
+            "w": 19,
+            "h": 19,
+            "id": "37637692-9EF8-5A5F-B5FA-559CC18A8BEA",
+            "children": [
+              {
+                "type": "oval",
+                "name": "Indicator",
+                "x": 2.375,
+                "y": 2.375,
+                "w": 14.25,
+                "h": 14.25,
+                "id": "1CABDBD2-C79C-5602-8247-6C37D31E07D3",
+                "fill": "none",
+                "stroke": "#171B19"
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 9.5,
+                "y": 5.541666666666666,
+                "w": 0.01,
+                "h": 3.958333333333334,
+                "id": "BBF28F16-2770-5895-8816-3AACB354EC18",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    3.958333333333334
+                  ]
+                ],
+                "color": "#171B19",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 9.5,
+                "y": 9.5,
+                "w": 3.166666666666666,
+                "h": 1.5833333333333321,
+                "id": "44D5BA70-75DC-59CB-B72A-3BCE16A9A7AA",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    3.166666666666666,
+                    1.5833333333333321
+                  ]
+                ],
+                "color": "#171B19",
+                "thickness": 1.5
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "自动化",
+            "x": 44,
+            "y": 9,
+            "w": 130,
+            "h": 22,
+            "id": "CB36743F-1A47-5CFA-AC0E-371A221A343C",
+            "text": "自动化",
+            "size": 13,
+            "color": "#171B19",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "name": "更多工具",
+        "x": 30,
+        "y": 607,
+        "w": 170,
+        "h": 17,
+        "id": "2283FB21-3324-577F-9E38-34BF2E0A0F84",
+        "text": "更多工具",
+        "size": 10,
+        "color": "#737970",
+        "weight": "medium",
+        "align": "left"
+      },
+      {
+        "type": "group",
+        "name": "Navigation/网络与连接",
+        "x": 18,
+        "y": 634,
+        "w": 200,
+        "h": 40,
+        "id": "136B399F-6C9E-5FEF-9D95-1CBF229D7066",
+        "children": [
+          {
+            "type": "group",
+            "name": "Icon/network",
+            "x": 12,
+            "y": 10,
+            "w": 19,
+            "h": 19,
+            "id": "D76A45BC-9320-51DF-AAAF-C09592AE9013",
+            "children": [
+              {
+                "type": "oval",
+                "name": "Indicator",
+                "x": 6.333333333333333,
+                "y": 6.333333333333333,
+                "w": 6.333333333333333,
+                "h": 6.333333333333333,
+                "id": "A279E59D-9466-51C8-8F42-423BEAEF0A9D",
+                "fill": "none",
+                "stroke": "#171B19"
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 9.5,
+                "y": 0.7916666666666666,
+                "w": 0.01,
+                "h": 5.541666666666666,
+                "id": "7C5D31E8-24B3-59CB-BFBB-CF2CD1154EF7",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    5.541666666666666
+                  ]
+                ],
+                "color": "#171B19",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 9.5,
+                "y": 12.666666666666666,
+                "w": 0.01,
+                "h": 5.541666666666666,
+                "id": "D913AADD-FDB4-5F22-9062-54EB3DB37A2F",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    5.541666666666666
+                  ]
+                ],
+                "color": "#171B19",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 0.7916666666666666,
+                "y": 9.5,
+                "w": 5.541666666666666,
+                "h": 0.01,
+                "id": "ACDA498A-5C5E-5354-B9F4-6CEC288942EE",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    5.541666666666666,
+                    0.0
+                  ]
+                ],
+                "color": "#171B19",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 12.666666666666666,
+                "y": 9.5,
+                "w": 5.541666666666666,
+                "h": 0.01,
+                "id": "E1648F66-6285-532C-BBB1-85AD19E11403",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    5.541666666666666,
+                    0.0
+                  ]
+                ],
+                "color": "#171B19",
+                "thickness": 1.5
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "网络与连接",
+            "x": 44,
+            "y": 9,
+            "w": 130,
+            "h": 22,
+            "id": "468A913D-2BAE-5E5A-B963-B668F2D169AA",
+            "text": "网络与连接",
+            "size": 13,
+            "color": "#171B19",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Navigation/应用与开发",
+        "x": 18,
+        "y": 678,
+        "w": 200,
+        "h": 40,
+        "id": "9858FF42-C884-5F19-AE6C-1C687768D31E",
+        "children": [
+          {
+            "type": "group",
+            "name": "Icon/apps",
+            "x": 12,
+            "y": 10,
+            "w": 19,
+            "h": 19,
+            "id": "4C53F6F7-B0E9-56C7-AFD9-38E3A72CE7AA",
+            "children": [
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 2.375,
+                "y": 2.375,
+                "w": 5.541666666666666,
+                "h": 5.541666666666666,
+                "id": "27C66ADA-583D-56BB-8A25-AA8046AA1FF4",
+                "fill": "none",
+                "r": 1.5833333333333333,
+                "stroke": "#171B19",
+                "gradient": null
+              },
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 11.083333333333332,
+                "y": 2.375,
+                "w": 5.541666666666666,
+                "h": 5.541666666666666,
+                "id": "9C837E8F-F211-555C-8355-1CF9202FFBC0",
+                "fill": "none",
+                "r": 1.5833333333333333,
+                "stroke": "#171B19",
+                "gradient": null
+              },
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 2.375,
+                "y": 11.083333333333332,
+                "w": 5.541666666666666,
+                "h": 5.541666666666666,
+                "id": "087D2E28-8A23-577B-ABD4-EBE165686BE4",
+                "fill": "none",
+                "r": 1.5833333333333333,
+                "stroke": "#171B19",
+                "gradient": null
+              },
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 11.083333333333332,
+                "y": 11.083333333333332,
+                "w": 5.541666666666666,
+                "h": 5.541666666666666,
+                "id": "D6608C6A-BD04-568E-A0DB-1A8FE7C5ADD0",
+                "fill": "none",
+                "r": 1.5833333333333333,
+                "stroke": "#171B19",
+                "gradient": null
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "应用与开发",
+            "x": 44,
+            "y": 9,
+            "w": 130,
+            "h": 22,
+            "id": "14CF14E9-5CB3-55C2-9D6A-97CB2DAFADCC",
+            "text": "应用与开发",
+            "size": 13,
+            "color": "#171B19",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "path",
+        "name": "Rule",
+        "x": 22,
+        "y": 817,
+        "w": 192,
+        "h": 0.01,
+        "id": "84733CC7-19C9-5838-9B30-297C6162C783",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            192,
+            0
+          ]
+        ],
+        "color": "#E0E4DC",
+        "thickness": 1
+      },
+      {
+        "type": "group",
+        "name": "Navigation/Maco AI",
+        "x": 18,
+        "y": 834,
+        "w": 200,
+        "h": 36,
+        "id": "E8DEB515-590B-57AB-8DF8-1F4DA7F74D89",
+        "children": [
+          {
+            "type": "group",
+            "name": "Icon/cleanup",
+            "x": 12,
+            "y": 8,
+            "w": 18,
+            "h": 18,
+            "id": "BEBF6B6F-544D-5BAE-A651-357796CA0DCF",
+            "children": [
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 9.0,
+                "y": 1.5,
+                "w": 0.01,
+                "h": 13.5,
+                "id": "9B198D6C-C048-5B08-9F3B-1D81F8BA5271",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    13.5
+                  ]
+                ],
+                "color": "#737970",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 2.25,
+                "y": 8.25,
+                "w": 13.5,
+                "h": 0.01,
+                "id": "B9B24F80-42E2-50A4-A912-2C50258ECE84",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    13.5,
+                    0.0
+                  ]
+                ],
+                "color": "#737970",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 4.5,
+                "y": 3.75,
+                "w": 9.0,
+                "h": 9.0,
+                "id": "F229E727-59C7-541D-A529-A015E2C6A238",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    9.0,
+                    9.0
+                  ]
+                ],
+                "color": "#737970",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 4.5,
+                "y": 3.75,
+                "w": 9.0,
+                "h": 9.0,
+                "id": "AA1D18CC-BBCB-5079-B427-402F1A484ACB",
+                "points": [
+                  [
+                    0.0,
+                    9.0
+                  ],
+                  [
+                    9.0,
+                    0.0
+                  ]
+                ],
+                "color": "#737970",
+                "thickness": 1.5
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "Maco AI",
+            "x": 43,
+            "y": 7,
+            "w": 140,
+            "h": 20,
+            "id": "6F7B2FC5-1B1D-5030-A3E5-95224BFF1F6C",
+            "text": "Maco AI",
+            "size": 12,
+            "color": "#171B19",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Navigation/操作日志",
+        "x": 18,
+        "y": 872,
+        "w": 200,
+        "h": 36,
+        "id": "CB7AA70C-FC28-5D05-9BED-4FEF8399AFBD",
+        "children": [
+          {
+            "type": "group",
+            "name": "Icon/logs",
+            "x": 12,
+            "y": 8,
+            "w": 18,
+            "h": 18,
+            "id": "29C2AD35-BA4A-5E97-8A25-97768CEA28F4",
+            "children": [
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 3.0,
+                "y": 2.25,
+                "w": 12.0,
+                "h": 13.5,
+                "id": "F1D43E1E-9188-5583-BE2B-B02EA5AA246E",
+                "fill": "none",
+                "r": 1.5,
+                "stroke": "#737970",
+                "gradient": null
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 6.0,
+                "y": 6.0,
+                "w": 6.75,
+                "h": 0.01,
+                "id": "B08EBB43-7DD2-5813-9D72-3C7B935C7986",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    6.75,
+                    0.0
+                  ]
+                ],
+                "color": "#737970",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 6.0,
+                "y": 9.0,
+                "w": 6.75,
+                "h": 0.01,
+                "id": "F65A4028-2B54-5817-B2F4-DD54465C3D46",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    6.75,
+                    0.0
+                  ]
+                ],
+                "color": "#737970",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 6.0,
+                "y": 12.0,
+                "w": 4.5,
+                "h": 0.01,
+                "id": "B5D0C691-EC7A-57F5-B106-B3449095900D",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    4.5,
+                    0.0
+                  ]
+                ],
+                "color": "#737970",
+                "thickness": 1.5
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "操作日志",
+            "x": 43,
+            "y": 7,
+            "w": 140,
+            "h": 20,
+            "id": "80A2CC16-E91B-5B16-BF19-7ED3E3248E8E",
+            "text": "操作日志",
+            "size": 12,
+            "color": "#171B19",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Navigation/设置",
+        "x": 18,
+        "y": 910,
+        "w": 200,
+        "h": 36,
+        "id": "E4DD6758-6D84-5C26-A7C3-0CC98ABEFEA9",
+        "children": [
+          {
+            "type": "group",
+            "name": "Icon/settings",
+            "x": 12,
+            "y": 8,
+            "w": 18,
+            "h": 18,
+            "id": "7E39A230-B4CA-55DA-A17B-9DC0A42EBBFF",
+            "children": [
+              {
+                "type": "oval",
+                "name": "Indicator",
+                "x": 3.0,
+                "y": 3.0,
+                "w": 12.0,
+                "h": 12.0,
+                "id": "FFFAB1AC-EABF-5B5E-BFC5-3197ADCC69B0",
+                "fill": "none",
+                "stroke": "#737970"
+              },
+              {
+                "type": "oval",
+                "name": "Indicator",
+                "x": 6.75,
+                "y": 6.75,
+                "w": 4.5,
+                "h": 4.5,
+                "id": "B240B533-029A-5A52-B631-2D6ACDB691F4",
+                "fill": "none",
+                "stroke": "#737970"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "设置",
+            "x": 43,
+            "y": 7,
+            "w": 140,
+            "h": 20,
+            "id": "E8D69FE6-0E66-556F-AF7A-79D983E785D0",
+            "text": "设置",
+            "size": 12,
+            "color": "#171B19",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "oval",
+        "name": "Indicator",
+        "x": 29,
+        "y": 959,
+        "w": 7,
+        "h": 7,
+        "id": "D0634BA0-ECF0-5A7B-85A7-80431D5F4ECB",
+        "fill": "#237B57",
+        "stroke": null
+      },
+      {
+        "type": "text",
+        "name": "本机运行 · 示例数据",
+        "x": 45,
+        "y": 952,
+        "w": 170,
+        "h": 17,
+        "id": "C44281B6-3BFF-5FB4-A0CD-0225EE71E3AC",
+        "text": "本机运行 · 示例数据",
+        "size": 10,
+        "color": "#737970",
+        "weight": "regular",
+        "align": "left"
+      },
+      {
+        "type": "text",
+        "name": "一切井然有序",
+        "x": 260,
+        "y": 44,
+        "w": 660,
+        "h": 50,
+        "id": "D327DF9A-180B-5F49-9521-79BD083A8043",
+        "text": "一切井然有序",
+        "size": 30,
+        "color": "#171B19",
+        "weight": "medium",
+        "align": "left"
+      },
+      {
+        "type": "text",
+        "name": "MacBook Pro  /  工作台概览                                  最近更新 16:08",
+        "x": 261,
+        "y": 91,
+        "w": 810,
+        "h": 20,
+        "id": "D1D9AF47-3E7B-5576-A8D6-1E244B8393D6",
+        "text": "MacBook Pro  /  工作台概览                                  最近更新 16:08",
+        "size": 12,
+        "color": "#737970",
+        "weight": "regular",
+        "align": "left"
+      },
+      {
+        "type": "group",
+        "name": "Button/刷新",
+        "x": 1190,
+        "y": 49,
+        "w": 80,
+        "h": 36,
+        "id": "18CAF809-6675-53B7-A60C-F315A6950A1C",
+        "children": [
+          {
+            "type": "rect",
+            "name": "Surface",
+            "x": 0,
+            "y": 0,
+            "w": 80,
+            "h": 36,
+            "id": "15392FD4-439D-5ACE-AB67-2B70C0D040E6",
+            "fill": "#FCFCFA",
+            "r": 10,
+            "stroke": "#E0E4DC",
+            "gradient": null
+          },
+          {
+            "type": "text",
+            "name": "刷新",
+            "x": 12,
+            "y": 7,
+            "w": 60,
+            "h": 22,
+            "id": "35D8C7E1-A0F0-520E-825D-EC28DA463056",
+            "text": "刷新",
+            "size": 13,
+            "color": "#171B19",
+            "weight": "medium",
+            "align": "center"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Button/⌘ K",
+        "x": 1280,
+        "y": 49,
+        "w": 108,
+        "h": 36,
+        "id": "A3E71828-F866-55CB-A08B-2899DE589458",
+        "children": [
+          {
+            "type": "rect",
+            "name": "Surface",
+            "x": 0,
+            "y": 0,
+            "w": 108,
+            "h": 36,
+            "id": "74DFB355-71EC-5C3C-8BF6-7B10109F1B09",
+            "fill": "#FCFCFA",
+            "r": 10,
+            "stroke": "#E0E4DC",
+            "gradient": null
+          },
+          {
+            "type": "text",
+            "name": "⌘ K",
+            "x": 12,
+            "y": 7,
+            "w": 88,
+            "h": 22,
+            "id": "17785F40-DD88-5C14-BE69-A4BDF036A8B3",
+            "text": "⌘ K",
+            "size": 13,
+            "color": "#171B19",
+            "weight": "medium",
+            "align": "center"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "name": "磁盘与存储卷",
+        "x": 260,
+        "y": 137,
+        "w": 400,
+        "h": 27,
+        "id": "922FB7D1-21E0-5999-A960-30408863534B",
+        "text": "磁盘与存储卷",
+        "size": 16,
+        "color": "#171B19",
+        "weight": "medium",
+        "align": "left"
+      },
+      {
+        "type": "text",
+        "name": "接入、弹出或重命名磁盘后自动更新",
+        "x": 914,
+        "y": 141,
+        "w": 480,
+        "h": 19,
+        "id": "6E4E8319-A11B-591B-9026-25AB64A1442F",
+        "text": "接入、弹出或重命名磁盘后自动更新",
+        "size": 11,
+        "color": "#737970",
+        "weight": "regular",
+        "align": "right"
+      },
+      {
+        "type": "group",
+        "name": "Storage volume / Macintosh HD",
+        "x": 260,
+        "y": 178,
+        "w": 558,
+        "h": 236,
+        "id": "1C221BB9-8CFC-5E01-AAAA-CA97BD206B12",
+        "children": [
+          {
+            "type": "rect",
+            "name": "Card background",
+            "x": 0,
+            "y": 0,
+            "w": 558,
+            "h": 236,
+            "id": "CC8E6198-F12B-5811-B6B0-F692EF94A0D5",
+            "fill": "#FCFCFA",
+            "r": 22,
+            "stroke": "#E0E4DC",
+            "gradient": null
+          },
+          {
+            "type": "group",
+            "name": "Icon/drive",
+            "x": 24,
+            "y": 22,
+            "w": 22,
+            "h": 22,
+            "id": "AB286561-AE72-58CD-B2C7-F4BF06268E86",
+            "children": [
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 2.75,
+                "y": 3.6666666666666665,
+                "w": 16.5,
+                "h": 14.666666666666666,
+                "id": "A6AD82BD-D97E-56CC-BD30-1EFF133CC404",
+                "fill": "none",
+                "r": 1.8333333333333333,
+                "stroke": "#737970",
+                "gradient": null
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 2.75,
+                "y": 12.833333333333332,
+                "w": 16.5,
+                "h": 0.01,
+                "id": "C9653932-E525-5B5B-B89B-6DBDE2ABA95C",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    16.5,
+                    0.0
+                  ]
+                ],
+                "color": "#737970",
+                "thickness": 1.5
+              },
+              {
+                "type": "oval",
+                "name": "Indicator",
+                "x": 14.666666666666666,
+                "y": 14.666666666666666,
+                "w": 1.375,
+                "h": 1.375,
+                "id": "8A468FA1-62EE-5429-B86A-0576C97FB833",
+                "fill": "none",
+                "stroke": "#737970"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "Macintosh HD",
+            "x": 61,
+            "y": 20,
+            "w": 330,
+            "h": 30,
+            "id": "25A99D74-734C-5028-A1E9-33EB79A4586A",
+            "text": "Macintosh HD",
+            "size": 18,
+            "color": "#171B19",
+            "weight": "medium",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "内置 · APFS",
+            "x": 24,
+            "y": 54,
+            "w": 480,
+            "h": 20,
+            "id": "96E0D486-7706-5BF5-914C-0FD6FB9434D4",
+            "text": "内置 · APFS",
+            "size": 12,
+            "color": "#737970",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "102.1 GB",
+            "x": 24,
+            "y": 82,
+            "w": 480,
+            "h": 65,
+            "id": "B4CDD638-AFBD-581E-898A-B474DC686003",
+            "text": "102.1 GB",
+            "size": 39,
+            "color": "#171B19",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "可用空间",
+            "x": 24,
+            "y": 132,
+            "w": 480,
+            "h": 19,
+            "id": "D9BFC5BF-8B55-554F-A0E9-973DACD5C782",
+            "text": "可用空间",
+            "size": 11,
+            "color": "#737970",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "rect",
+            "name": "Progress track",
+            "x": 24,
+            "y": 158,
+            "w": 510,
+            "h": 6,
+            "id": "EC0B6C22-EE46-5B46-A717-E771340CDDA7",
+            "fill": "#EAEDE6",
+            "r": 3.0,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Progress value",
+            "x": 24,
+            "y": 158,
+            "w": 404.94,
+            "h": 6,
+            "id": "A7812817-C557-5C41-8387-DE76B03A8BCD",
+            "fill": "#285DEB",
+            "r": 3.0,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "text",
+            "name": "总容量  494.4 GB     已用空间  392.3 GB",
+            "x": 24,
+            "y": 180,
+            "w": 510,
+            "h": 20,
+            "id": "EA7C8957-4B1C-525D-BE5D-639497FF5833",
+            "text": "总容量  494.4 GB     已用空间  392.3 GB",
+            "size": 12,
+            "color": "#737970",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "/",
+            "x": 24,
+            "y": 208,
+            "w": 510,
+            "h": 19,
+            "id": "CD3915A6-19BB-510C-AC04-676F82D317E3",
+            "text": "/",
+            "size": 11,
+            "color": "#737970",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Storage volume / WD_BLACK",
+        "x": 838,
+        "y": 178,
+        "w": 558,
+        "h": 236,
+        "id": "23D2EB70-B613-5660-8FE2-F2853D021680",
+        "children": [
+          {
+            "type": "rect",
+            "name": "Card background",
+            "x": 0,
+            "y": 0,
+            "w": 558,
+            "h": 236,
+            "id": "182014A7-7C84-56D8-BEBB-99AA3C87CE4A",
+            "fill": "#FCFCFA",
+            "r": 22,
+            "stroke": "#E0E4DC",
+            "gradient": null
+          },
+          {
+            "type": "group",
+            "name": "Icon/drive",
+            "x": 24,
+            "y": 22,
+            "w": 22,
+            "h": 22,
+            "id": "A4404E3F-D560-5FDF-BC06-13C123F8FB84",
+            "children": [
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 2.75,
+                "y": 3.6666666666666665,
+                "w": 16.5,
+                "h": 14.666666666666666,
+                "id": "350D629F-8E20-5F20-8FC4-DA55BA416748",
+                "fill": "none",
+                "r": 1.8333333333333333,
+                "stroke": "#737970",
+                "gradient": null
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 2.75,
+                "y": 12.833333333333332,
+                "w": 16.5,
+                "h": 0.01,
+                "id": "A59784ED-B30A-5A51-AF3D-DCCC22EBCD8F",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    16.5,
+                    0.0
+                  ]
+                ],
+                "color": "#737970",
+                "thickness": 1.5
+              },
+              {
+                "type": "oval",
+                "name": "Indicator",
+                "x": 14.666666666666666,
+                "y": 14.666666666666666,
+                "w": 1.375,
+                "h": 1.375,
+                "id": "FEA389C5-6885-5B40-AF12-AFA298695D2A",
+                "fill": "none",
+                "stroke": "#737970"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "WD_BLACK",
+            "x": 61,
+            "y": 20,
+            "w": 330,
+            "h": 30,
+            "id": "2C1AB51F-24F9-550C-B8DE-1639E381F9EF",
+            "text": "WD_BLACK",
+            "size": 18,
+            "color": "#171B19",
+            "weight": "medium",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "外置 · APFS",
+            "x": 24,
+            "y": 54,
+            "w": 480,
+            "h": 20,
+            "id": "31C9BA7E-C640-57EF-BCF7-B6592F330F87",
+            "text": "外置 · APFS",
+            "size": 12,
+            "color": "#737970",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "1.42 TB",
+            "x": 24,
+            "y": 82,
+            "w": 480,
+            "h": 65,
+            "id": "A9390B81-64CF-5FBA-AABC-5BD3DC438801",
+            "text": "1.42 TB",
+            "size": 39,
+            "color": "#171B19",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "可用空间",
+            "x": 24,
+            "y": 132,
+            "w": 480,
+            "h": 19,
+            "id": "98394C9E-5FF0-59B1-9A13-DE7943DF666D",
+            "text": "可用空间",
+            "size": 11,
+            "color": "#737970",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "rect",
+            "name": "Progress track",
+            "x": 24,
+            "y": 158,
+            "w": 510,
+            "h": 6,
+            "id": "F453C07E-7D66-5DC1-8E9E-4290D87A4A79",
+            "fill": "#EAEDE6",
+            "r": 3.0,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Progress value",
+            "x": 24,
+            "y": 158,
+            "w": 147.89999999999998,
+            "h": 6,
+            "id": "C5F9203A-8C6C-53D1-8793-F68F900071E0",
+            "fill": "#285DEB",
+            "r": 3.0,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "text",
+            "name": "总容量  2 TB     已用空间  580 GB",
+            "x": 24,
+            "y": 180,
+            "w": 510,
+            "h": 20,
+            "id": "F3180D19-E97B-5732-99EC-5A15011D6E1C",
+            "text": "总容量  2 TB     已用空间  580 GB",
+            "size": 12,
+            "color": "#737970",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "/Volumes/WD_BLACK",
+            "x": 24,
+            "y": 208,
+            "w": 510,
+            "h": 19,
+            "id": "34A203E2-06F7-589C-A2E6-8FBFDA23330E",
+            "text": "/Volumes/WD_BLACK",
+            "size": 11,
+            "color": "#737970",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Resource activity",
+        "x": 260,
+        "y": 434,
+        "w": 558,
+        "h": 220,
+        "id": "45DAB385-D46F-5986-953A-0B7A5FF22673",
+        "children": [
+          {
+            "type": "rect",
+            "name": "Card background",
+            "x": 0,
+            "y": 0,
+            "w": 558,
+            "h": 220,
+            "id": "5CB3334A-6878-5034-9AE6-0087FC4CA38B",
+            "fill": "#FCFCFA",
+            "r": 22,
+            "stroke": "#E0E4DC",
+            "gradient": null
+          },
+          {
+            "type": "text",
+            "name": "当前负载",
+            "x": 24,
+            "y": 20,
+            "w": 440,
+            "h": 30,
+            "id": "C3150C13-3B0F-5BF9-BA30-B6F3A1E7A88C",
+            "text": "当前负载",
+            "size": 18,
+            "color": "#171B19",
+            "weight": "medium",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "CPU",
+            "x": 24,
+            "y": 59,
+            "w": 235,
+            "h": 19,
+            "id": "A1BB1CB7-0EBA-582E-A16B-96250A333A79",
+            "text": "CPU",
+            "size": 11,
+            "color": "#737970",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "18%",
+            "x": 24,
+            "y": 81,
+            "w": 235,
+            "h": 45,
+            "id": "CEEA9797-7074-50B3-9236-A42F6CE224DD",
+            "text": "18%",
+            "size": 27,
+            "color": "#171B19",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "rect",
+            "name": "Progress track",
+            "x": 24,
+            "y": 124,
+            "w": 243,
+            "h": 6,
+            "id": "307AD44C-B960-5AE0-BD4D-D9786D65F268",
+            "fill": "#EAEDE6",
+            "r": 3.0,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Progress value",
+            "x": 24,
+            "y": 124,
+            "w": 43.739999999999995,
+            "h": 6,
+            "id": "3B30306C-C80B-5538-A5FA-49EEECF22917",
+            "fill": "#285DEB",
+            "r": 3.0,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "text",
+            "name": "活跃与已占用内存",
+            "x": 291,
+            "y": 59,
+            "w": 235,
+            "h": 19,
+            "id": "BD8C964E-193B-579F-8F5A-F3DE653F9FCB",
+            "text": "活跃与已占用内存",
+            "size": 11,
+            "color": "#737970",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "14.2 GB",
+            "x": 291,
+            "y": 81,
+            "w": 235,
+            "h": 45,
+            "id": "27D87518-4315-55F7-ADC3-15C46452C04E",
+            "text": "14.2 GB",
+            "size": 27,
+            "color": "#171B19",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "rect",
+            "name": "Progress track",
+            "x": 291,
+            "y": 124,
+            "w": 243,
+            "h": 6,
+            "id": "350B9761-C56E-5D92-B818-210F5296E83E",
+            "fill": "#EAEDE6",
+            "r": 3.0,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Progress value",
+            "x": 291,
+            "y": 124,
+            "w": 143.37,
+            "h": 6,
+            "id": "C944D246-497B-5FD9-A526-9930D7C61BA4",
+            "fill": "#237B57",
+            "r": 3.0,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "text",
+            "name": "系统负载（1 分钟）  2.18",
+            "x": 24,
+            "y": 169,
+            "w": 290,
+            "h": 19,
+            "id": "01B1DCDE-ED4C-5BD2-86A7-BC985D6CBE88",
+            "text": "系统负载（1 分钟）  2.18",
+            "size": 11,
+            "color": "#737970",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "group",
+            "name": "Button/查看系统监控",
+            "x": 355,
+            "y": 160,
+            "w": 179,
+            "h": 36,
+            "id": "1839F4EA-2F0E-572D-A1DB-1BA7927CBDB1",
+            "children": [
+              {
+                "type": "rect",
+                "name": "Surface",
+                "x": 0,
+                "y": 0,
+                "w": 179,
+                "h": 36,
+                "id": "69AFF0FF-AFE1-5A8C-8DF7-41CCB70EE208",
+                "fill": "#FCFCFA",
+                "r": 10,
+                "stroke": "#E0E4DC",
+                "gradient": null
+              },
+              {
+                "type": "text",
+                "name": "查看系统监控",
+                "x": 12,
+                "y": 7,
+                "w": 159,
+                "h": 22,
+                "id": "5C9BF31A-0ACE-50AF-BE7B-4F61674FD8F7",
+                "text": "查看系统监控",
+                "size": 13,
+                "color": "#171B19",
+                "weight": "medium",
+                "align": "center"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Storage insight",
+        "x": 838,
+        "y": 434,
+        "w": 558,
+        "h": 220,
+        "id": "27D31CFD-0822-5F90-A195-2AB2FDB63C50",
+        "children": [
+          {
+            "type": "rect",
+            "name": "Card background",
+            "x": 0,
+            "y": 0,
+            "w": 558,
+            "h": 220,
+            "id": "2DC9C97E-C666-5F02-BF8E-D9A2B98F8169",
+            "fill": "#FCFCFA",
+            "r": 22,
+            "stroke": null,
+            "gradient": [
+              "#152243",
+              "#78AFCB",
+              "#F4B078"
+            ]
+          },
+          {
+            "type": "text",
+            "name": "✧  空间建议",
+            "x": 24,
+            "y": 20,
+            "w": 500,
+            "h": 20,
+            "id": "BACFEAA4-7659-5707-BED4-5E736FB9B269",
+            "text": "✧  空间建议",
+            "size": 12,
+            "color": "#FFFFFF",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "让内置磁盘轻一点",
+            "x": 24,
+            "y": 57,
+            "w": 500,
+            "h": 40,
+            "id": "1F6CAFB5-815E-5B10-9B42-4AF3206C9502",
+            "text": "让内置磁盘轻一点",
+            "size": 24,
+            "color": "#FFFFFF",
+            "weight": "medium",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "外置磁盘已连接。先检视应用目录、磁盘格式与方案，",
+            "x": 24,
+            "y": 102,
+            "w": 510,
+            "h": 20,
+            "id": "2934D375-3F91-5EB1-8CC3-0145E9E16B94",
+            "text": "外置磁盘已连接。先检视应用目录、磁盘格式与方案，",
+            "size": 12,
+            "color": "#EEF4F5",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "再决定迁移。",
+            "x": 24,
+            "y": 124,
+            "w": 510,
+            "h": 20,
+            "id": "63A8AC32-E620-52A4-8857-9CA4F55D3A07",
+            "text": "再决定迁移。",
+            "size": 12,
+            "color": "#EEF4F5",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "group",
+            "name": "Button/检视迁移项目",
+            "x": 24,
+            "y": 160,
+            "w": 194,
+            "h": 36,
+            "id": "BAE5FE80-E40D-5674-AED1-3921EA1CB16C",
+            "children": [
+              {
+                "type": "rect",
+                "name": "Surface",
+                "x": 0,
+                "y": 0,
+                "w": 194,
+                "h": 36,
+                "id": "3142E370-300B-55E8-B09C-4B2772882445",
+                "fill": "#FCFCFA",
+                "r": 10,
+                "stroke": "#E0E4DC",
+                "gradient": null
+              },
+              {
+                "type": "text",
+                "name": "检视迁移项目",
+                "x": 12,
+                "y": 7,
+                "w": 174,
+                "h": 22,
+                "id": "908491ED-B7D8-5C32-AC11-DA1BA015A714",
+                "text": "检视迁移项目",
+                "size": 13,
+                "color": "#171B19",
+                "weight": "medium",
+                "align": "center"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Storage trend",
+        "x": 260,
+        "y": 674,
+        "w": 744,
+        "h": 272,
+        "id": "62786B3E-70A3-5359-A982-0733F939A511",
+        "children": [
+          {
+            "type": "rect",
+            "name": "Card background",
+            "x": 0,
+            "y": 0,
+            "w": 744,
+            "h": 272,
+            "id": "85636DDF-D961-5003-8754-3CD959DA9864",
+            "fill": "#FCFCFA",
+            "r": 22,
+            "stroke": "#E0E4DC",
+            "gradient": null
+          },
+          {
+            "type": "text",
+            "name": "空间变化",
+            "x": 24,
+            "y": 20,
+            "w": 350,
+            "h": 30,
+            "id": "1B5C8859-2FCE-55D4-90FA-1AA140C5F05D",
+            "text": "空间变化",
+            "size": 18,
+            "color": "#171B19",
+            "weight": "medium",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "内置可用空间 · 近 7 天",
+            "x": 520,
+            "y": 25,
+            "w": 200,
+            "h": 19,
+            "id": "F383BD3A-B09A-5249-9F08-5882D1625B93",
+            "text": "内置可用空间 · 近 7 天",
+            "size": 11,
+            "color": "#737970",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "150 GB",
+            "x": 24,
+            "y": 70,
+            "w": 70,
+            "h": 17,
+            "id": "9CC53390-7893-5E43-A487-FA4AC9585F30",
+            "text": "150 GB",
+            "size": 10,
+            "color": "#737970",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "path",
+            "name": "Rule",
+            "x": 90,
+            "y": 81,
+            "w": 620,
+            "h": 0.01,
+            "id": "5B689199-9D02-5285-A7C4-D9CFDB38092C",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                620,
+                0
+              ]
+            ],
+            "color": "#E0E4DC",
+            "thickness": 1
+          },
+          {
+            "type": "text",
+            "name": "100 GB",
+            "x": 24,
+            "y": 118,
+            "w": 70,
+            "h": 17,
+            "id": "7473526C-16AB-5DBA-AA7D-C05C36E016FB",
+            "text": "100 GB",
+            "size": 10,
+            "color": "#737970",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "path",
+            "name": "Rule",
+            "x": 90,
+            "y": 129,
+            "w": 620,
+            "h": 0.01,
+            "id": "5D8474AA-3E82-5EAC-93AE-9EE9FB4C382D",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                620,
+                0
+              ]
+            ],
+            "color": "#E0E4DC",
+            "thickness": 1
+          },
+          {
+            "type": "text",
+            "name": "50 GB",
+            "x": 24,
+            "y": 166,
+            "w": 70,
+            "h": 17,
+            "id": "90CC98EE-1321-5FCF-B0EC-2444B96B745D",
+            "text": "50 GB",
+            "size": 10,
+            "color": "#737970",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "path",
+            "name": "Rule",
+            "x": 90,
+            "y": 177,
+            "w": 620,
+            "h": 0.01,
+            "id": "0918C390-6C1F-5682-816D-91C19A7DA6BC",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                620,
+                0
+              ]
+            ],
+            "color": "#E0E4DC",
+            "thickness": 1
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 94,
+            "y": 161.6,
+            "w": 17,
+            "h": 48.400000000000006,
+            "id": "9E2DCCC8-DC6C-5047-94ED-459C7E8975D5",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 122,
+            "y": 157.2,
+            "w": 17,
+            "h": 52.800000000000004,
+            "id": "BCCC2016-A5DF-52CC-A5E0-934AECED9C43",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 150,
+            "y": 155.0,
+            "w": 17,
+            "h": 55.00000000000001,
+            "id": "AF67FA7B-020F-5C47-B01B-4408C5F8FE35",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 178,
+            "y": 158.3,
+            "w": 17,
+            "h": 51.7,
+            "id": "294708C1-8E7A-59A7-9167-66E403C85541",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 206,
+            "y": 149.5,
+            "w": 17,
+            "h": 60.50000000000001,
+            "id": "60963985-2B64-5908-ADCF-A8219A6D169D",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 234,
+            "y": 142.89999999999998,
+            "w": 17,
+            "h": 67.10000000000001,
+            "id": "E8A52819-98B1-59F0-B861-C2493A310E8C",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 262,
+            "y": 147.3,
+            "w": 17,
+            "h": 62.7,
+            "id": "6A65626C-0BCE-5280-86F1-D6302324143C",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 290,
+            "y": 137.39999999999998,
+            "w": 17,
+            "h": 72.60000000000001,
+            "id": "C7CA1FF2-9584-5B79-9F7C-87FDFF63DFC5",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 318,
+            "y": 130.8,
+            "w": 17,
+            "h": 79.2,
+            "id": "7B150F41-B5DC-5597-9204-B734BAA32106",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 346,
+            "y": 128.6,
+            "w": 17,
+            "h": 81.4,
+            "id": "0124F228-BE62-5C99-AAD3-73CE03413D2D",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 374,
+            "y": 131.89999999999998,
+            "w": 17,
+            "h": 78.10000000000001,
+            "id": "82F9321B-DC18-51D2-A160-9A1BADC01A30",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 402,
+            "y": 125.3,
+            "w": 17,
+            "h": 84.7,
+            "id": "26AC2309-870D-58A2-AD70-BA011272F4F0",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 430,
+            "y": 118.69999999999999,
+            "w": 17,
+            "h": 91.30000000000001,
+            "id": "BE21087F-44E6-5FE5-A8C8-3ECDE16C9B30",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 458,
+            "y": 108.8,
+            "w": 17,
+            "h": 101.2,
+            "id": "12AE9949-19CD-5A06-8C29-0026A273B345",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 486,
+            "y": 104.39999999999999,
+            "w": 17,
+            "h": 105.60000000000001,
+            "id": "EDFFF369-05ED-56A7-8922-6D92E823E446",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 514,
+            "y": 101.1,
+            "w": 17,
+            "h": 108.9,
+            "id": "CF8832C5-8D6A-5165-B7F6-46EFE6342ED3",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 542,
+            "y": 106.6,
+            "w": 17,
+            "h": 103.4,
+            "id": "733A8B39-4AC7-57A5-9649-D8A4870546F1",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 570,
+            "y": 102.19999999999999,
+            "w": 17,
+            "h": 107.80000000000001,
+            "id": "2FE34C92-AC38-5E70-804B-28D4EC460402",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 598,
+            "y": 98.89999999999999,
+            "w": 17,
+            "h": 111.10000000000001,
+            "id": "68875556-DCED-557F-BC2B-0D60771234B5",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 626,
+            "y": 99.99999999999999,
+            "w": 17,
+            "h": 110.00000000000001,
+            "id": "A8025AD5-35D0-5F6C-9729-19DC8E828764",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 654,
+            "y": 97.69,
+            "w": 17,
+            "h": 112.31,
+            "id": "AB3C42E5-ECBB-56A1-AE8F-C0295D60FEDE",
+            "fill": "#285DEB",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "text",
+            "name": "12月9日",
+            "x": 90,
+            "y": 219,
+            "w": 120,
+            "h": 17,
+            "id": "51C80747-A8CC-5BD1-9B14-297B4B339BAC",
+            "text": "12月9日",
+            "size": 10,
+            "color": "#737970",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "今天 · 102.1 GB",
+            "x": 598,
+            "y": 219,
+            "w": 140,
+            "h": 17,
+            "id": "2310FEFB-09CE-58B3-B7A1-63FF85612FDD",
+            "text": "今天 · 102.1 GB",
+            "size": 10,
+            "color": "#737970",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "每小时保留实际容量记录，最多保存近 7 天。",
+            "x": 24,
+            "y": 247,
+            "w": 660,
+            "h": 19,
+            "id": "FFF17489-3B91-508D-86B2-092FB00B8F81",
+            "text": "每小时保留实际容量记录，最多保存近 7 天。",
+            "size": 11,
+            "color": "#737970",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Attention list",
+        "x": 1024,
+        "y": 674,
+        "w": 372,
+        "h": 272,
+        "id": "AE800A13-211F-500C-BCF7-8AD43425E5E7",
+        "children": [
+          {
+            "type": "rect",
+            "name": "Card background",
+            "x": 0,
+            "y": 0,
+            "w": 372,
+            "h": 272,
+            "id": "ADA196C8-0533-5461-BC3A-8273C62B389D",
+            "fill": "#FCFCFA",
+            "r": 22,
+            "stroke": "#E0E4DC",
+            "gradient": null
+          },
+          {
+            "type": "text",
+            "name": "需要你关注",
+            "x": 24,
+            "y": 20,
+            "w": 300,
+            "h": 30,
+            "id": "9F210610-9EA1-5FC2-A836-E108E91B0B9B",
+            "text": "需要你关注",
+            "size": 18,
+            "color": "#171B19",
+            "weight": "medium",
+            "align": "left"
+          },
+          {
+            "type": "oval",
+            "name": "Indicator",
+            "x": 24,
+            "y": 67,
+            "w": 30,
+            "h": 30,
+            "id": "EA6982C8-7AEA-5728-8F9A-B265CCEE5B79",
+            "fill": "#EAF0FF",
+            "stroke": null
+          },
+          {
+            "type": "group",
+            "name": "Icon/tasks",
+            "x": 30,
+            "y": 73,
+            "w": 18,
+            "h": 18,
+            "id": "A784151F-9F35-5D1D-8375-0A193E643A88",
+            "children": [
+              {
+                "type": "oval",
+                "name": "Indicator",
+                "x": 2.25,
+                "y": 2.25,
+                "w": 13.5,
+                "h": 13.5,
+                "id": "D5D25796-DA3A-5D6C-829D-04676C57DBBC",
+                "fill": "none",
+                "stroke": "#285DEB"
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 9.0,
+                "y": 5.25,
+                "w": 0.01,
+                "h": 3.75,
+                "id": "1F627109-6518-5705-AFCB-A9382F807CA0",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    3.75
+                  ]
+                ],
+                "color": "#285DEB",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 9.0,
+                "y": 9.0,
+                "w": 3.0,
+                "h": 1.5,
+                "id": "8B361AFD-5C60-590A-9F57-76A3AF66C192",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    3.0,
+                    1.5
+                  ]
+                ],
+                "color": "#285DEB",
+                "thickness": 1.5
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "后台迁移任务",
+            "x": 67,
+            "y": 67,
+            "w": 275,
+            "h": 22,
+            "id": "2083824C-B04B-57F6-A327-0552E0A18CBA",
+            "text": "后台迁移任务",
+            "size": 13,
+            "color": "#171B19",
+            "weight": "medium",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "查看队列、进度与执行结果",
+            "x": 67,
+            "y": 92,
+            "w": 275,
+            "h": 17,
+            "id": "5A3CE632-0750-5B40-8B5A-C1714EB3CC3A",
+            "text": "查看队列、进度与执行结果",
+            "size": 10,
+            "color": "#737970",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "path",
+            "name": "Rule",
+            "x": 24,
+            "y": 120,
+            "w": 323,
+            "h": 0.01,
+            "id": "BCB62350-49D5-5BF8-8A17-D6295C6F3181",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                323,
+                0
+              ]
+            ],
+            "color": "#E0E4DC",
+            "thickness": 1
+          },
+          {
+            "type": "oval",
+            "name": "Indicator",
+            "x": 24,
+            "y": 133,
+            "w": 30,
+            "h": 30,
+            "id": "B0D716B0-D205-56B0-92ED-9D0B41535857",
+            "fill": "#E9F4EC",
+            "stroke": null
+          },
+          {
+            "type": "group",
+            "name": "Icon/storage",
+            "x": 30,
+            "y": 139,
+            "w": 18,
+            "h": 18,
+            "id": "C28B7FE2-8619-5E30-A1D2-987C36C378BA",
+            "children": [
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 2.25,
+                "y": 3.0,
+                "w": 13.5,
+                "h": 12.0,
+                "id": "23733F21-0A01-50A9-9C68-B3AD62F7F3CB",
+                "fill": "none",
+                "r": 1.5,
+                "stroke": "#237B57",
+                "gradient": null
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 2.25,
+                "y": 10.5,
+                "w": 13.5,
+                "h": 0.01,
+                "id": "2DCE7600-C3AF-5595-9D02-B0C03D52E74F",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    13.5,
+                    0.0
+                  ]
+                ],
+                "color": "#237B57",
+                "thickness": 1.5
+              },
+              {
+                "type": "oval",
+                "name": "Indicator",
+                "x": 12.0,
+                "y": 12.0,
+                "w": 1.125,
+                "h": 1.125,
+                "id": "AC156B74-F328-53BA-A483-6245A5CC3200",
+                "fill": "none",
+                "stroke": "#237B57"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "磁盘与存储卷",
+            "x": 67,
+            "y": 133,
+            "w": 275,
+            "h": 22,
+            "id": "C005A256-F6E4-5524-A5AE-46C01C86C19E",
+            "text": "磁盘与存储卷",
+            "size": 13,
+            "color": "#171B19",
+            "weight": "medium",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "已连接 1 个外置存储卷",
+            "x": 67,
+            "y": 158,
+            "w": 275,
+            "h": 17,
+            "id": "5B78878A-A833-52A4-AD3F-8A6C0EE6D776",
+            "text": "已连接 1 个外置存储卷",
+            "size": 10,
+            "color": "#737970",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "path",
+            "name": "Rule",
+            "x": 24,
+            "y": 186,
+            "w": 323,
+            "h": 0.01,
+            "id": "DD5BDB78-4C12-5B94-ABAA-797CCD8C33C0",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                323,
+                0
+              ]
+            ],
+            "color": "#E0E4DC",
+            "thickness": 1
+          },
+          {
+            "type": "oval",
+            "name": "Indicator",
+            "x": 24,
+            "y": 199,
+            "w": 30,
+            "h": 30,
+            "id": "9E15D42C-6A07-5268-ADF4-A66D8EA52E0C",
+            "fill": "#FFF1DC",
+            "stroke": null
+          },
+          {
+            "type": "group",
+            "name": "Icon/lock",
+            "x": 30,
+            "y": 205,
+            "w": 18,
+            "h": 18,
+            "id": "87189F45-4B89-5DF1-B7E5-C1823A63E37C",
+            "children": [
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 3.75,
+                "y": 7.5,
+                "w": 10.5,
+                "h": 8.25,
+                "id": "3A659062-1D7C-53E8-96D9-5D679041E88F",
+                "fill": "none",
+                "r": 1.5,
+                "stroke": "#996126",
+                "gradient": null
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 6.0,
+                "y": 3.0,
+                "w": 0.01,
+                "h": 4.5,
+                "id": "CD3612F8-785C-5AC2-A64A-1AF18D6CFE8E",
+                "points": [
+                  [
+                    0.0,
+                    4.5
+                  ],
+                  [
+                    0.0,
+                    0.0
+                  ]
+                ],
+                "color": "#996126",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 6.0,
+                "y": 3.0,
+                "w": 6.0,
+                "h": 0.01,
+                "id": "A624235E-8B27-5BF1-8D00-F16C980E822E",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    6.0,
+                    0.0
+                  ]
+                ],
+                "color": "#996126",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 12.0,
+                "y": 3.0,
+                "w": 0.01,
+                "h": 4.5,
+                "id": "D58F1DAF-8711-5AFA-B9E1-C584512EE244",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    4.5
+                  ]
+                ],
+                "color": "#996126",
+                "thickness": 1.5
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "AI 额度与余额",
+            "x": 67,
+            "y": 199,
+            "w": 275,
+            "h": 22,
+            "id": "B15F203D-001E-56B3-92E9-4775514AB094",
+            "text": "AI 额度与余额",
+            "size": 13,
+            "color": "#171B19",
+            "weight": "medium",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "订阅额度与 API 余额分开查看",
+            "x": 67,
+            "y": 224,
+            "w": 275,
+            "h": 17,
+            "id": "2AE9E8AD-A197-5B1D-A08E-D1921ACFA4C2",
+            "text": "订阅额度与 API 余额分开查看",
+            "size": 10,
+            "color": "#737970",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      }
+    ],
+    "slug": "01-overview"
+  },
+  {
+    "type": "artboard",
+    "name": "一切井然有序",
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 1000,
+    "children": [
+      {
+        "type": "rect",
+        "name": "Window background",
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 1000,
+        "id": "6753D93D-3C9F-51C1-9D7A-F861BEE16EF6",
+        "fill": "#171C1C",
+        "r": 24,
+        "stroke": null,
+        "gradient": null
+      },
+      {
+        "type": "oval",
+        "name": "Indicator",
+        "x": 22,
+        "y": 20,
+        "w": 10,
+        "h": 10,
+        "id": "AABA4D76-E437-55A7-983D-64C8C62F1A31",
+        "fill": "#E99891",
+        "stroke": null
+      },
+      {
+        "type": "oval",
+        "name": "Indicator",
+        "x": 42,
+        "y": 20,
+        "w": 10,
+        "h": 10,
+        "id": "ECEEE529-3B20-5761-B6D7-74F30F12CC09",
+        "fill": "#E6C781",
+        "stroke": null
+      },
+      {
+        "type": "oval",
+        "name": "Indicator",
+        "x": 62,
+        "y": 20,
+        "w": 10,
+        "h": 10,
+        "id": "3A260A78-B11F-5765-AF59-8CAE55DAC1DA",
+        "fill": "#9DC398",
+        "stroke": null
+      },
+      {
+        "type": "rect",
+        "name": "Maco mark",
+        "x": 20,
+        "y": 62,
+        "w": 32,
+        "h": 32,
+        "id": "524C4E5A-7A21-533E-BE20-78E871DA4484",
+        "fill": "#E9A55B",
+        "r": 10,
+        "stroke": null,
+        "gradient": null
+      },
+      {
+        "type": "text",
+        "name": "M",
+        "x": 26,
+        "y": 65,
+        "w": 30,
+        "h": 33,
+        "id": "39A580E6-20F4-5B7B-A472-5A49FC8B72A4",
+        "text": "M",
+        "size": 20,
+        "color": "#FFFFFF",
+        "weight": "medium",
+        "align": "left"
+      },
+      {
+        "type": "text",
+        "name": "maco",
+        "x": 62,
+        "y": 60,
+        "w": 130,
+        "h": 40,
+        "id": "F1BFBA9C-3328-559A-8F22-E20E406D0EE4",
+        "text": "maco",
+        "size": 24,
+        "color": "#F0F3EC",
+        "weight": "medium",
+        "align": "left"
+      },
+      {
+        "type": "rect",
+        "name": "Global search",
+        "x": 18,
+        "y": 118,
+        "w": 200,
+        "h": 36,
+        "id": "D0C07A3A-4E93-5DC8-BDA1-0CB2E4EF4B93",
+        "fill": "#202727",
+        "r": 10,
+        "stroke": "#37413C",
+        "gradient": null
+      },
+      {
+        "type": "group",
+        "name": "Icon/search",
+        "x": 30,
+        "y": 126,
+        "w": 18,
+        "h": 18,
+        "id": "F7492386-A1D2-5157-95EB-00467A1FA8FF",
+        "children": [
+          {
+            "type": "oval",
+            "name": "Indicator",
+            "x": 2.25,
+            "y": 2.25,
+            "w": 9.0,
+            "h": 9.0,
+            "id": "287C17BD-1163-5FF4-81D2-ED87B7209D3D",
+            "fill": "none",
+            "stroke": "#ABB4AB"
+          },
+          {
+            "type": "path",
+            "name": "Rule",
+            "x": 10.5,
+            "y": 10.5,
+            "w": 5.25,
+            "h": 5.25,
+            "id": "B4CA10E3-2AF6-5FB3-94D5-F6D0AE8C39F7",
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                5.25,
+                5.25
+              ]
+            ],
+            "color": "#ABB4AB",
+            "thickness": 1.5
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "name": "搜索功能",
+        "x": 57,
+        "y": 125,
+        "w": 105,
+        "h": 20,
+        "id": "AB0903D3-E59E-5775-9FE0-03C74939E205",
+        "text": "搜索功能",
+        "size": 12,
+        "color": "#ABB4AB",
+        "weight": "regular",
+        "align": "left"
+      },
+      {
+        "type": "text",
+        "name": "⌘ K",
+        "x": 172,
+        "y": 125,
+        "w": 40,
+        "h": 19,
+        "id": "9901518E-CA03-527E-AAD0-03697468CD2F",
+        "text": "⌘ K",
+        "size": 11,
+        "color": "#ABB4AB",
+        "weight": "regular",
+        "align": "left"
+      },
+      {
+        "type": "text",
+        "name": "工作台",
+        "x": 30,
+        "y": 187,
+        "w": 170,
+        "h": 17,
+        "id": "0EE521E0-0720-51B2-A17C-DE272B56C94B",
+        "text": "工作台",
+        "size": 10,
+        "color": "#ABB4AB",
+        "weight": "medium",
+        "align": "left"
+      },
+      {
+        "type": "group",
+        "name": "Navigation/概览",
+        "x": 18,
+        "y": 214,
+        "w": 200,
+        "h": 40,
+        "id": "96AB395F-E896-5765-8692-8238BF3B60EE",
+        "children": [
+          {
+            "type": "rect",
+            "name": "Surface",
+            "x": 0,
+            "y": 0,
+            "w": 200,
+            "h": 40,
+            "id": "E17DBB3B-7451-51B1-8F01-739A4B64BEE7",
+            "fill": "#EAF0E7",
+            "r": 11,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "group",
+            "name": "Icon/overview",
+            "x": 12,
+            "y": 10,
+            "w": 19,
+            "h": 19,
+            "id": "F39987ED-D88D-5CD9-88DA-921B9DC0524A",
+            "children": [
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 2.375,
+                "y": 2.375,
+                "w": 5.541666666666666,
+                "h": 5.541666666666666,
+                "id": "E633B47C-4020-51E2-8A00-AE6D891E9ACF",
+                "fill": "none",
+                "r": 1.5833333333333333,
+                "stroke": "#171C1C",
+                "gradient": null
+              },
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 11.083333333333332,
+                "y": 2.375,
+                "w": 5.541666666666666,
+                "h": 5.541666666666666,
+                "id": "F38F4FEB-2082-5D69-96A1-41259F91B6CB",
+                "fill": "none",
+                "r": 1.5833333333333333,
+                "stroke": "#171C1C",
+                "gradient": null
+              },
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 2.375,
+                "y": 11.083333333333332,
+                "w": 5.541666666666666,
+                "h": 5.541666666666666,
+                "id": "C494E852-1865-5F9B-BA0A-72AA8EC07C77",
+                "fill": "none",
+                "r": 1.5833333333333333,
+                "stroke": "#171C1C",
+                "gradient": null
+              },
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 11.083333333333332,
+                "y": 11.083333333333332,
+                "w": 5.541666666666666,
+                "h": 5.541666666666666,
+                "id": "8140C20C-55FF-5B8D-9051-ADC4264037DF",
+                "fill": "none",
+                "r": 1.5833333333333333,
+                "stroke": "#171C1C",
+                "gradient": null
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "概览",
+            "x": 44,
+            "y": 9,
+            "w": 130,
+            "h": 22,
+            "id": "6817E77D-827C-57BE-9E19-12964383454F",
+            "text": "概览",
+            "size": 13,
+            "color": "#171C1C",
+            "weight": "medium",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Navigation/系统监控",
+        "x": 18,
+        "y": 258,
+        "w": 200,
+        "h": 40,
+        "id": "CA4D2351-1B4A-5AC8-BC6A-D8BC3E6E58F3",
+        "children": [
+          {
+            "type": "group",
+            "name": "Icon/monitor",
+            "x": 12,
+            "y": 10,
+            "w": 19,
+            "h": 19,
+            "id": "D3491835-5B6C-5A61-97A0-168E96D55C8C",
+            "children": [
+              {
+                "type": "path",
+                "name": "Trend",
+                "x": 0.7916666666666666,
+                "y": 3.958333333333333,
+                "w": 17.416666666666664,
+                "h": 11.875,
+                "id": "19E3AD55-FCC8-5598-B052-0E71B070C067",
+                "points": [
+                  [
+                    0.0,
+                    6.333333333333333
+                  ],
+                  [
+                    3.9583333333333335,
+                    6.333333333333333
+                  ],
+                  [
+                    6.333333333333333,
+                    0.0
+                  ],
+                  [
+                    10.291666666666666,
+                    11.875
+                  ],
+                  [
+                    12.666666666666666,
+                    4.749999999999999
+                  ],
+                  [
+                    17.416666666666664,
+                    4.749999999999999
+                  ]
+                ],
+                "color": "#F0F3EC",
+                "thickness": 1.7
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "系统监控",
+            "x": 44,
+            "y": 9,
+            "w": 130,
+            "h": 22,
+            "id": "9828BF63-B9EE-53CD-8A91-FA8F0301319B",
+            "text": "系统监控",
+            "size": 13,
+            "color": "#F0F3EC",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Navigation/磁盘管理",
+        "x": 18,
+        "y": 302,
+        "w": 200,
+        "h": 40,
+        "id": "32804995-AE1B-5FC1-A7C3-44A82B9B68E9",
+        "children": [
+          {
+            "type": "group",
+            "name": "Icon/storage",
+            "x": 12,
+            "y": 10,
+            "w": 19,
+            "h": 19,
+            "id": "5B3D7841-5DF0-5DF6-A156-2E5A9ECD0FA3",
+            "children": [
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 2.375,
+                "y": 3.1666666666666665,
+                "w": 14.25,
+                "h": 12.666666666666666,
+                "id": "B2D36928-6E92-5811-8F4A-27EAF4C1373C",
+                "fill": "none",
+                "r": 1.5833333333333333,
+                "stroke": "#F0F3EC",
+                "gradient": null
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 2.375,
+                "y": 11.083333333333332,
+                "w": 14.25,
+                "h": 0.01,
+                "id": "DFAC4B9C-2AFF-5A1E-B1DF-0F910D68896C",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    14.25,
+                    0.0
+                  ]
+                ],
+                "color": "#F0F3EC",
+                "thickness": 1.5
+              },
+              {
+                "type": "oval",
+                "name": "Indicator",
+                "x": 12.666666666666666,
+                "y": 12.666666666666666,
+                "w": 1.1875,
+                "h": 1.1875,
+                "id": "86AE9957-B6D2-576C-8F37-B35A3BF41EB0",
+                "fill": "none",
+                "stroke": "#F0F3EC"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "磁盘管理",
+            "x": 44,
+            "y": 9,
+            "w": 130,
+            "h": 22,
+            "id": "D9EDBF36-3D14-5CDF-9128-5E1B9B9ACB53",
+            "text": "磁盘管理",
+            "size": 13,
+            "color": "#F0F3EC",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Navigation/系统清理",
+        "x": 18,
+        "y": 346,
+        "w": 200,
+        "h": 40,
+        "id": "428662E8-413B-5829-9E3D-10D2C8D82E29",
+        "children": [
+          {
+            "type": "group",
+            "name": "Icon/cleanup",
+            "x": 12,
+            "y": 10,
+            "w": 19,
+            "h": 19,
+            "id": "0DB27902-8072-5738-8B40-1CB1919BE563",
+            "children": [
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 9.5,
+                "y": 1.5833333333333333,
+                "w": 0.01,
+                "h": 14.249999999999998,
+                "id": "802925F4-9959-5226-B6BD-A28D62329E8A",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    14.249999999999998
+                  ]
+                ],
+                "color": "#F0F3EC",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 2.375,
+                "y": 8.708333333333332,
+                "w": 14.25,
+                "h": 0.01,
+                "id": "00B5228B-585B-5028-A1D2-9D5B1D22080B",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    14.25,
+                    0.0
+                  ]
+                ],
+                "color": "#F0F3EC",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 4.75,
+                "y": 3.958333333333333,
+                "w": 9.5,
+                "h": 9.5,
+                "id": "3CE4DCBA-A193-5276-8670-2E1AC6F70413",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    9.5,
+                    9.5
+                  ]
+                ],
+                "color": "#F0F3EC",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 4.75,
+                "y": 3.958333333333333,
+                "w": 9.5,
+                "h": 9.5,
+                "id": "B76D4614-1D6D-5662-9B8E-9019150CD06A",
+                "points": [
+                  [
+                    0.0,
+                    9.5
+                  ],
+                  [
+                    9.5,
+                    0.0
+                  ]
+                ],
+                "color": "#F0F3EC",
+                "thickness": 1.5
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "系统清理",
+            "x": 44,
+            "y": 9,
+            "w": 130,
+            "h": 22,
+            "id": "494F2984-9D4F-5A73-B6B3-BD34304884DD",
+            "text": "系统清理",
+            "size": 13,
+            "color": "#F0F3EC",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Navigation/后台任务",
+        "x": 18,
+        "y": 390,
+        "w": 200,
+        "h": 40,
+        "id": "AFB1CCFF-6E35-5DBA-93A4-88242A76A446",
+        "children": [
+          {
+            "type": "group",
+            "name": "Icon/tasks",
+            "x": 12,
+            "y": 10,
+            "w": 19,
+            "h": 19,
+            "id": "3FC7CE02-A874-5BCB-9563-1DC0FD15E5C6",
+            "children": [
+              {
+                "type": "oval",
+                "name": "Indicator",
+                "x": 2.375,
+                "y": 2.375,
+                "w": 14.25,
+                "h": 14.25,
+                "id": "09DFA7D8-A27C-5CEE-9B79-629746A4084A",
+                "fill": "none",
+                "stroke": "#F0F3EC"
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 9.5,
+                "y": 5.541666666666666,
+                "w": 0.01,
+                "h": 3.958333333333334,
+                "id": "33BEDB7B-2186-59AC-9566-592DBBE61B6D",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    3.958333333333334
+                  ]
+                ],
+                "color": "#F0F3EC",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 9.5,
+                "y": 9.5,
+                "w": 3.166666666666666,
+                "h": 1.5833333333333321,
+                "id": "C6470882-7427-5DAF-8E1D-C100016188B0",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    3.166666666666666,
+                    1.5833333333333321
+                  ]
+                ],
+                "color": "#F0F3EC",
+                "thickness": 1.5
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "后台任务",
+            "x": 44,
+            "y": 9,
+            "w": 130,
+            "h": 22,
+            "id": "0F5FDFAF-728D-5535-86E2-32A59B454E24",
+            "text": "后台任务",
+            "size": 13,
+            "color": "#F0F3EC",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "2",
+            "x": 168,
+            "y": 10,
+            "w": 20,
+            "h": 20,
+            "id": "8A99331D-AC61-54A8-B228-9C2E50F38750",
+            "text": "2",
+            "size": 12,
+            "color": "#F0F3EC",
+            "weight": "regular",
+            "align": "center"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "name": "工作空间",
+        "x": 30,
+        "y": 441,
+        "w": 170,
+        "h": 17,
+        "id": "C7C257D1-56FE-5FEC-AB9D-EBCF10D8CB59",
+        "text": "工作空间",
+        "size": 10,
+        "color": "#ABB4AB",
+        "weight": "medium",
+        "align": "left"
+      },
+      {
+        "type": "group",
+        "name": "Navigation/日历与计划",
+        "x": 18,
+        "y": 468,
+        "w": 200,
+        "h": 40,
+        "id": "C09BDAEC-95AE-5810-A114-711E70511EA1",
+        "children": [
+          {
+            "type": "group",
+            "name": "Icon/calendar",
+            "x": 12,
+            "y": 10,
+            "w": 19,
+            "h": 19,
+            "id": "0F36F2D2-E235-5D58-B4CC-CE1EFC768225",
+            "children": [
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 2.375,
+                "y": 3.958333333333333,
+                "w": 14.25,
+                "h": 12.666666666666666,
+                "id": "20DB6906-7094-56A0-BC1A-AC1CFD21AA46",
+                "fill": "none",
+                "r": 1.5833333333333333,
+                "stroke": "#F0F3EC",
+                "gradient": null
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 2.375,
+                "y": 7.916666666666666,
+                "w": 14.25,
+                "h": 0.01,
+                "id": "7DFC984E-6C17-5C8B-9C91-84C60A100AF5",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    14.25,
+                    0.0
+                  ]
+                ],
+                "color": "#F0F3EC",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 6.333333333333333,
+                "y": 1.5833333333333333,
+                "w": 0.01,
+                "h": 3.958333333333333,
+                "id": "1C9E2783-657E-5641-88E9-40055BFB2C68",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    3.958333333333333
+                  ]
+                ],
+                "color": "#F0F3EC",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 12.666666666666666,
+                "y": 1.5833333333333333,
+                "w": 0.01,
+                "h": 3.958333333333333,
+                "id": "7B6D6E29-4EAB-5579-984F-93933AEE052F",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    3.958333333333333
+                  ]
+                ],
+                "color": "#F0F3EC",
+                "thickness": 1.5
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "日历与计划",
+            "x": 44,
+            "y": 9,
+            "w": 130,
+            "h": 22,
+            "id": "7030B747-412B-58ED-8C37-855E4FFD47DC",
+            "text": "日历与计划",
+            "size": 13,
+            "color": "#F0F3EC",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Navigation/容器管理",
+        "x": 18,
+        "y": 512,
+        "w": 200,
+        "h": 40,
+        "id": "7CACF8D7-898B-5D11-BE2E-804C48B1A772",
+        "children": [
+          {
+            "type": "group",
+            "name": "Icon/containers",
+            "x": 12,
+            "y": 10,
+            "w": 19,
+            "h": 19,
+            "id": "B46673AD-8D0B-5364-8E8A-DBF83CB81EC8",
+            "children": [
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 2.375,
+                "y": 3.958333333333333,
+                "w": 14.25,
+                "h": 11.875,
+                "id": "37521291-82D4-57BA-8296-0FFE98B8E25A",
+                "fill": "none",
+                "r": 1.5833333333333333,
+                "stroke": "#F0F3EC",
+                "gradient": null
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 2.375,
+                "y": 7.916666666666666,
+                "w": 14.25,
+                "h": 0.01,
+                "id": "94B473AF-098E-5291-87CA-380912B00FA8",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    14.25,
+                    0.0
+                  ]
+                ],
+                "color": "#F0F3EC",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 7.125,
+                "y": 3.958333333333333,
+                "w": 0.01,
+                "h": 11.875,
+                "id": "206AB103-036C-545D-8766-6CFBF458258D",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    11.875
+                  ]
+                ],
+                "color": "#F0F3EC",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 11.875,
+                "y": 3.958333333333333,
+                "w": 0.01,
+                "h": 11.875,
+                "id": "563B3D13-F0D3-59AC-98F8-0C04D04C7267",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    11.875
+                  ]
+                ],
+                "color": "#F0F3EC",
+                "thickness": 1.5
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "容器管理",
+            "x": 44,
+            "y": 9,
+            "w": 130,
+            "h": 22,
+            "id": "46A5D383-144C-5832-96BE-6FD5081247ED",
+            "text": "容器管理",
+            "size": 13,
+            "color": "#F0F3EC",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Navigation/自动化",
+        "x": 18,
+        "y": 556,
+        "w": 200,
+        "h": 40,
+        "id": "EB85D0B8-0664-556D-B7F1-C764DC8797AC",
+        "children": [
+          {
+            "type": "group",
+            "name": "Icon/automation",
+            "x": 12,
+            "y": 10,
+            "w": 19,
+            "h": 19,
+            "id": "E12C599D-8F7C-5711-AE45-20ABDDDD69F2",
+            "children": [
+              {
+                "type": "oval",
+                "name": "Indicator",
+                "x": 2.375,
+                "y": 2.375,
+                "w": 14.25,
+                "h": 14.25,
+                "id": "09F403ED-49B3-579F-86AD-6C88BDE57D1C",
+                "fill": "none",
+                "stroke": "#F0F3EC"
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 9.5,
+                "y": 5.541666666666666,
+                "w": 0.01,
+                "h": 3.958333333333334,
+                "id": "8D2B24FC-390D-592C-BA8F-DB45EFDED253",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    3.958333333333334
+                  ]
+                ],
+                "color": "#F0F3EC",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 9.5,
+                "y": 9.5,
+                "w": 3.166666666666666,
+                "h": 1.5833333333333321,
+                "id": "07853AA5-125A-5261-B7BE-4AE8BBFF4976",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    3.166666666666666,
+                    1.5833333333333321
+                  ]
+                ],
+                "color": "#F0F3EC",
+                "thickness": 1.5
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "自动化",
+            "x": 44,
+            "y": 9,
+            "w": 130,
+            "h": 22,
+            "id": "F6AB7894-3F83-5B45-8C0F-4C141BCF156B",
+            "text": "自动化",
+            "size": 13,
+            "color": "#F0F3EC",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "name": "更多工具",
+        "x": 30,
+        "y": 607,
+        "w": 170,
+        "h": 17,
+        "id": "20A0F8F1-E408-57D2-AC41-F04AC3FB8D7C",
+        "text": "更多工具",
+        "size": 10,
+        "color": "#ABB4AB",
+        "weight": "medium",
+        "align": "left"
+      },
+      {
+        "type": "group",
+        "name": "Navigation/网络与连接",
+        "x": 18,
+        "y": 634,
+        "w": 200,
+        "h": 40,
+        "id": "5AE4A2F8-BF5B-5FDE-92A3-540F04B0BEFD",
+        "children": [
+          {
+            "type": "group",
+            "name": "Icon/network",
+            "x": 12,
+            "y": 10,
+            "w": 19,
+            "h": 19,
+            "id": "069AC816-201E-525F-8C2C-AB5FCE459FA7",
+            "children": [
+              {
+                "type": "oval",
+                "name": "Indicator",
+                "x": 6.333333333333333,
+                "y": 6.333333333333333,
+                "w": 6.333333333333333,
+                "h": 6.333333333333333,
+                "id": "0CC1210E-8DCC-5AC5-B08A-A1B35139DCEC",
+                "fill": "none",
+                "stroke": "#F0F3EC"
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 9.5,
+                "y": 0.7916666666666666,
+                "w": 0.01,
+                "h": 5.541666666666666,
+                "id": "349D2FC9-7269-5981-997A-7F98D12075D0",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    5.541666666666666
+                  ]
+                ],
+                "color": "#F0F3EC",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 9.5,
+                "y": 12.666666666666666,
+                "w": 0.01,
+                "h": 5.541666666666666,
+                "id": "96E84114-75FE-5F86-930D-5DA188610939",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    5.541666666666666
+                  ]
+                ],
+                "color": "#F0F3EC",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 0.7916666666666666,
+                "y": 9.5,
+                "w": 5.541666666666666,
+                "h": 0.01,
+                "id": "FB9C42D8-8C27-5179-8156-0950F3460ABE",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    5.541666666666666,
+                    0.0
+                  ]
+                ],
+                "color": "#F0F3EC",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 12.666666666666666,
+                "y": 9.5,
+                "w": 5.541666666666666,
+                "h": 0.01,
+                "id": "A723D652-C3C7-5DC3-9292-D78A5BBFC10E",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    5.541666666666666,
+                    0.0
+                  ]
+                ],
+                "color": "#F0F3EC",
+                "thickness": 1.5
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "网络与连接",
+            "x": 44,
+            "y": 9,
+            "w": 130,
+            "h": 22,
+            "id": "B14DD3B6-3BFC-517B-A422-E4F593F16483",
+            "text": "网络与连接",
+            "size": 13,
+            "color": "#F0F3EC",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Navigation/应用与开发",
+        "x": 18,
+        "y": 678,
+        "w": 200,
+        "h": 40,
+        "id": "DA7754ED-66B9-5A1E-BA0D-EE95E77F1D1D",
+        "children": [
+          {
+            "type": "group",
+            "name": "Icon/apps",
+            "x": 12,
+            "y": 10,
+            "w": 19,
+            "h": 19,
+            "id": "06E163B8-0BA1-5458-B032-ECDE6288D34D",
+            "children": [
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 2.375,
+                "y": 2.375,
+                "w": 5.541666666666666,
+                "h": 5.541666666666666,
+                "id": "09C6C85D-762E-56B6-AD93-C19764702E79",
+                "fill": "none",
+                "r": 1.5833333333333333,
+                "stroke": "#F0F3EC",
+                "gradient": null
+              },
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 11.083333333333332,
+                "y": 2.375,
+                "w": 5.541666666666666,
+                "h": 5.541666666666666,
+                "id": "E6B6F5DF-4120-5833-AE83-A1C06AD85E9A",
+                "fill": "none",
+                "r": 1.5833333333333333,
+                "stroke": "#F0F3EC",
+                "gradient": null
+              },
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 2.375,
+                "y": 11.083333333333332,
+                "w": 5.541666666666666,
+                "h": 5.541666666666666,
+                "id": "1364186C-761D-55C5-A74A-4C94C7FC95BF",
+                "fill": "none",
+                "r": 1.5833333333333333,
+                "stroke": "#F0F3EC",
+                "gradient": null
+              },
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 11.083333333333332,
+                "y": 11.083333333333332,
+                "w": 5.541666666666666,
+                "h": 5.541666666666666,
+                "id": "F8467D9E-D805-5684-9893-4BE204BF7256",
+                "fill": "none",
+                "r": 1.5833333333333333,
+                "stroke": "#F0F3EC",
+                "gradient": null
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "应用与开发",
+            "x": 44,
+            "y": 9,
+            "w": 130,
+            "h": 22,
+            "id": "56E8AED8-CC45-57DC-84D7-9DD4F37E0588",
+            "text": "应用与开发",
+            "size": 13,
+            "color": "#F0F3EC",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "path",
+        "name": "Rule",
+        "x": 22,
+        "y": 817,
+        "w": 192,
+        "h": 0.01,
+        "id": "407191AD-5010-564E-BD57-2CC02592FD7E",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            192,
+            0
+          ]
+        ],
+        "color": "#37413C",
+        "thickness": 1
+      },
+      {
+        "type": "group",
+        "name": "Navigation/Maco AI",
+        "x": 18,
+        "y": 834,
+        "w": 200,
+        "h": 36,
+        "id": "B913012F-B0CA-5614-81D2-C533409A80B0",
+        "children": [
+          {
+            "type": "group",
+            "name": "Icon/cleanup",
+            "x": 12,
+            "y": 8,
+            "w": 18,
+            "h": 18,
+            "id": "06CAA0B2-C681-535F-B867-4567FB4533F1",
+            "children": [
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 9.0,
+                "y": 1.5,
+                "w": 0.01,
+                "h": 13.5,
+                "id": "45DD7A51-62FA-5756-9053-B9B5F5DB90D8",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    13.5
+                  ]
+                ],
+                "color": "#ABB4AB",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 2.25,
+                "y": 8.25,
+                "w": 13.5,
+                "h": 0.01,
+                "id": "893171DF-D066-5A73-927F-D0B3DECF316D",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    13.5,
+                    0.0
+                  ]
+                ],
+                "color": "#ABB4AB",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 4.5,
+                "y": 3.75,
+                "w": 9.0,
+                "h": 9.0,
+                "id": "87ED4C92-95FF-547C-AD77-C2826A76AC55",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    9.0,
+                    9.0
+                  ]
+                ],
+                "color": "#ABB4AB",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 4.5,
+                "y": 3.75,
+                "w": 9.0,
+                "h": 9.0,
+                "id": "CFD94D7D-F925-5976-8C15-AD47C0E71719",
+                "points": [
+                  [
+                    0.0,
+                    9.0
+                  ],
+                  [
+                    9.0,
+                    0.0
+                  ]
+                ],
+                "color": "#ABB4AB",
+                "thickness": 1.5
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "Maco AI",
+            "x": 43,
+            "y": 7,
+            "w": 140,
+            "h": 20,
+            "id": "8EA0472D-BB3F-56A2-8861-0FD87F6A43BB",
+            "text": "Maco AI",
+            "size": 12,
+            "color": "#F0F3EC",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Navigation/操作日志",
+        "x": 18,
+        "y": 872,
+        "w": 200,
+        "h": 36,
+        "id": "AAF12696-8C1A-5E1E-9799-7DE2844BC817",
+        "children": [
+          {
+            "type": "group",
+            "name": "Icon/logs",
+            "x": 12,
+            "y": 8,
+            "w": 18,
+            "h": 18,
+            "id": "BA5C051C-B50B-589E-827B-62D908BA49B6",
+            "children": [
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 3.0,
+                "y": 2.25,
+                "w": 12.0,
+                "h": 13.5,
+                "id": "B342351B-AD95-5065-904D-8DF5597C2E6C",
+                "fill": "none",
+                "r": 1.5,
+                "stroke": "#ABB4AB",
+                "gradient": null
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 6.0,
+                "y": 6.0,
+                "w": 6.75,
+                "h": 0.01,
+                "id": "F18002A8-C8D3-5F24-82BF-8F718F6759D1",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    6.75,
+                    0.0
+                  ]
+                ],
+                "color": "#ABB4AB",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 6.0,
+                "y": 9.0,
+                "w": 6.75,
+                "h": 0.01,
+                "id": "32616695-CA72-58F3-A913-5F15A09B2ADA",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    6.75,
+                    0.0
+                  ]
+                ],
+                "color": "#ABB4AB",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 6.0,
+                "y": 12.0,
+                "w": 4.5,
+                "h": 0.01,
+                "id": "82E3D30C-0A56-5206-949B-A5B2BE8D5164",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    4.5,
+                    0.0
+                  ]
+                ],
+                "color": "#ABB4AB",
+                "thickness": 1.5
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "操作日志",
+            "x": 43,
+            "y": 7,
+            "w": 140,
+            "h": 20,
+            "id": "86818524-9547-5E53-AED8-C00DAB256D42",
+            "text": "操作日志",
+            "size": 12,
+            "color": "#F0F3EC",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Navigation/设置",
+        "x": 18,
+        "y": 910,
+        "w": 200,
+        "h": 36,
+        "id": "FE5E802D-8ED4-59D9-9432-811F27A40499",
+        "children": [
+          {
+            "type": "group",
+            "name": "Icon/settings",
+            "x": 12,
+            "y": 8,
+            "w": 18,
+            "h": 18,
+            "id": "C0A2D714-8899-5153-B4DC-7BEF4D4285BE",
+            "children": [
+              {
+                "type": "oval",
+                "name": "Indicator",
+                "x": 3.0,
+                "y": 3.0,
+                "w": 12.0,
+                "h": 12.0,
+                "id": "384F68CF-4ECC-5015-A711-BA27242027C4",
+                "fill": "none",
+                "stroke": "#ABB4AB"
+              },
+              {
+                "type": "oval",
+                "name": "Indicator",
+                "x": 6.75,
+                "y": 6.75,
+                "w": 4.5,
+                "h": 4.5,
+                "id": "07D3BF95-C30D-51C0-9614-2595B320092F",
+                "fill": "none",
+                "stroke": "#ABB4AB"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "设置",
+            "x": 43,
+            "y": 7,
+            "w": 140,
+            "h": 20,
+            "id": "A33B30F9-828F-570D-B648-B4B9AF3C2FED",
+            "text": "设置",
+            "size": 12,
+            "color": "#F0F3EC",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "oval",
+        "name": "Indicator",
+        "x": 29,
+        "y": 959,
+        "w": 7,
+        "h": 7,
+        "id": "E9421F42-8674-525E-8E45-6089B5B89BC7",
+        "fill": "#9CDAB9",
+        "stroke": null
+      },
+      {
+        "type": "text",
+        "name": "本机运行 · 示例数据",
+        "x": 45,
+        "y": 952,
+        "w": 170,
+        "h": 17,
+        "id": "B1984336-ADCF-5BBC-99C2-A35739CF6F73",
+        "text": "本机运行 · 示例数据",
+        "size": 10,
+        "color": "#ABB4AB",
+        "weight": "regular",
+        "align": "left"
+      },
+      {
+        "type": "text",
+        "name": "一切井然有序",
+        "x": 260,
+        "y": 44,
+        "w": 660,
+        "h": 50,
+        "id": "EDECCF99-AB7A-5AE5-B327-D78459F5CD84",
+        "text": "一切井然有序",
+        "size": 30,
+        "color": "#F0F3EC",
+        "weight": "medium",
+        "align": "left"
+      },
+      {
+        "type": "text",
+        "name": "MacBook Pro  /  工作台概览                                  最近更新 16:08",
+        "x": 261,
+        "y": 91,
+        "w": 810,
+        "h": 20,
+        "id": "A7D3A995-28D9-57AF-939C-A65D27A7B509",
+        "text": "MacBook Pro  /  工作台概览                                  最近更新 16:08",
+        "size": 12,
+        "color": "#ABB4AB",
+        "weight": "regular",
+        "align": "left"
+      },
+      {
+        "type": "group",
+        "name": "Button/刷新",
+        "x": 1190,
+        "y": 49,
+        "w": 80,
+        "h": 36,
+        "id": "93E85EA9-D5EA-584E-A446-5B36F3C790C3",
+        "children": [
+          {
+            "type": "rect",
+            "name": "Surface",
+            "x": 0,
+            "y": 0,
+            "w": 80,
+            "h": 36,
+            "id": "0D6935B2-EA4B-5A31-A9F8-6465F8181CBD",
+            "fill": "#202727",
+            "r": 10,
+            "stroke": "#37413C",
+            "gradient": null
+          },
+          {
+            "type": "text",
+            "name": "刷新",
+            "x": 12,
+            "y": 7,
+            "w": 60,
+            "h": 22,
+            "id": "4B9D1B39-7567-5C3A-A04D-B023934B9F69",
+            "text": "刷新",
+            "size": 13,
+            "color": "#F0F3EC",
+            "weight": "medium",
+            "align": "center"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Button/⌘ K",
+        "x": 1280,
+        "y": 49,
+        "w": 108,
+        "h": 36,
+        "id": "8E71BDE8-618D-51DB-8526-27787E34C7F6",
+        "children": [
+          {
+            "type": "rect",
+            "name": "Surface",
+            "x": 0,
+            "y": 0,
+            "w": 108,
+            "h": 36,
+            "id": "AD619BC8-8125-51DC-A62C-3435F5D7F700",
+            "fill": "#202727",
+            "r": 10,
+            "stroke": "#37413C",
+            "gradient": null
+          },
+          {
+            "type": "text",
+            "name": "⌘ K",
+            "x": 12,
+            "y": 7,
+            "w": 88,
+            "h": 22,
+            "id": "F26FDBC6-1605-510B-B102-2F54CFEC9CCA",
+            "text": "⌘ K",
+            "size": 13,
+            "color": "#F0F3EC",
+            "weight": "medium",
+            "align": "center"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "name": "磁盘与存储卷",
+        "x": 260,
+        "y": 137,
+        "w": 400,
+        "h": 27,
+        "id": "D38A3307-35AB-5337-9ADA-8D058A214EEF",
+        "text": "磁盘与存储卷",
+        "size": 16,
+        "color": "#F0F3EC",
+        "weight": "medium",
+        "align": "left"
+      },
+      {
+        "type": "text",
+        "name": "接入、弹出或重命名磁盘后自动更新",
+        "x": 914,
+        "y": 141,
+        "w": 480,
+        "h": 19,
+        "id": "402F79AD-B6B1-5EE8-ACB7-16A26EAB5E38",
+        "text": "接入、弹出或重命名磁盘后自动更新",
+        "size": 11,
+        "color": "#ABB4AB",
+        "weight": "regular",
+        "align": "right"
+      },
+      {
+        "type": "group",
+        "name": "Storage volume / Macintosh HD",
+        "x": 260,
+        "y": 178,
+        "w": 558,
+        "h": 236,
+        "id": "291B9E5D-029F-59F6-A1E2-950349CB7F72",
+        "children": [
+          {
+            "type": "rect",
+            "name": "Card background",
+            "x": 0,
+            "y": 0,
+            "w": 558,
+            "h": 236,
+            "id": "E77A1E42-242E-5DCD-96BB-5F2224ADD318",
+            "fill": "#202727",
+            "r": 22,
+            "stroke": "#37413C",
+            "gradient": null
+          },
+          {
+            "type": "group",
+            "name": "Icon/drive",
+            "x": 24,
+            "y": 22,
+            "w": 22,
+            "h": 22,
+            "id": "95AA2B4C-F69D-57F6-B4EC-78888208A4DD",
+            "children": [
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 2.75,
+                "y": 3.6666666666666665,
+                "w": 16.5,
+                "h": 14.666666666666666,
+                "id": "FC01317F-9EDC-5FEA-AF5C-4064ED537F39",
+                "fill": "none",
+                "r": 1.8333333333333333,
+                "stroke": "#ABB4AB",
+                "gradient": null
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 2.75,
+                "y": 12.833333333333332,
+                "w": 16.5,
+                "h": 0.01,
+                "id": "B8932E4C-00CA-56E9-B6D0-C3D0465FD6E2",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    16.5,
+                    0.0
+                  ]
+                ],
+                "color": "#ABB4AB",
+                "thickness": 1.5
+              },
+              {
+                "type": "oval",
+                "name": "Indicator",
+                "x": 14.666666666666666,
+                "y": 14.666666666666666,
+                "w": 1.375,
+                "h": 1.375,
+                "id": "851493A5-85CC-59B9-B0A2-217E804E3F99",
+                "fill": "none",
+                "stroke": "#ABB4AB"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "Macintosh HD",
+            "x": 61,
+            "y": 20,
+            "w": 330,
+            "h": 30,
+            "id": "8E5FE7F8-9D5B-52EC-AD99-805D21FC4575",
+            "text": "Macintosh HD",
+            "size": 18,
+            "color": "#F0F3EC",
+            "weight": "medium",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "内置 · APFS",
+            "x": 24,
+            "y": 54,
+            "w": 480,
+            "h": 20,
+            "id": "0A512DFC-D42D-5A98-9E79-EF7374D98912",
+            "text": "内置 · APFS",
+            "size": 12,
+            "color": "#ABB4AB",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "102.1 GB",
+            "x": 24,
+            "y": 82,
+            "w": 480,
+            "h": 65,
+            "id": "23DE026F-FF3B-5380-8861-38A22A0B6266",
+            "text": "102.1 GB",
+            "size": 39,
+            "color": "#F0F3EC",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "可用空间",
+            "x": 24,
+            "y": 132,
+            "w": 480,
+            "h": 19,
+            "id": "9290C1ED-B556-5B0F-A2C0-54116BB76743",
+            "text": "可用空间",
+            "size": 11,
+            "color": "#ABB4AB",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "rect",
+            "name": "Progress track",
+            "x": 24,
+            "y": 158,
+            "w": 510,
+            "h": 6,
+            "id": "CC29D05F-7F7D-5E99-B3DC-164B72BF1877",
+            "fill": "#2C3531",
+            "r": 3.0,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Progress value",
+            "x": 24,
+            "y": 158,
+            "w": 404.94,
+            "h": 6,
+            "id": "963CED12-E2A4-5F5F-AC9A-3667B762F222",
+            "fill": "#8DAAFF",
+            "r": 3.0,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "text",
+            "name": "总容量  494.4 GB     已用空间  392.3 GB",
+            "x": 24,
+            "y": 180,
+            "w": 510,
+            "h": 20,
+            "id": "4CE574D4-2A3C-5559-8D58-A7DC9E1858AA",
+            "text": "总容量  494.4 GB     已用空间  392.3 GB",
+            "size": 12,
+            "color": "#ABB4AB",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "/",
+            "x": 24,
+            "y": 208,
+            "w": 510,
+            "h": 19,
+            "id": "C67E61C4-7143-5659-B1E0-EF5DCC0F8B50",
+            "text": "/",
+            "size": 11,
+            "color": "#ABB4AB",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Storage volume / WD_BLACK",
+        "x": 838,
+        "y": 178,
+        "w": 558,
+        "h": 236,
+        "id": "69784ABF-C16B-5CFF-B1F0-9427888A83D9",
+        "children": [
+          {
+            "type": "rect",
+            "name": "Card background",
+            "x": 0,
+            "y": 0,
+            "w": 558,
+            "h": 236,
+            "id": "E7DE5955-96EE-578A-A142-7DCB946AC930",
+            "fill": "#202727",
+            "r": 22,
+            "stroke": "#37413C",
+            "gradient": null
+          },
+          {
+            "type": "group",
+            "name": "Icon/drive",
+            "x": 24,
+            "y": 22,
+            "w": 22,
+            "h": 22,
+            "id": "22C6D735-4264-5244-AD43-84068EE3F387",
+            "children": [
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 2.75,
+                "y": 3.6666666666666665,
+                "w": 16.5,
+                "h": 14.666666666666666,
+                "id": "99545DBB-F393-5BF8-90E2-7BF51CFCFBD5",
+                "fill": "none",
+                "r": 1.8333333333333333,
+                "stroke": "#ABB4AB",
+                "gradient": null
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 2.75,
+                "y": 12.833333333333332,
+                "w": 16.5,
+                "h": 0.01,
+                "id": "A29B25C1-6926-5A4F-A74A-BDECFEFF8020",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    16.5,
+                    0.0
+                  ]
+                ],
+                "color": "#ABB4AB",
+                "thickness": 1.5
+              },
+              {
+                "type": "oval",
+                "name": "Indicator",
+                "x": 14.666666666666666,
+                "y": 14.666666666666666,
+                "w": 1.375,
+                "h": 1.375,
+                "id": "664EAB91-906E-5ED1-B4E5-A426F1E7EC1B",
+                "fill": "none",
+                "stroke": "#ABB4AB"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "WD_BLACK",
+            "x": 61,
+            "y": 20,
+            "w": 330,
+            "h": 30,
+            "id": "E1879347-C779-533A-8F74-8A4A6C8C722F",
+            "text": "WD_BLACK",
+            "size": 18,
+            "color": "#F0F3EC",
+            "weight": "medium",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "外置 · APFS",
+            "x": 24,
+            "y": 54,
+            "w": 480,
+            "h": 20,
+            "id": "443E2D4F-44ED-5367-867F-9E6C261EECE8",
+            "text": "外置 · APFS",
+            "size": 12,
+            "color": "#ABB4AB",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "1.42 TB",
+            "x": 24,
+            "y": 82,
+            "w": 480,
+            "h": 65,
+            "id": "C787D700-AE21-589A-B293-20EE0A840E21",
+            "text": "1.42 TB",
+            "size": 39,
+            "color": "#F0F3EC",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "可用空间",
+            "x": 24,
+            "y": 132,
+            "w": 480,
+            "h": 19,
+            "id": "78F3F302-56A1-563A-BEB3-76BFE4515A03",
+            "text": "可用空间",
+            "size": 11,
+            "color": "#ABB4AB",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "rect",
+            "name": "Progress track",
+            "x": 24,
+            "y": 158,
+            "w": 510,
+            "h": 6,
+            "id": "7BA20874-F1B9-5154-9395-94D571E05F4F",
+            "fill": "#2C3531",
+            "r": 3.0,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Progress value",
+            "x": 24,
+            "y": 158,
+            "w": 147.89999999999998,
+            "h": 6,
+            "id": "AB0FAF16-FDD4-5342-8958-76276A998468",
+            "fill": "#8DAAFF",
+            "r": 3.0,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "text",
+            "name": "总容量  2 TB     已用空间  580 GB",
+            "x": 24,
+            "y": 180,
+            "w": 510,
+            "h": 20,
+            "id": "F466E6AD-8F77-5C34-B6E1-04BB2FE6A7A4",
+            "text": "总容量  2 TB     已用空间  580 GB",
+            "size": 12,
+            "color": "#ABB4AB",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "/Volumes/WD_BLACK",
+            "x": 24,
+            "y": 208,
+            "w": 510,
+            "h": 19,
+            "id": "A09D21B7-B28F-5D2F-BD21-4715DEB88F49",
+            "text": "/Volumes/WD_BLACK",
+            "size": 11,
+            "color": "#ABB4AB",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Resource activity",
+        "x": 260,
+        "y": 434,
+        "w": 558,
+        "h": 220,
+        "id": "CE956E78-4032-5CC6-A0B2-6D68C18FF564",
+        "children": [
+          {
+            "type": "rect",
+            "name": "Card background",
+            "x": 0,
+            "y": 0,
+            "w": 558,
+            "h": 220,
+            "id": "67D9BE63-F254-5850-BEAA-780AAF1A5E55",
+            "fill": "#202727",
+            "r": 22,
+            "stroke": "#37413C",
+            "gradient": null
+          },
+          {
+            "type": "text",
+            "name": "当前负载",
+            "x": 24,
+            "y": 20,
+            "w": 440,
+            "h": 30,
+            "id": "8227287F-FBAB-53B1-A766-2CCE853D9A6F",
+            "text": "当前负载",
+            "size": 18,
+            "color": "#F0F3EC",
+            "weight": "medium",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "CPU",
+            "x": 24,
+            "y": 59,
+            "w": 235,
+            "h": 19,
+            "id": "BCF93064-2F4B-5EAB-9197-78FA19E11A01",
+            "text": "CPU",
+            "size": 11,
+            "color": "#ABB4AB",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "18%",
+            "x": 24,
+            "y": 81,
+            "w": 235,
+            "h": 45,
+            "id": "6C8DBFAD-C307-5DC8-8A93-B09905072A47",
+            "text": "18%",
+            "size": 27,
+            "color": "#F0F3EC",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "rect",
+            "name": "Progress track",
+            "x": 24,
+            "y": 124,
+            "w": 243,
+            "h": 6,
+            "id": "93B6D328-1A4C-55B4-8124-4058FC49BE69",
+            "fill": "#2C3531",
+            "r": 3.0,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Progress value",
+            "x": 24,
+            "y": 124,
+            "w": 43.739999999999995,
+            "h": 6,
+            "id": "85B577EC-AA9D-54F8-9C5D-028DB61A7A24",
+            "fill": "#8DAAFF",
+            "r": 3.0,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "text",
+            "name": "活跃与已占用内存",
+            "x": 291,
+            "y": 59,
+            "w": 235,
+            "h": 19,
+            "id": "C7263965-8B4F-561E-BE3C-F62C0DDB91D5",
+            "text": "活跃与已占用内存",
+            "size": 11,
+            "color": "#ABB4AB",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "14.2 GB",
+            "x": 291,
+            "y": 81,
+            "w": 235,
+            "h": 45,
+            "id": "FFEF0612-8E73-5ED5-A7E8-927D52F75F26",
+            "text": "14.2 GB",
+            "size": 27,
+            "color": "#F0F3EC",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "rect",
+            "name": "Progress track",
+            "x": 291,
+            "y": 124,
+            "w": 243,
+            "h": 6,
+            "id": "A9355749-132F-532B-A759-8737C3D7DA7C",
+            "fill": "#2C3531",
+            "r": 3.0,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Progress value",
+            "x": 291,
+            "y": 124,
+            "w": 143.37,
+            "h": 6,
+            "id": "17C92CC1-268F-5BAC-8EE2-050A0EAE777C",
+            "fill": "#9CDAB9",
+            "r": 3.0,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "text",
+            "name": "系统负载（1 分钟）  2.18",
+            "x": 24,
+            "y": 169,
+            "w": 290,
+            "h": 19,
+            "id": "4D985ADC-F133-5361-B4A6-E273C04BACEF",
+            "text": "系统负载（1 分钟）  2.18",
+            "size": 11,
+            "color": "#ABB4AB",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "group",
+            "name": "Button/查看系统监控",
+            "x": 355,
+            "y": 160,
+            "w": 179,
+            "h": 36,
+            "id": "F5B24318-2D9F-582A-9E3B-06ACFF0920CC",
+            "children": [
+              {
+                "type": "rect",
+                "name": "Surface",
+                "x": 0,
+                "y": 0,
+                "w": 179,
+                "h": 36,
+                "id": "E9691F6A-B42A-5FCC-9AEB-3A7FB4A04CCB",
+                "fill": "#202727",
+                "r": 10,
+                "stroke": "#37413C",
+                "gradient": null
+              },
+              {
+                "type": "text",
+                "name": "查看系统监控",
+                "x": 12,
+                "y": 7,
+                "w": 159,
+                "h": 22,
+                "id": "8C2251C1-2C1B-5BA2-A445-2FF0AE0F3953",
+                "text": "查看系统监控",
+                "size": 13,
+                "color": "#F0F3EC",
+                "weight": "medium",
+                "align": "center"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Storage insight",
+        "x": 838,
+        "y": 434,
+        "w": 558,
+        "h": 220,
+        "id": "A7E847A7-E5B9-51D9-99E1-6AFCB7B12F48",
+        "children": [
+          {
+            "type": "rect",
+            "name": "Card background",
+            "x": 0,
+            "y": 0,
+            "w": 558,
+            "h": 220,
+            "id": "6B8E31B5-0BCD-544D-8C57-AA52C5222FC6",
+            "fill": "#202727",
+            "r": 22,
+            "stroke": null,
+            "gradient": [
+              "#152243",
+              "#78AFCB",
+              "#F4B078"
+            ]
+          },
+          {
+            "type": "text",
+            "name": "✧  空间建议",
+            "x": 24,
+            "y": 20,
+            "w": 500,
+            "h": 20,
+            "id": "779EE331-44F6-5C66-95C4-E1F928A7458F",
+            "text": "✧  空间建议",
+            "size": 12,
+            "color": "#FFFFFF",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "让内置磁盘轻一点",
+            "x": 24,
+            "y": 57,
+            "w": 500,
+            "h": 40,
+            "id": "A589C2D8-D1A8-5ED0-A4BD-1D762DEA62E5",
+            "text": "让内置磁盘轻一点",
+            "size": 24,
+            "color": "#FFFFFF",
+            "weight": "medium",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "外置磁盘已连接。先检视应用目录、磁盘格式与方案，",
+            "x": 24,
+            "y": 102,
+            "w": 510,
+            "h": 20,
+            "id": "D5056064-618B-50A0-B711-D1DF99510244",
+            "text": "外置磁盘已连接。先检视应用目录、磁盘格式与方案，",
+            "size": 12,
+            "color": "#EEF4F5",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "再决定迁移。",
+            "x": 24,
+            "y": 124,
+            "w": 510,
+            "h": 20,
+            "id": "61EF7EBB-782B-55E3-A705-274E8976E1BD",
+            "text": "再决定迁移。",
+            "size": 12,
+            "color": "#EEF4F5",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "group",
+            "name": "Button/检视迁移项目",
+            "x": 24,
+            "y": 160,
+            "w": 194,
+            "h": 36,
+            "id": "853C4CB9-8D86-5124-8B11-6F04D3426275",
+            "children": [
+              {
+                "type": "rect",
+                "name": "Surface",
+                "x": 0,
+                "y": 0,
+                "w": 194,
+                "h": 36,
+                "id": "E4AD982D-F4DE-5470-8E6E-80818FEF791A",
+                "fill": "#202727",
+                "r": 10,
+                "stroke": "#37413C",
+                "gradient": null
+              },
+              {
+                "type": "text",
+                "name": "检视迁移项目",
+                "x": 12,
+                "y": 7,
+                "w": 174,
+                "h": 22,
+                "id": "A7739984-67C8-51BC-8DCA-A51E6C629C6B",
+                "text": "检视迁移项目",
+                "size": 13,
+                "color": "#F0F3EC",
+                "weight": "medium",
+                "align": "center"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Storage trend",
+        "x": 260,
+        "y": 674,
+        "w": 744,
+        "h": 272,
+        "id": "9B872419-BC98-5418-92C6-B95EAB808210",
+        "children": [
+          {
+            "type": "rect",
+            "name": "Card background",
+            "x": 0,
+            "y": 0,
+            "w": 744,
+            "h": 272,
+            "id": "C65DF80B-67A3-556F-8CCC-B17EAD6247DD",
+            "fill": "#202727",
+            "r": 22,
+            "stroke": "#37413C",
+            "gradient": null
+          },
+          {
+            "type": "text",
+            "name": "空间变化",
+            "x": 24,
+            "y": 20,
+            "w": 350,
+            "h": 30,
+            "id": "1F4DDA53-B980-564B-B88C-C123C1D34508",
+            "text": "空间变化",
+            "size": 18,
+            "color": "#F0F3EC",
+            "weight": "medium",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "内置可用空间 · 近 7 天",
+            "x": 520,
+            "y": 25,
+            "w": 200,
+            "h": 19,
+            "id": "EA810F3B-11FA-5B06-B943-438A59DB3E61",
+            "text": "内置可用空间 · 近 7 天",
+            "size": 11,
+            "color": "#ABB4AB",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "150 GB",
+            "x": 24,
+            "y": 70,
+            "w": 70,
+            "h": 17,
+            "id": "6E12EBFC-1264-53CF-86DE-7CD0C8BC7C57",
+            "text": "150 GB",
+            "size": 10,
+            "color": "#ABB4AB",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "path",
+            "name": "Rule",
+            "x": 90,
+            "y": 81,
+            "w": 620,
+            "h": 0.01,
+            "id": "5D064479-8AF9-5640-A373-4483C43F0E06",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                620,
+                0
+              ]
+            ],
+            "color": "#37413C",
+            "thickness": 1
+          },
+          {
+            "type": "text",
+            "name": "100 GB",
+            "x": 24,
+            "y": 118,
+            "w": 70,
+            "h": 17,
+            "id": "75F48C8F-7A46-51A3-836E-E3D98FC1BD00",
+            "text": "100 GB",
+            "size": 10,
+            "color": "#ABB4AB",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "path",
+            "name": "Rule",
+            "x": 90,
+            "y": 129,
+            "w": 620,
+            "h": 0.01,
+            "id": "E39E91DA-8F92-5A62-B11C-44E0A40CF5F5",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                620,
+                0
+              ]
+            ],
+            "color": "#37413C",
+            "thickness": 1
+          },
+          {
+            "type": "text",
+            "name": "50 GB",
+            "x": 24,
+            "y": 166,
+            "w": 70,
+            "h": 17,
+            "id": "1F69874A-85A1-5849-AACD-523DBAF524E0",
+            "text": "50 GB",
+            "size": 10,
+            "color": "#ABB4AB",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "path",
+            "name": "Rule",
+            "x": 90,
+            "y": 177,
+            "w": 620,
+            "h": 0.01,
+            "id": "E62943EF-C9C2-5E6A-88D6-878384BF9C18",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                620,
+                0
+              ]
+            ],
+            "color": "#37413C",
+            "thickness": 1
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 94,
+            "y": 161.6,
+            "w": 17,
+            "h": 48.400000000000006,
+            "id": "245714CF-F954-587C-9635-D9C95DF10B34",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 122,
+            "y": 157.2,
+            "w": 17,
+            "h": 52.800000000000004,
+            "id": "FDBEC7B0-518D-5020-8EDE-4A45D16E741E",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 150,
+            "y": 155.0,
+            "w": 17,
+            "h": 55.00000000000001,
+            "id": "7C0AD247-5C82-5721-9652-2CD0F805F053",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 178,
+            "y": 158.3,
+            "w": 17,
+            "h": 51.7,
+            "id": "43EF4836-A2FB-557D-BE16-71164F732022",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 206,
+            "y": 149.5,
+            "w": 17,
+            "h": 60.50000000000001,
+            "id": "D7382E14-DD14-5F9F-954B-EF9A9A633284",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 234,
+            "y": 142.89999999999998,
+            "w": 17,
+            "h": 67.10000000000001,
+            "id": "F317BDBA-7D4A-5B70-8319-48A4E6FD2C8A",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 262,
+            "y": 147.3,
+            "w": 17,
+            "h": 62.7,
+            "id": "0FB7337D-B08B-5E42-B682-0278E8EF1F3D",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 290,
+            "y": 137.39999999999998,
+            "w": 17,
+            "h": 72.60000000000001,
+            "id": "36812E17-7DB5-59A8-B7D0-A011AA9FB50F",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 318,
+            "y": 130.8,
+            "w": 17,
+            "h": 79.2,
+            "id": "8963B4F1-3114-5318-8289-3A0883DA61F5",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 346,
+            "y": 128.6,
+            "w": 17,
+            "h": 81.4,
+            "id": "7BE3796D-D2BD-51E3-BAFA-D0457A61D854",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 374,
+            "y": 131.89999999999998,
+            "w": 17,
+            "h": 78.10000000000001,
+            "id": "9CEEB5CA-63CB-58E7-95C9-46321846FBA1",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 402,
+            "y": 125.3,
+            "w": 17,
+            "h": 84.7,
+            "id": "B84E5230-3DE4-5D32-8CD3-6223B9B6BCF4",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 430,
+            "y": 118.69999999999999,
+            "w": 17,
+            "h": 91.30000000000001,
+            "id": "4FE54154-8A2F-51A1-84BC-6264B132F0A6",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 458,
+            "y": 108.8,
+            "w": 17,
+            "h": 101.2,
+            "id": "4D4DE43D-7523-5ECD-B5A7-77335D6973EC",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 486,
+            "y": 104.39999999999999,
+            "w": 17,
+            "h": 105.60000000000001,
+            "id": "685887F1-7EDC-568F-997E-C2284454B8B5",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 514,
+            "y": 101.1,
+            "w": 17,
+            "h": 108.9,
+            "id": "4CDDA38D-F47B-5995-A710-05EADA59BAF9",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 542,
+            "y": 106.6,
+            "w": 17,
+            "h": 103.4,
+            "id": "417A6030-8227-5933-A4B0-B0571D3AA6BC",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 570,
+            "y": 102.19999999999999,
+            "w": 17,
+            "h": 107.80000000000001,
+            "id": "C7308C9B-4A6A-5723-87D5-0E5FE6B46303",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 598,
+            "y": 98.89999999999999,
+            "w": 17,
+            "h": 111.10000000000001,
+            "id": "2C6354BF-FE1D-56CC-8415-BDC5BF226E0C",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 626,
+            "y": 99.99999999999999,
+            "w": 17,
+            "h": 110.00000000000001,
+            "id": "E6D4305C-D4A6-57DD-A5BD-BC2821A305DC",
+            "fill": "#A5BED4",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "rect",
+            "name": "Daily capacity bar",
+            "x": 654,
+            "y": 97.69,
+            "w": 17,
+            "h": 112.31,
+            "id": "A604E3AE-36DC-5A2B-87CA-943CE2DD5DFF",
+            "fill": "#8DAAFF",
+            "r": 3,
+            "stroke": null,
+            "gradient": null
+          },
+          {
+            "type": "text",
+            "name": "12月9日",
+            "x": 90,
+            "y": 219,
+            "w": 120,
+            "h": 17,
+            "id": "02FB2300-0B26-562C-AC0E-D04B4E74F046",
+            "text": "12月9日",
+            "size": 10,
+            "color": "#ABB4AB",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "今天 · 102.1 GB",
+            "x": 598,
+            "y": 219,
+            "w": 140,
+            "h": 17,
+            "id": "41CDADFC-9B8D-54C1-9EF8-1F25D5D7B15A",
+            "text": "今天 · 102.1 GB",
+            "size": 10,
+            "color": "#ABB4AB",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "每小时保留实际容量记录，最多保存近 7 天。",
+            "x": 24,
+            "y": 247,
+            "w": 660,
+            "h": 19,
+            "id": "BB7A2825-C7AA-5B06-9DA0-94AE1F761D9D",
+            "text": "每小时保留实际容量记录，最多保存近 7 天。",
+            "size": 11,
+            "color": "#ABB4AB",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "Attention list",
+        "x": 1024,
+        "y": 674,
+        "w": 372,
+        "h": 272,
+        "id": "5571A58D-F0F5-55BD-BC32-9ECE87174C18",
+        "children": [
+          {
+            "type": "rect",
+            "name": "Card background",
+            "x": 0,
+            "y": 0,
+            "w": 372,
+            "h": 272,
+            "id": "3ED165EA-0795-5C6C-9873-E583D0EC56D8",
+            "fill": "#202727",
+            "r": 22,
+            "stroke": "#37413C",
+            "gradient": null
+          },
+          {
+            "type": "text",
+            "name": "需要你关注",
+            "x": 24,
+            "y": 20,
+            "w": 300,
+            "h": 30,
+            "id": "E8AA1326-301C-582B-A22F-0F51782913F3",
+            "text": "需要你关注",
+            "size": 18,
+            "color": "#F0F3EC",
+            "weight": "medium",
+            "align": "left"
+          },
+          {
+            "type": "oval",
+            "name": "Indicator",
+            "x": 24,
+            "y": 67,
+            "w": 30,
+            "h": 30,
+            "id": "DE737E0B-5937-5766-87AE-1658ADD1C56F",
+            "fill": "#28394D",
+            "stroke": null
+          },
+          {
+            "type": "group",
+            "name": "Icon/tasks",
+            "x": 30,
+            "y": 73,
+            "w": 18,
+            "h": 18,
+            "id": "1D328069-6772-5359-8D71-5123BC21C9D8",
+            "children": [
+              {
+                "type": "oval",
+                "name": "Indicator",
+                "x": 2.25,
+                "y": 2.25,
+                "w": 13.5,
+                "h": 13.5,
+                "id": "0ADF8D3A-6F8F-552E-AAB9-AFA054E6DE95",
+                "fill": "none",
+                "stroke": "#8DAAFF"
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 9.0,
+                "y": 5.25,
+                "w": 0.01,
+                "h": 3.75,
+                "id": "5DAF07BA-6A6F-58DD-B7EC-4291816C744F",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    3.75
+                  ]
+                ],
+                "color": "#8DAAFF",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 9.0,
+                "y": 9.0,
+                "w": 3.0,
+                "h": 1.5,
+                "id": "E92D5331-2BD9-5159-A12E-7CE5D56F9564",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    3.0,
+                    1.5
+                  ]
+                ],
+                "color": "#8DAAFF",
+                "thickness": 1.5
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "后台迁移任务",
+            "x": 67,
+            "y": 67,
+            "w": 275,
+            "h": 22,
+            "id": "D8D86FB3-0D61-5927-A6DD-EE74C3A204C3",
+            "text": "后台迁移任务",
+            "size": 13,
+            "color": "#F0F3EC",
+            "weight": "medium",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "查看队列、进度与执行结果",
+            "x": 67,
+            "y": 92,
+            "w": 275,
+            "h": 17,
+            "id": "B20A8F9D-4D13-5390-84A9-4C078B08777F",
+            "text": "查看队列、进度与执行结果",
+            "size": 10,
+            "color": "#ABB4AB",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "path",
+            "name": "Rule",
+            "x": 24,
+            "y": 120,
+            "w": 323,
+            "h": 0.01,
+            "id": "6F36FAE4-1359-5248-A379-F2922334EC60",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                323,
+                0
+              ]
+            ],
+            "color": "#37413C",
+            "thickness": 1
+          },
+          {
+            "type": "oval",
+            "name": "Indicator",
+            "x": 24,
+            "y": 133,
+            "w": 30,
+            "h": 30,
+            "id": "A5A74576-4C5C-57ED-A4BC-3A28A1C45421",
+            "fill": "#273D32",
+            "stroke": null
+          },
+          {
+            "type": "group",
+            "name": "Icon/storage",
+            "x": 30,
+            "y": 139,
+            "w": 18,
+            "h": 18,
+            "id": "59E4A258-06D7-5397-9367-5F3D3760A9E0",
+            "children": [
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 2.25,
+                "y": 3.0,
+                "w": 13.5,
+                "h": 12.0,
+                "id": "4569FBE0-EB80-50F5-BD13-EF3EB364141C",
+                "fill": "none",
+                "r": 1.5,
+                "stroke": "#9CDAB9",
+                "gradient": null
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 2.25,
+                "y": 10.5,
+                "w": 13.5,
+                "h": 0.01,
+                "id": "64B5E137-71A0-554C-AF4C-5E97E67427B7",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    13.5,
+                    0.0
+                  ]
+                ],
+                "color": "#9CDAB9",
+                "thickness": 1.5
+              },
+              {
+                "type": "oval",
+                "name": "Indicator",
+                "x": 12.0,
+                "y": 12.0,
+                "w": 1.125,
+                "h": 1.125,
+                "id": "A4A0E88C-F691-5C81-84F4-2242367E5601",
+                "fill": "none",
+                "stroke": "#9CDAB9"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "磁盘与存储卷",
+            "x": 67,
+            "y": 133,
+            "w": 275,
+            "h": 22,
+            "id": "7369E098-1D1E-520D-BF9E-AFC31A9BE1DE",
+            "text": "磁盘与存储卷",
+            "size": 13,
+            "color": "#F0F3EC",
+            "weight": "medium",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "已连接 1 个外置存储卷",
+            "x": 67,
+            "y": 158,
+            "w": 275,
+            "h": 17,
+            "id": "208288F4-5F87-52FC-8A81-EC253B3E72A7",
+            "text": "已连接 1 个外置存储卷",
+            "size": 10,
+            "color": "#ABB4AB",
+            "weight": "regular",
+            "align": "left"
+          },
+          {
+            "type": "path",
+            "name": "Rule",
+            "x": 24,
+            "y": 186,
+            "w": 323,
+            "h": 0.01,
+            "id": "9CC3C164-688C-5BB5-A761-E830F4F8C805",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                323,
+                0
+              ]
+            ],
+            "color": "#37413C",
+            "thickness": 1
+          },
+          {
+            "type": "oval",
+            "name": "Indicator",
+            "x": 24,
+            "y": 199,
+            "w": 30,
+            "h": 30,
+            "id": "C3A6F892-47B7-5B22-B393-EB925E84E68E",
+            "fill": "#443A2A",
+            "stroke": null
+          },
+          {
+            "type": "group",
+            "name": "Icon/lock",
+            "x": 30,
+            "y": 205,
+            "w": 18,
+            "h": 18,
+            "id": "1EECD0EF-625A-5C94-9A5F-F10B20C0D6E9",
+            "children": [
+              {
+                "type": "rect",
+                "name": "Icon stroke",
+                "x": 3.75,
+                "y": 7.5,
+                "w": 10.5,
+                "h": 8.25,
+                "id": "6F2E9484-754A-5A7C-B5B5-CC14BD4632C4",
+                "fill": "none",
+                "r": 1.5,
+                "stroke": "#EBC28B",
+                "gradient": null
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 6.0,
+                "y": 3.0,
+                "w": 0.01,
+                "h": 4.5,
+                "id": "920FCAB4-D6B1-58DC-B02C-159C20A82815",
+                "points": [
+                  [
+                    0.0,
+                    4.5
+                  ],
+                  [
+                    0.0,
+                    0.0
+                  ]
+                ],
+                "color": "#EBC28B",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 6.0,
+                "y": 3.0,
+                "w": 6.0,
+                "h": 0.01,
+                "id": "75568188-4AD3-54BA-A86C-095121A2DA97",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    6.0,
+                    0.0
+                  ]
+                ],
+                "color": "#EBC28B",
+                "thickness": 1.5
+              },
+              {
+                "type": "path",
+                "name": "Rule",
+                "x": 12.0,
+                "y": 3.0,
+                "w": 0.01,
+                "h": 4.5,
+                "id": "8084DE79-5639-5EC0-919F-E716A98D9CA5",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    4.5
+                  ]
+                ],
+                "color": "#EBC28B",
+                "thickness": 1.5
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "AI 额度与余额",
+            "x": 67,
+            "y": 199,
+            "w": 275,
+            "h": 22,
+            "id": "8B86F77D-0DCD-5D8B-BDEC-F517378E0931",
+            "text": "AI 额度与余额",
+            "size": 13,
+            "color": "#F0F3EC",
+            "weight": "medium",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "name": "订阅额度与 API 余额分开查看",
+            "x": 67,
+            "y": 224,
+            "w": 275,
+            "h": 17,
+            "id": "5F711237-02A5-5078-9EB0-5133CD77C78E",
+            "text": "订阅额度与 API 余额分开查看",
+            "size": 10,
+            "color": "#ABB4AB",
+            "weight": "regular",
+            "align": "left"
+          }
+        ]
+      }
+    ],
+    "slug": "16-dark-overview"
+  }
+]
